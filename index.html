@@ -289,6 +289,9 @@ table.cmp thead th{font-family:var(--f-display);font-size:.76rem;vertical-align:
 .jitem:last-child{border-bottom:0}
 .meter{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
 .scrutin{display:grid;gap:6px}
+table.gvote{border-collapse:collapse;font-size:.82rem;width:100%;max-width:340px}
+table.gvote th,table.gvote td{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right}
+table.gvote th:first-child,table.gvote td:first-child{text-align:left}
 .scrutin .src,.src{font-size:.78rem;color:var(--ink-3)}
 .vtypes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .vtype{display:grid;gap:6px;align-content:start;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:var(--r);padding:14px;cursor:pointer}
@@ -446,42 +449,17 @@ const THEMES = {eco:"Économie et budget",travail:"Travail et salaires",social:"
 /* Types d'explication d'un vote :
    fond = désaccord réel sur le contenu ; texte = défaut de rédaction ou de procédure (censure, cavalier…) ;
    politique = refus lié à l'auteur ou à la stratégie ; mixte = plusieurs raisons à la fois. */
-const VTYPES = {
- fond:{label:"Désaccord de fond",cls:"good",d:"Les groupes s'opposent réellement sur le contenu de la mesure."},
- texte:{label:"Défaut du texte ou de procédure",cls:"warn",d:"La mesure tombe à cause de sa rédaction, de sa place dans la loi ou de la procédure, et pas seulement à cause de son idée."},
- politique:{label:"Jeu politique",cls:"bad",d:"Des groupes qui partagent l'objectif refusent de voter le texte à cause de son auteur ou d'une stratégie."},
- mixte:{label:"Fond et stratégie mêlés",cls:"",d:"Le vote mêle désaccords réels et calculs politiques."}
-};
 const QUESTIONS = [
  {id:"retraite62",theme:"travail",short:true,text:"Ramener l'âge légal de départ à la retraite à 62 ans ou moins.",
   ctx:"La réforme de 2023 a porté l'âge légal de 62 à 64 ans. Le budget de la Sécurité sociale 2026 l'a suspendue : l'âge légal reste à 62 ans et 9 mois jusqu'au 1er janvier 2028. Sans nouvelle loi, la marche vers 64 ans reprendra ensuite. Le financement dépend du nombre d'actifs qui cotisent pour chaque retraité, et ce ratio baisse avec le vieillissement.",
   pour:"Les métiers pénibles usent le corps ; partir plus tôt est une question de justice. Le financement peut venir des cotisations ou des revenus du capital.",
   contre:"Avec moins d'actifs par retraité, revenir à 62 ans coûterait plus d'une dizaine de milliards d'euros par an à terme, à financer par des impôts, des cotisations ou des pensions plus basses.",
-  prog:L([2,2,2,2,-2,-1,-2,-1,1,1,-1]),votes:L([2,2,2,2,-2,-2,-2,-1,1,2,null]),
-  voteNote:"Pour le calcul, nous retenons le sens des votes sur le fond (réforme de 2023, suspension de 2025), et non le refus de voter le texte d'un adversaire.",
-  scrutins:[
-   {date:"31 oct. 2024",title:"Proposition de loi du RN pour abroger la réforme",result:"Rejetée : 119 pour, 197 contre",
-    groups:"Le RN vote pour. Jean-Luc Mélenchon appelle à ne pas la voter ; les socialistes ne prennent pas part au vote. Le texte avait déjà été vidé de ses principales mesures en commission.",
-    type:"politique",analysis:"La gauche partage l'objectif (abroger la réforme) mais refuse de voter un texte du RN. Jean-Luc Mélenchon dit ne pas vouloir lui donner de « brevet de crédibilité » sur le social ; le PS préfère passer par le budget de la Sécurité sociale. Le RN dénonce le « sectarisme de la gauche ». C'est un cas net de refus lié à l'auteur du texte.",
-    src:"LCP, franceinfo (oct. 2024)"},
-   {date:"12 nov. 2025",title:"Suspension de la réforme dans le budget de la Sécurité sociale 2026",result:"Adoptée : 255 pour, 146 contre, 103 abstentions",
-    groups:"Le RN vote pour, les socialistes aussi. LFI vote contre, Ensemble pour la République (EPR) s'abstient alors que la mesure vient du gouvernement.",
-    type:"mixte",analysis:"LFI vote contre parce qu'elle juge la suspension insuffisante : elle veut l'abrogation complète. Ce n'est donc pas un refus de partir plus tôt. EPR s'abstient sur une mesure de son propre gouvernement, concédée au PS pour éviter une censure : le vote reflète un compromis politique plus qu'une conviction.",
-    src:"NosParlementaires ; franceinfo (déc. 2025)"}]},
+  prog:L([2,2,2,2,-2,-1,-2,-1,1,1,-1]),votes:null},
  {id:"zucman",theme:"eco",short:true,text:"Créer un impôt minimum de 2 % sur les patrimoines de plus de 100 millions d'euros (« taxe Zucman »).",
   ctx:"Proposée par l'économiste Gabriel Zucman, cette taxe viserait environ 1 800 foyers. Ses partisans estiment son rendement à 15-20 milliards d'euros par an ; d'autres économistes l'estiment beaucoup plus faible à cause des départs et des montages. Elle a été rejetée lors du budget 2026.",
   pour:"Les plus grandes fortunes paient proportionnellement moins d'impôts que la classe moyenne. C'est une question d'équité et cela aiderait à réduire le déficit.",
   contre:"Ces patrimoines sont surtout des parts d'entreprises : il faudrait parfois vendre des actions pour payer, au risque de faire fuir les fondateurs et les capitaux.",
-  prog:L([2,2,2,2,-2,-1,-2,-2,-2,-1,-2]),votes:L([2,2,2,2,-2,-2,-2,-2,-2,-1.5,null]),
-  scrutins:[
-   {date:"20 fév. 2025",title:"Proposition de loi écologiste « taxe Zucman »",result:"Adoptée : 116 pour, 39 contre, 31 abstentions",
-    groups:"La gauche vote pour ; EPR, Horizons et la Droite républicaine votent contre ; les députés RN présents s'abstiennent.",
-    type:"fond",analysis:"Le bloc central parle d'une mesure « confiscatoire et inefficace » : c'est un désaccord sur le fond. L'abstention du RN, dans un hémicycle peu rempli, a permis l'adoption. Le Sénat l'a ensuite rejetée (juin 2025).",
-    src:"NosParlementaires ; LCP"},
-   {date:"31 oct. 2025",title:"Amendements « taxe Zucman » au budget 2026",result:"Rejetés : 172 pour, 228 contre",
-    groups:"Les quatre groupes de gauche votent pour. EPR, Démocrates, Horizons, LR et RN votent contre.",
-    type:"mixte",analysis:"Le RN passe de l'abstention au vote contre. Il dit préférer son propre impôt sur la « fortune financière », qui exclurait les biens professionnels. Ses opposants y voient un repositionnement pour rassurer les chefs d'entreprise. Le RN a ensuite voté un amendement créant un « impôt sur la fortune improductive ». Le désaccord porte donc sur la forme de l'impôt autant que sur le principe.",
-    src:"LCP ; Public Sénat"}]},
+  prog:L([2,2,2,2,-2,-1,-2,-2,-2,-1,-2]),votes:null},
  {id:"depenses",theme:"eco",short:true,text:"Réduire fortement la dépense publique pour faire baisser la dette, même si cela réduit certaines aides ou certains services.",
   ctx:"La dette publique atteint 119 % du PIB fin juin 2026 (3 595 milliards d'euros), un niveau inédit. Le déficit a baissé à 5,1 % du PIB en 2025. Le budget 2027 a été rejeté à l'unanimité en première lecture à l'Assemblée le 4 novembre 2026.",
   pour:"Les intérêts de la dette pèsent de plus en plus. Sans effort, la France perd des marges pour l'avenir et dépend des marchés financiers.",
@@ -496,12 +474,7 @@ const QUESTIONS = [
   ctx:"Le RSA est le revenu minimum pour les personnes sans ressources (environ 650 € pour une personne seule). La loi « plein emploi » de 2023 a généralisé cette obligation depuis 2025, avec des exemptions (santé, situation familiale).",
   pour:"Un accompagnement actif aide à retrouver un emploi et renforce l'idée qu'aide et effort vont ensemble.",
   contre:"Beaucoup d'allocataires ont des difficultés de santé ou de garde d'enfants ; la contrainte peut pousser les plus fragiles à renoncer à leurs droits.",
-  prog:L([-2,-2,-2,-1,2,1,2,2,2,0,2]),votes:L([-2,-2,-2,-2,2,2,2,2,null,-1,null]),
-  scrutins:[
-   {date:"14 nov. 2023",title:"Loi « pour le plein emploi » (vote final)",result:"Adoptée définitivement",
-    groups:"La majorité de l'époque et LR votent pour ; la gauche vote contre ; le RN, qui avait alterné votes contre et abstentions sur les 15 heures, vote contre le texte final.",
-    type:"fond",analysis:"Le clivage est un désaccord de fond sur l'idée de contrepartie. La position du RN est ambivalente : il critique la contrainte sur les allocataires tout en défendant ailleurs la « valeur travail ».",
-    src:"LCP ; Ouest-France"}]},
+  prog:L([-2,-2,-2,-1,2,1,2,2,2,0,2]),votes:null},
  {id:"impotsprod",theme:"eco",text:"Baisser les impôts et les charges des entreprises pour favoriser l'emploi.",
   ctx:"Depuis 2017, plusieurs impôts sur les entreprises ont baissé (impôt sur les sociétés à 25 %, impôts de production). Les aides publiques aux entreprises sont estimées à plus de 150 milliards d'euros par an selon un rapport du Sénat (2025). Le budget 2026 a instauré des hausses d'impôts ciblées sur certaines grandes entreprises (environ 7 milliards d'euros).",
   pour:"Des entreprises compétitives investissent et embauchent en France ; la France reste parmi les pays où le travail est le plus taxé.",
@@ -516,13 +489,7 @@ const QUESTIONS = [
   ctx:"Environ 6 millions de Français n'ont pas de médecin traitant. Aujourd'hui, un médecin libéral s'installe où il veut. Une proposition de loi transpartisane (dite « Garot ») a été adoptée en 1re lecture en mai 2025 contre l'avis du gouvernement ; le Sénat a préféré adopter son propre texte, plus souple.",
   pour:"L'égal accès aux soins est un droit ; les incitations financières n'ont pas suffi depuis 20 ans.",
   contre:"Contraindre risque de décourager les jeunes médecins ; le vrai problème est le manque de médecins formés.",
-  prog:L([2,2,1,2,-1,0,-1,-1,-1,1,-1]),votes:L([2,2,2,2,null,null,null,null,null,0,null]),
-  voteNote:"Le détail du vote final par groupe n'est pas publié dans nos sources : nous ne comptons que les positions établies.",
-  scrutins:[
-   {date:"7 mai 2025",title:"Proposition de loi Garot (vote final, 1re lecture)",result:"Adoptée : 99 pour, 9 contre, 10 abstentions",
-    groups:"Texte porté par plus de 250 députés de LFI jusqu'à environ un tiers de LR. Le RN s'abstient. Le gouvernement s'y oppose. L'article clé avait été adopté le 2 avril par 155 voix contre 85.",
-    type:"fond",analysis:"Un rare exemple de coalition qui traverse les camps : la ligne de partage oppose les élus de territoires sous-dotés au gouvernement et aux représentants des médecins, plus qu'à la gauche ou à la droite. Le faible nombre de votants au vote final montre aussi que beaucoup de députés n'étaient pas présents.",
-    src:"LCP ; Banque des Territoires ; Vie publique"}]},
+  prog:L([2,2,1,2,-1,0,-1,-1,-1,1,-1]),votes:null},
  {id:"uniforme",theme:"ecole",text:"Imposer une tenue unique (uniforme) à l'école.",
   ctx:"Une expérimentation a été lancée en 2024 dans une centaine d'établissements volontaires. Les résultats ne sont pas encore tranchés.",
   pour:"L'uniforme gomme les différences sociales visibles, limite la pression des marques et renforce le sentiment d'appartenance.",
@@ -537,26 +504,12 @@ const QUESTIONS = [
   ctx:"Cette « vidéosurveillance algorithmique » a été autorisée à titre expérimental pour les Jeux olympiques de 2024. Sa prolongation a été censurée une première fois en 2025, puis de nouveau votée en 2026 jusqu'à fin 2027.",
   pour:"Elle aide à repérer rapidement des comportements dangereux (mouvements de foule, objets abandonnés).",
   contre:"Elle pose des risques pour la vie privée et les libertés, et son efficacité réelle reste débattue.",
-  prog:L([-2,-2,-2,-1,1,1,2,2,2,2,2]),votes:L([-2,-2,-2,-2,2,2,2,2,null,2,null]),
-  scrutins:[
-   {date:"2023",title:"Loi sur les Jeux olympiques (expérimentation)",result:"Adoptée",
-    groups:"La majorité de l'époque, LR et le RN soutiennent l'expérimentation ; la gauche s'y oppose.",
-    type:"fond",analysis:"Clivage de fond entre sécurité et libertés publiques.",
-    src:"Assemblée nationale"},
-   {date:"mars-avr. 2025",title:"Prolongation insérée dans la loi sur la sûreté dans les transports",result:"Votée (303 contre 135), puis censurée",
-    groups:"Le Conseil constitutionnel censure la prolongation le 24 avril 2025.",
-    type:"texte",analysis:"La mesure tombe pour un défaut de procédure : c'est un « cavalier législatif », c'est-à-dire un article sans lien avec le texte où il a été placé. Le Conseil ne s'est pas prononcé sur le fond. Le gouvernement a dû la faire revoter dans un autre texte (adopté à l'Assemblée en janvier 2026).",
-    src:"Next ; Conseil constitutionnel"}]},
+  prog:L([-2,-2,-2,-1,1,1,2,2,2,2,2]),votes:null},
  {id:"immig",theme:"immig",short:true,text:"Réduire fortement l'immigration, y compris l'immigration de travail et le regroupement familial.",
   ctx:"Environ 330 000 premiers titres de séjour ont été délivrés en 2024 (études, famille, travail, asile). Les immigrés représentent environ 11 % de la population.",
   pour:"L'intégration est plus difficile quand les arrivées sont nombreuses ; il faut maîtriser les flux pour préserver la cohésion et les services publics.",
   contre:"Des secteurs entiers (soins, BTP, agriculture, restauration) manquent de bras, et le vieillissement de la population accroît ces besoins.",
-  prog:L([-2,-2,-2,-1,0,-1,1,2,2,2,2]),votes:L([-2,-2,-2,-2,1,1,1,2,null,2,null]),
-  scrutins:[
-   {date:"19 déc. 2023",title:"Loi « immigration » (vote final)",result:"Adoptée : 349 pour, 186 contre",
-    groups:"LR et RN votent pour avec la majorité ; la gauche vote contre. 59 des 251 députés de la majorité ne la soutiennent pas (contre ou abstention).",
-    type:"mixte",analysis:"Le fond divise réellement, jusque dans la majorité. Le RN vote pour un texte du gouvernement pour revendiquer une « victoire idéologique ». En janvier 2024, le Conseil constitutionnel censure plus d'un tiers des articles, surtout parce qu'ils étaient sans lien avec le texte initial : beaucoup de mesures votées n'ont jamais été appliquées pour un défaut de procédure.",
-    src:"LCP ; Conseil constitutionnel"}]},
+  prog:L([-2,-2,-2,-1,0,-1,1,2,2,2,2]),votes:null},
  {id:"regul",theme:"immig",text:"Régulariser les travailleurs sans papiers qui occupent des métiers où l'on manque de main-d'œuvre.",
   ctx:"Plusieurs centaines de milliers de personnes vivraient en France sans titre de séjour, dont beaucoup travaillent. Les régularisations se font aujourd'hui au cas par cas par les préfets.",
   pour:"Ces personnes travaillent déjà ; les régulariser protège contre l'exploitation et rapporte des cotisations.",
@@ -576,17 +529,7 @@ const QUESTIONS = [
   ctx:"Les ZFE limitent l'accès des vieux véhicules dans les grandes agglomérations pour réduire la pollution de l'air. Leurs opposants les jugent injustes pour les ménages modestes qui ne peuvent pas changer de voiture.",
   pour:"Les ZFE pénalisent surtout les ménages modestes et les habitants des périphéries, qui n'ont pas les moyens d'acheter un véhicule récent.",
   contre:"La pollution de l'air cause des dizaines de milliers de décès prématurés par an ; mieux vaut aider à changer de véhicule que supprimer la règle.",
-  prog:L([1,1,-2,-1,-1,-1,-1,2,2,2,2]),votes:L([2,null,-2,null,-1,null,null,2,2,2,null]),
-  voteNote:"Les positions de groupe marquées « — » ne sont pas établies dans nos sources.",
-  scrutins:[
-   {date:"mai 2025",title:"Article supprimant les ZFE (projet de loi de simplification)",result:"Adopté : 98 pour, 51 contre, puis censuré",
-    groups:"Adopté grâce au RN, à l'UDR, à LFI, à la Droite républicaine et à quelques élus du camp présidentiel ; les écologistes s'y opposent. Le Conseil constitutionnel l'a ensuite annulé.",
-    type:"texte",analysis:"Coalition inattendue entre LFI et le RN, pour des raisons sociales. La suppression tombe ensuite pour un défaut de procédure : un « cavalier législatif » sans lien avec le texte de simplification.",
-    src:"LCP ; Banque des Territoires"},
-   {date:"8 oct. 2026",title:"Proposition de loi du RN pour abroger les ZFE (journée réservée du RN)",result:"Pas de vote final : débat interrompu à minuit",
-    groups:"Rejetée à deux voix près en commission. En séance, le bloc central et la gauche s'y opposent. Aucun texte du RN n'est adopté ce jour-là.",
-    type:"mixte",analysis:"Les opposants disent vouloir réformer les ZFE et reprochent au RN une « suppression sèche » sans solution de remplacement : c'est un argument de fond. Le RN dénonce du « sectarisme », en rappelant que LFI avait voté la suppression en 2025. Le changement de position de LFI entre 2025 et 2026 laisse penser que l'auteur du texte compte aussi.",
-    src:"LCP"}]},
+  prog:L([1,1,-2,-1,-1,-1,-1,2,2,2,2]),votes:null},
  {id:"nucleaire",theme:"env",short:true,text:"Construire de nouveaux réacteurs nucléaires.",
   ctx:"Le nucléaire a produit 373 TWh en 2025, environ deux tiers de l'électricité française, et la France a battu son record d'exportations (92 TWh nets). L'État a lancé un programme de 6 nouveaux réacteurs EPR2, avec 8 en option.",
   pour:"Le nucléaire fournit une électricité bas carbone, pilotable et souveraine.",
@@ -596,22 +539,12 @@ const QUESTIONS = [
   ctx:"L'éolien produit environ 9 % de l'électricité. En juin 2025, un moratoire sur les nouveaux projets éoliens et solaires a été voté par amendement, avant que l'ensemble du texte soit rejeté.",
   pour:"Les éoliennes abîment les paysages, produisent de manière intermittente et sont subventionnées.",
   contre:"L'éolien est rapide à construire et bon marché ; s'en priver ralentit la sortie des énergies fossiles.",
-  prog:L([-2,-1,-2,-2,-1,-1,-1,1,2,2,2]),votes:L([-2,-2,-2,-2,-2,null,null,1,2,2,null]),
-  scrutins:[
-   {date:"19 juin 2025",title:"Amendement de moratoire sur l'éolien et le solaire",result:"Adopté : 65 pour, 62 contre",
-    groups:"Pour : 57 RN, 4 Droite républicaine, 4 UDR (amendement d'un député LR). Contre : gauche et bloc central, en partie absents. Le rapporteur Renaissance parle de « catastrophe économique et industrielle ».",
-    type:"mixte",analysis:"Le moratoire est voté par 65 députés sur 577, dans un hémicycle peu rempli : c'est la présence en séance qui a fait la décision. Le 24 juin, l'ensemble du texte est rejeté (377 contre 142) parce qu'il a été transformé par ces amendements. Le Sénat l'a ensuite adopté sans le moratoire.",
-    src:"NosParlementaires ; franceinfo ; Banque des Territoires"}]},
+  prog:L([-2,-1,-2,-2,-1,-1,-1,1,2,2,2]),votes:null},
  {id:"duplomb",theme:"env",text:"Assouplir les normes environnementales pour les agriculteurs (pesticides, accès à l'eau).",
   ctx:"La loi dite « Duplomb » (juillet 2025) voulait notamment réautoriser un pesticide interdit (l'acétamipride). Une pétition contre a recueilli plus de 2 millions de signatures, et le Conseil constitutionnel a censuré cette disposition.",
   pour:"Les agriculteurs français subissent plus de normes que leurs concurrents européens et étrangers ; il faut sauver les exploitations.",
   contre:"Ces produits nuisent à la santé et à la biodiversité ; il faut plutôt aider à la transition.",
-  prog:L([-2,-1,-2,-2,1,0,1,2,2,2,2]),votes:L([-2,-2,-2,-2,1,1,2,2,2,2,null]),
-  scrutins:[
-   {date:"8 juil. 2025",title:"Loi « Duplomb » (vote final)",result:"Adoptée : 316 pour, 223 contre, 25 abstentions",
-    groups:"Pour : bloc central (EPR 64 pour, 14 contre, 10 abstentions ; MoDem 26 pour, 9 contre), Horizons, Droite républicaine, RN, UDR, LIOT. Contre : les quatre groupes de gauche, unanimes.",
-    type:"mixte",analysis:"Le désaccord est d'abord de fond. Deux éléments relèvent de la tactique ou du texte. En mai 2025, ses partisans ont eux-mêmes voté une motion de rejet pour envoyer le texte directement en commission mixte paritaire et éviter des milliers d'amendements. Puis le Conseil constitutionnel a censuré la réautorisation de l'acétamipride, jugée insuffisamment encadrée.",
-    src:"datan.fr ; franceinfo ; Conseil constitutionnel"}]},
+  prog:L([-2,-1,-2,-2,1,0,1,2,2,2,2]),votes:null},
  {id:"ue",theme:"europe",short:true,text:"Donner plus de pouvoirs à l'Union européenne (défense commune, emprunts communs).",
   ctx:"L'Union européenne a emprunté en commun pour la première fois en 2020 (plan de relance). La guerre en Ukraine et l'incertitude sur l'engagement américain relancent le débat sur une défense européenne.",
   pour:"Face aux États-Unis, à la Chine et à la Russie, les pays européens pèsent davantage ensemble.",
@@ -626,22 +559,12 @@ const QUESTIONS = [
   ctx:"La France fournit des armes et de la formation à l'Ukraine depuis l'invasion russe de 2022. En novembre 2026, des négociations entre Kiev et Moscou se poursuivent à Abou Dhabi sous médiation américaine, sans cessez-le-feu général.",
   pour:"Laisser la Russie gagner menacerait la sécurité de toute l'Europe.",
   contre:"Ce soutien coûte cher et risque d'entraîner l'escalade ; il faut privilégier la négociation.",
-  prog:L([-1,-1,2,2,2,2,2,1,0,0,-1]),votes:L([-2,-2,2,2,2,2,2,2,null,0,null]),
-  scrutins:[
-   {date:"12 mars 2024",title:"Accord de sécurité France-Ukraine (vote sans valeur contraignante)",result:"Approuvé : 372 pour, 99 contre",
-    groups:"LFI et PCF votent contre ; le RN s'abstient ; les autres groupes votent pour.",
-    type:"mixte",analysis:"LFI s'oppose sur le fond à tout élargissement de l'OTAN et de l'UE à l'Ukraine. Le RN dit s'abstenir pour « manifester son soutien à l'Ukraine » sans approuver la ligne du président. Le vote, organisé trois mois avant les européennes, était aussi un moyen pour l'exécutif de placer chaque parti face à ses positions.",
-    src:"LCP ; compte rendu de l'Assemblée"}]},
+  prog:L([-1,-1,2,2,2,2,2,1,0,0,-1]),votes:null},
  {id:"defense",theme:"europe",text:"Augmenter fortement le budget des armées.",
   ctx:"L'actualisation de la loi de programmation militaire, adoptée en juillet 2026, ajoute 36 milliards d'euros (435,7 milliards sur 2024-2030). Le budget de la Défense prévu pour 2027 est de 63,4 milliards d'euros hors pensions.",
   pour:"Le contexte international est plus dangereux ; l'armée française doit pouvoir tenir un conflit long.",
   contre:"Dans un budget contraint, chaque euro pour l'armée manque ailleurs (santé, école, climat).",
-  prog:L([-1,-1,1,1,2,2,2,2,2,2,2]),votes:L([-2,-2,-2,2,2,2,2,2,2,2,null]),
-  scrutins:[
-   {date:"19 mai et 1er juil. 2026",title:"Actualisation de la programmation militaire",result:"Adoptée : 440 pour, 122 contre (1re lecture) ; 375 pour, 113 contre (vote final)",
-    groups:"LFI, les Écologistes et les communistes votent contre ; les socialistes votent pour, comme le bloc central, la droite et l'extrême droite.",
-    type:"fond",analysis:"Le vote suit un désaccord de fond sur les priorités budgétaires. À noter : les Écologistes, qui défendent une défense européenne renforcée dans leur programme, ont voté contre ce texte national. C'est un écart entre programme et vote que la Boussole signale dans vos résultats.",
-    src:"LCP ; Vie publique"}]},
+  prog:L([-1,-1,1,1,2,2,2,2,2,2,2]),votes:null},
  {id:"proportionnelle",theme:"inst",short:true,text:"Élire les députés à la proportionnelle.",
   ctx:"Aujourd'hui, chaque député est élu dans une circonscription au scrutin majoritaire à deux tours. Des propositions de loi transpartisanes ont été déposées fin 2025 (MoDem, Renaissance, Écologistes, PS), sans vote en séance à notre connaissance.",
   pour:"L'Assemblée refléterait mieux les choix des électeurs, et les partis seraient poussés à négocier.",
@@ -661,12 +584,7 @@ const QUESTIONS = [
   ctx:"La loi a été définitivement adoptée par l'Assemblée le 15 juillet 2026 (291 pour, 241 contre), après trois lectures et le refus répété du Sénat, puis promulguée le 18 août 2026. Une loi sur les soins palliatifs a été adoptée en parallèle.",
   pour:"Chacun doit pouvoir choisir une fin de vie digne quand la souffrance devient insupportable.",
   contre:"Il faut d'abord développer les soins palliatifs ; la loi pourrait mettre une pression sur les plus vulnérables.",
-  prog:L([2,1,2,2,1,1,0,-1,-2,-1,-2]),votes:L([2,1,2,2,1,1,-0.5,-2,-2,-1.5,null]),
-  scrutins:[
-   {date:"27 mai 2025 → 15 juil. 2026",title:"Loi sur l'aide à mourir",result:"Adoptée définitivement : 291 pour, 241 contre, 29 abstentions",
-    groups:"Liberté de vote dans plusieurs groupes. 1re lecture : RN 19 pour / 101 contre, EPR 64 pour / 11 contre. 2e lecture : Horizons 14 pour / 18 contre, Droite républicaine 5 pour / 42 contre. Pour le vote final, RN, UDR et LR avaient annoncé voter contre.",
-    type:"fond",analysis:"Sujet de conscience : les votes traversent les groupes. Au Sénat, une motion de procédure (« question préalable », adoptée 169 contre 164) a mis fin à l'examen sans débattre des articles. C'est un refus de principe, et le dernier mot est revenu à l'Assemblée.",
-    src:"datan.fr ; Assemblée nationale ; Sénat"}]},
+  prog:L([2,1,2,2,1,1,0,-1,-2,-1,-2]),votes:null},
  {id:"cannabis",theme:"societe",text:"Légaliser le cannabis avec une vente encadrée par l'État.",
   ctx:"La France compte parmi les plus gros consommateurs d'Europe malgré une loi parmi les plus sévères. Le trafic de drogue alimente une violence croissante.",
   pour:"La légalisation priverait les trafiquants de revenus et permettrait de mieux protéger la santé.",
@@ -674,17 +592,6 @@ const QUESTIONS = [
   prog:L([2,0,2,1,-1,-1,-1,-2,-2,-2,-2]),votes:null}
 ];
 /* Scrutins de contexte, non rattachés à une question */
-const EXTRA_SCRUTINS = [
- {date:"2 fév. 2026",title:"Budget 2026 : adopté sans vote grâce au 49.3",result:"Motions de censure rejetées (celle du RN : 135 voix)",
-  groups:"Sébastien Lecornu, qui avait promis d'y renoncer, a utilisé trois fois l'article 49.3. La gauche (hors PS) et le RN ont déposé des motions de censure ; le PS ne les a pas votées.",
-  type:"politique",analysis:"En l'absence de majorité, le budget ne passe pas par un vote. Le PS, sans soutenir le gouvernement, refuse de le renverser en échange de concessions (suspension des retraites). C'est un équilibre politique plus qu'un accord sur le contenu du budget.",
-  src:"France 24 ; LCP"},
- {date:"4 nov. 2026",title:"Budget 2027 : partie « recettes » rejetée en 1re lecture",result:"Rejetée : 0 pour, 458 contre, 2 abstentions",
-  groups:"Aucun groupe n'a voté pour, y compris les soutiens du gouvernement. Le texte initial du gouvernement est transmis au Sénat.",
-  type:"politique",analysis:"Après des semaines d'amendements, chaque camp refusait la version modifiée par les autres : la gauche rejetait les économies, la droite et le centre les hausses d'impôts votées en séance. Rejeter le texte permet de repartir de la version initiale au Sénat. Si aucun budget n'est adopté à temps, une « loi spéciale » permettrait de lever l'impôt et de payer les dépenses courantes.",
-  src:"Assemblée nationale ; Vie publique"}
-];
-
 const MORE_QUESTIONS = [
  {id:"isf",theme:"eco",text:"Rétablir un impôt sur la fortune (ISF), supprimé en 2018.",
   ctx:"L'ISF a été remplacé en 2018 par l'impôt sur la fortune immobilière (IFI), qui ne porte plus sur les placements financiers. Le RN propose un « impôt sur la fortune financière » ; la gauche un ISF avec un volet climatique.",
@@ -845,6 +752,76 @@ const MORE_QUESTIONS = [
 
 QUESTIONS.push(...MORE_QUESTIONS);
 const Q = Object.fromEntries(QUESTIONS.map(q=>[q.id,q]));
+const AN_GROUPS={"17-217":{"RN":[118,0,3],"LFI":[0,0,0],"PS":[1,51,0],"LR":[0,13,0],"ECO":[0,26,0],"MDM":[0,17,0],"HOR":[0,19,0],"PCF":[0,9,0],"UDR":[0,0,12],"REN":[0,58,0]},"17-3684":{"RN":[112,0,0],"LFI":[0,60,0],"PS":[67,0,0],"LR":[8,25,9],"ECO":[30,0,4],"MDM":[11,1,18],"HOR":[0,29,1],"PCF":[1,11,0],"UDR":[0,14,0],"REN":[3,5,67]},"17-4642":{"RN":[67,0,0],"LFI":[0,30,0],"PS":[55,0,0],"LR":[3,10,1],"ECO":[13,0,0],"MDM":[6,10,8],"HOR":[0,14,1],"PCF":[1,1,2],"UDR":[0,4,0],"REN":[7,5,33]},"17-881":{"RN":[0,0,28],"LFI":[37,0,0],"PS":[36,0,0],"LR":[0,3,0],"ECO":[38,0,0],"MDM":[0,9,0],"HOR":[0,7,3],"PCF":[5,0,0],"UDR":[0,4,0],"REN":[0,16,0]},"17-3300":{"RN":[0,88,0],"LFI":[60,0,0],"PS":[61,0,0],"LR":[0,28,0],"ECO":[33,0,0],"MDM":[0,18,2],"HOR":[0,21,1],"PCF":[12,0,0],"UDR":[0,5,0],"REN":[0,60,3]},"16-2965":{"REN":[102,0,0],"RN":[0,49,0],"LFI":[0,50,0],"LR":[36,0,1],"MDM":[31,0,0],"PS":[0,20,0],"HOR":[20,0,0],"ECO":[0,9,0],"PCF":[0,8,0]},"17-1214":{"RN":[0,50,0],"LFI":[40,0,0],"PS":[50,1,0],"LR":[8,6,0],"ECO":[19,0,0],"MDM":[7,1,2],"HOR":[8,5,0],"PCF":[10,0,0],"UDR":[2,2,0],"REN":[4,18,1]},"17-1607":{"RN":[0,0,8],"LFI":[23,0,0],"PS":[26,1,0],"LR":[4,2,0],"ECO":[17,0,0],"MDM":[8,1,1],"HOR":[5,0,1],"PCF":[7,0,0],"UDR":[0,0,0],"REN":[4,4,0]},"16-1409":{"REN":[98,0,0],"RN":[49,0,1],"LFI":[0,47,0],"LR":[36,0,0],"MDM":[31,0,0],"PS":[0,0,16],"HOR":[20,0,0],"ECO":[0,9,0],"PCF":[0,0,3]},"16-3213":{"REN":[131,20,17],"RN":[88,0,0],"LFI":[0,75,0],"LR":[62,0,0],"MDM":[30,5,15],"PS":[0,31,0],"HOR":[28,2,0],"ECO":[0,23,0],"PCF":[0,21,0]},"17-2190":{"RN":[56,0,0],"LFI":[27,0,0],"PS":[0,17,1],"LR":[6,0,0],"ECO":[0,14,0],"MDM":[0,2,4],"HOR":[1,2,1],"PCF":[0,0,0],"UDR":[4,0,0],"REN":[3,16,0]},"17-2580":{"RN":[57,0,0],"LFI":[0,14,0],"PS":[0,5,0],"LR":[4,0,0],"ECO":[0,8,0],"MDM":[0,8,0],"HOR":[0,4,2],"PCF":[0,1,0],"UDR":[4,0,0],"REN":[0,20,1]},"17-2653":{"RN":[122,0,0],"LFI":[0,71,0],"PS":[0,66,0],"LR":[2,0,46],"ECO":[0,37,0],"MDM":[0,36,0],"HOR":[0,34,0],"PCF":[0,13,0],"UDR":[16,0,0],"REN":[0,90,1]},"17-2957":{"RN":[119,0,2],"LFI":[0,71,0],"PS":[0,65,0],"LR":[47,0,1],"ECO":[0,38,0],"MDM":[26,9,1],"HOR":[26,3,4],"PCF":[0,17,0],"UDR":[16,0,0],"REN":[64,14,10]},"16-3461":{"REN":[169,0,0],"RN":[0,0,88],"LFI":[0,75,0],"LR":[49,0,11],"MDM":[49,0,1],"PS":[31,0,0],"HOR":[30,0,0],"ECO":[20,1,0],"PCF":[0,22,0]},"17-6736":{"RN":[119,0,0],"LFI":[0,71,0],"PS":[64,1,0],"LR":[47,0,0],"ECO":[1,36,1],"MDM":[37,0,0],"HOR":[35,0,0],"PCF":[0,14,3],"UDR":[16,0,0],"REN":[88,0,0]},"17-7905":{"RN":[97,0,0],"LFI":[0,62,0],"PS":[46,1,0],"LR":[44,0,0],"ECO":[1,36,1],"MDM":[26,0,0],"HOR":[35,0,0],"PCF":[0,14,1],"UDR":[14,0,0],"REN":[86,0,0]},"17-2107":{"RN":[19,101,3],"LFI":[62,1,3],"PS":[59,4,2],"LR":[7,34,8],"ECO":[33,1,1],"MDM":[20,9,7],"HOR":[14,13,6],"PCF":[12,1,3],"UDR":[0,16,0],"REN":[64,11,14]},"17-8280":{"RN":[12,106,0],"LFI":[61,2,3],"PS":[57,4,6],"LR":[5,41,2],"ECO":[33,2,1],"MDM":[20,16,0],"HOR":[16,18,1],"PCF":[10,2,3],"UDR":[0,17,0],"REN":[64,18,9]},"17-5284":{"RN":[118,0,0],"LFI":[71,0,0],"PS":[5,0,0],"LR":[1,0,0],"ECO":[32,0,0],"MDM":[0,0,0],"HOR":[0,0,0],"PCF":[14,0,0],"UDR":[16,0,0],"REN":[0,0,0]},"17-5285":{"RN":[115,0,0],"LFI":[0,0,0],"PS":[0,0,0],"LR":[2,0,0],"ECO":[0,0,0],"MDM":[0,0,0],"HOR":[0,0,0],"PCF":[0,0,0],"UDR":[16,0,0],"REN":[0,0,0]},"17-9759":{"RN":[0,117,0],"LFI":[0,68,0],"PS":[0,27,0],"LR":[0,38,0],"ECO":[0,27,0],"MDM":[0,27,0],"HOR":[0,35,0],"PCF":[0,15,2],"UDR":[0,14,0],"REN":[0,63,0]}};
+const AN_SYN={"17-217":["119","197","18"],"17-3684":["255","146","104"],"17-4642":["162","75","46"],"17-881":["116","39","31"],"17-3300":["172","228","6"],"16-2965":["190","147","5"],"17-1214":["155","85","3"],"17-1607":["99","9","10"],"16-1409":["244","57","21"],"16-3213":["349","186","38"],"17-2190":["98","51","6"],"17-2580":["65","62","4"],"17-2653":["142","377","47"],"17-2957":["316","223","25"],"16-3461":["372","99","101"],"17-6736":["440","122","4"],"17-7905":["375","113","2"],"17-2107":["305","199","57"],"17-8280":["291","241","29"],"17-5284":null,"17-5285":null,"17-9759":["0","458","2"]};
+
+/* =====================================================================
+   VOTES OFFICIELS — chiffres relevés sur les pages des scrutins publics de
+   l'Assemblée nationale (assemblee-nationale.fr), groupe par groupe :
+   [pour, contre, abstention]. Les autres sources autorisées : LCP, Public Sénat,
+   Conseil constitutionnel. Aucune interprétation des intentions des groupes.
+   ===================================================================== */
+const ST = {
+ adopte:{label:"Adopté",cls:"good"},
+ rejete:{label:"Rejeté",cls:"bad"},
+ censure:{label:"Censuré en partie (Conseil constitutionnel)",cls:"warn"},
+ info:{label:"Vote sans valeur contraignante",cls:"blue"}
+};
+const VTYPES = ST;
+const anUrl=k=>{const [l,n]=k.split("-");return `https://www.assemblee-nationale.fr/dyn/${l}/scrutins/${n}`;};
+const SCR = {
+ "17-217":{date:"31 oct. 2024",title:"Proposition de loi du RN visant à annuler les dernières réformes des retraites (vote sur l'ensemble)",st:"rejete",
+   facts:"Selon LCP, les principales mesures du texte avaient été supprimées en commission avant la séance. Les députés LFI n'ont pas pris part au vote.",src:"Assemblée nationale, scrutin n° 217 ; LCP"},
+ "17-3684":{date:"12 nov. 2025",title:"Article suspendant la réforme des retraites de 2023 (budget de la Sécurité sociale 2026)",st:"adopte",
+   facts:"La suspension provenait d'un amendement du gouvernement (scrutin n° 3683).",src:"Assemblée nationale, scrutins n° 3683 et 3684"},
+ "17-4642":{date:"5 déc. 2025",title:"Rétablissement de l'article suspendant la réforme des retraites, supprimé entre-temps (nouvelle lecture)",st:"adopte",facts:"",src:"Assemblée nationale, scrutin n° 4642"},
+ "17-881":{date:"20 fév. 2025",title:"Proposition de loi instaurant un impôt plancher de 2 % sur le patrimoine des ultra-riches (« taxe Zucman »)",st:"adopte",
+   facts:"Texte adopté en première lecture avec 186 votants sur 577 députés.",src:"Assemblée nationale, scrutin n° 881 ; LCP"},
+ "17-3300":{date:"31 oct. 2025",title:"Amendements instaurant la taxe Zucman dans le budget 2026",st:"rejete",facts:"",src:"Assemblée nationale, scrutin n° 3300 ; LCP"},
+ "16-2965":{date:"14 nov. 2023",title:"Loi « pour le plein emploi » (vote final), qui prévoit au moins 15 heures d'activité hebdomadaire pour les allocataires du RSA, sauf exemptions",st:"adopte",facts:"",src:"Assemblée nationale (XVIe législature), scrutin n° 2965"},
+ "17-1214":{date:"2 avr. 2025",title:"Rétablissement de l'article 1er de la proposition de loi transpartisane contre les déserts médicaux (régulation de l'installation des médecins)",st:"adopte",facts:"",src:"Assemblée nationale, scrutin n° 1214"},
+ "17-1607":{date:"7 mai 2025",title:"Proposition de loi transpartisane contre les déserts médicaux (vote sur l'ensemble, 1re lecture)",st:"adopte",facts:"Le Sénat a ensuite adopté son propre texte sur l'accès aux soins.",src:"Assemblée nationale, scrutin n° 1607 ; Public Sénat"},
+ "16-1409":{date:"11 avr. 2023",title:"Loi relative aux Jeux olympiques et paralympiques de 2024 (vote final), qui autorise à titre expérimental la vidéosurveillance algorithmique",st:"adopte",
+   facts:"Ce vote porte sur l'ensemble de la loi, et pas seulement sur la vidéosurveillance : il n'est pas utilisé pour le calcul.",src:"Assemblée nationale (XVIe législature), scrutin n° 1409"},
+ "16-3213":{date:"19 déc. 2023",title:"Loi « pour contrôler l'immigration, améliorer l'intégration » (vote final)",st:"censure",
+   facts:"Le 25 janvier 2024, le Conseil constitutionnel a déclaré contraires à la Constitution 35 de ses dispositions, en grande partie pour un motif de procédure (dispositions sans lien avec le texte initial). La loi mêlant des mesures de durcissement et d'intégration, ce vote n'est pas utilisé pour le calcul.",src:"Assemblée nationale (XVIe législature), scrutin n° 3213 ; Conseil constitutionnel, décision n° 2023-863 DC"},
+ "17-2190":{date:"28 mai 2025",title:"Article 15 ter du projet de loi de simplification de la vie économique, supprimant les zones à faibles émissions (ZFE)",st:"adopte",facts:"",src:"Assemblée nationale, scrutin n° 2190 ; LCP"},
+ "17-2580":{date:"19 juin 2025",title:"Amendement instaurant un moratoire sur les nouveaux projets éoliens et photovoltaïques",st:"adopte",facts:"Adopté avec 131 votants sur 577 députés.",src:"Assemblée nationale, scrutin n° 2580"},
+ "17-2653":{date:"24 juin 2025",title:"Proposition de loi de programmation énergie-climat 2025-2035, modifiée notamment par le moratoire (vote sur l'ensemble)",st:"rejete",facts:"",src:"Assemblée nationale, scrutin n° 2653"},
+ "17-2957":{date:"8 juil. 2025",title:"Loi « visant à lever les contraintes à l'exercice du métier d'agriculteur », dite loi Duplomb (vote final)",st:"censure",
+   facts:"Le 7 août 2025, le Conseil constitutionnel a censuré plusieurs dispositions, dont celle permettant de déroger à l'interdiction de certains pesticides néonicotinoïdes.",src:"Assemblée nationale, scrutin n° 2957 ; Conseil constitutionnel, décision n° 2025-891 DC"},
+ "16-3461":{date:"12 mars 2024",title:"Déclaration du gouvernement sur l'accord de sécurité franco-ukrainien (article 50-1 de la Constitution)",st:"info",facts:"",src:"Assemblée nationale (XVIe législature), scrutin n° 3461"},
+ "17-6736":{date:"19 mai 2026",title:"Projet de loi actualisant la programmation militaire 2024-2030 (1re lecture)",st:"adopte",facts:"",src:"Assemblée nationale, scrutin n° 6736"},
+ "17-7905":{date:"1er juil. 2026",title:"Projet de loi actualisant la programmation militaire 2024-2030 (vote final)",st:"adopte",facts:"",src:"Assemblée nationale, scrutin n° 7905"},
+ "17-2107":{date:"27 mai 2025",title:"Proposition de loi relative au droit à l'aide à mourir (1re lecture)",st:"adopte",facts:"",src:"Assemblée nationale, scrutin n° 2107"},
+ "17-8280":{date:"15 juil. 2026",title:"Proposition de loi relative au droit à l'aide à mourir (lecture définitive)",st:"adopte",facts:"Loi promulguée le 18 août 2026.",src:"Assemblée nationale, scrutin n° 8280 ; Sénat"},
+ "17-5284":{date:"2 fév. 2026",title:"Motion de censure déposée par des députés LFI, écologistes et GDR, après l'utilisation du 49.3 sur le budget 2026",st:"rejete",facts:"Une motion de censure n'est adoptée qu'avec 289 voix ; seuls les votes « pour » sont comptés.",src:"Assemblée nationale, scrutin n° 5284 ; LCP"},
+ "17-5285":{date:"2 fév. 2026",title:"Motion de censure déposée par des députés RN et UDR, après l'utilisation du 49.3 sur le budget 2026",st:"rejete",facts:"Le budget 2026 a été définitivement adopté après le rejet des deux motions.",src:"Assemblée nationale, scrutin n° 5285 ; LCP"},
+ "17-9759":{date:"4 nov. 2026",title:"Première partie (recettes) du projet de loi de finances pour 2027",st:"rejete",facts:"Aucun député n'a voté pour. Le texte est considéré comme rejeté en première lecture et le Sénat est saisi du texte initial du gouvernement.",src:"Assemblée nationale, scrutin n° 9759 ; Vie publique"}
+};
+Object.entries(SCR).forEach(([k,v])=>{v.key=k;v.groups=AN_GROUPS[k];v.syn=AN_SYN[k];});
+/* Propositions comparées aux votes : seulement quand l'objet du scrutin correspond directement à la proposition. */
+const QSCR = {
+ retraite62:{score:[],show:["17-217","17-3684","17-4642"],note:"Aucun de ces votes ne porte exactement sur un retour à 62 ans : ils ne sont pas utilisés pour le calcul."},
+ zucman:{score:["17-881","17-3300"],show:["17-881","17-3300"]},
+ rsa:{score:["16-2965"],show:["16-2965"]},
+ medecins:{score:["17-1214","17-1607"],show:["17-1214","17-1607"]},
+ vsa:{score:[],show:["16-1409"]},
+ immig:{score:[],show:["16-3213"]},
+ zfe:{score:["17-2190"],show:["17-2190"]},
+ eolien:{score:["17-2580"],show:["17-2580","17-2653"]},
+ duplomb:{score:["17-2957"],show:["17-2957"]},
+ ukraine:{score:["16-3461"],show:["16-3461"]},
+ defense:{score:["17-6736","17-7905"],show:["17-6736","17-7905"]},
+ findevie:{score:["17-2107","17-8280"],show:["17-2107","17-8280"]}
+};
+const EXTRA_SCRUTINS=["17-5284","17-5285","17-9759"].map(k=>SCR[k]);
+function groupPos(g){if(!g)return null;const [p,c,a]=g;const t=p+c+a;if(t<3)return null;return Math.max(-2,Math.min(2,Math.round(4*(p-c)/t)/2));}
+QUESTIONS.forEach(q=>{const d=QSCR[q.id];q.votes=null;delete q.scrutins;delete q.voteNote;if(!d)return;
+  q.scrutins=d.show.map(k=>SCR[k]);if(d.note)q.voteNote=d.note;
+  if(d.score.length){const v={};ORDER.forEach(pid=>{const xs=d.score.map(k=>groupPos(AN_GROUPS[k][pid])).filter(x=>x!=null);v[pid]=xs.length?Math.round(2*xs.reduce((a,b)=>a+b,0)/xs.length)/2:null;});q.votes=v;}
+});
+
 
 const PRIORITIES = [
  {id:"pouvoir",label:"Pouvoir d'achat",d:"Salaires, prix, factures",qs:["smic","tva_energie","marche_elec","loyers","impotsprod","prix_planchers"],
@@ -884,7 +861,7 @@ const PRIORITIES = [
   data:"Depuis la dissolution de 2024, aucune majorité ne se dégage à l'Assemblée. Le budget 2026 n'est passé que par le 49.3, et le budget 2027 a été rejeté en première lecture.",
   approaches:[["Nouvelle Constitution (VIe République)","LFI, PCF, Écologistes"],["Proportionnelle et référendums","RN, MoDem, Reconquête, UDR"],["Garder la Ve République et sa stabilité","Renaissance, Horizons, LR"]]},
  {id:"europe",label:"Europe et monde",d:"UE, défense, guerre en Ukraine",qs:["ue","droitfr","frexit","otan","ukraine","defense","israel","mercosur"],
-  data:"La guerre en Ukraine (négociations en cours fin 2026), les tensions au Moyen-Orient et la relation incertaine avec les États-Unis relancent le débat sur la défense et l'autonomie européennes. Le budget militaire augmente de 36 milliards d'euros d'ici 2030.",
+  data:"La guerre en Ukraine et la relation avec les États-Unis relancent le débat sur la défense et l'autonomie européennes. Le budget militaire augmente de 36 milliards d'euros d'ici 2030.",
   approaches:[["Europe plus intégrée, défense commune","Renaissance, MoDem, Horizons, Écologistes, PS"],["Europe des nations, primauté du droit français","RN, UDR, Reconquête, LR (en partie)"],["Rompre avec l'Europe libérale, non-alignement","LFI, PCF"]]},
  {id:"inegalites",label:"Inégalités",d:"Pauvreté, richesse, territoires",qs:["zucman","isf","heritage","smic","priorite"],
   data:"Le taux de pauvreté reste à 15,4 % en 2024, son plus haut niveau depuis 1996 (9,8 millions de personnes, dont 22,4 % des enfants). Selon l'INSEE, la pauvreté devient de plus en plus durable.",
@@ -937,90 +914,75 @@ const GLOSSARY = [
    o = { idProposition: [position, "mesure telle qu'écrite dans le programme"] }.
    ann = annonces publiques hors programme officiel : affichées, jamais comptées. Aucune position n'est déduite. */
 const CANDIDATES = [
- {id:"melenchon",name:"Jean-Luc Mélenchon",mv:"La France insoumise",color:"#cc2f52",prog:"officiel",progDoc:"« L'Avenir en commun », édition mise à jour publiée le 6 novembre 2026",status:"Déclaré.",
-  o:{retraite62:[2,"Retraite à 60 ans"],smic:[2,"SMIC porté à 1 600 ou 1 700 € net (les comptes rendus divergent sur le montant)"],isf:[2,"Rétablissement de l'ISF avec un volet climatique"]},
-  ann:[],src:"LCP, franceinfo (nov. 2026)"},
- {id:"philippe",name:"Édouard Philippe",mv:"Horizons",color:"#1d93c9",prog:"partiel",progDoc:"Tome 1 du programme (142 propositions), présenté le 18 novembre 2026 ; tome 2 annoncé pour janvier 2027",status:"Déclaré.",
-  o:{retraite62:[-2,"Âge de départ porté à 65 ans, 45 annuités"],capitalisation:[2,"Introduction d'une dose de capitalisation"],h35:[2,"Fin des 35 heures"],fonctionnaires:[2,"Suppression de 250 000 postes de fonctionnaires"],regle_or:[2,"Règle budgétaire inscrite dans la Constitution par référendum"],ukraine:[2,"Entrée de l'Ukraine dans l'OTAN"],service_national:[2,"Service national obligatoire"]},
-  ann:[],src:"Euronews, Public Sénat (nov. 2026)"},
- {id:"retailleau",name:"Bruno Retailleau",mv:"Les Républicains",color:"#2f63c7",prog:"non vérifié",progDoc:"Un volet logement aurait été présenté le 28 mai 2026 ; en attente de confirmation par une source de référence",status:"Désigné par les adhérents LR le 19 avril 2026.",
-  o:{},ann:[],src:"France 24, franceinfo (avril 2026)"},
- {id:"lepen",name:"Marine Le Pen",mv:"Rassemblement national",color:"#22377a",prog:"non publié",progDoc:"Aucun programme présidentiel complet publié en un document officiel à fin novembre 2026",status:"Candidate déclarée (juillet 2026). Pourvoi en cassation à juger d'ici début janvier 2027.",
-  o:{},ann:[],src:"LCP, Public Sénat (2026)"},
- {id:"glucksmann",name:"Raphaël Glucksmann",mv:"Place publique, vainqueur de la primaire de la gauche sociale-démocrate",color:"#e0588a",prog:"non vérifié",progDoc:"Document officiel non encore consulté",status:"Désigné le 11 octobre 2026 (66 %).",
-  o:{},ann:[],src:"Public Sénat, Ouest-France (oct. 2026)"},
- {id:"tondelier",name:"Marine Tondelier",mv:"Les Écologistes",color:"#2f9a4e",prog:"non vérifié",progDoc:"Programme dévoilé par Les Écologistes ; document officiel non consulté",status:"Candidature des Écologistes : statut exact en cours de vérification.",
-  o:{},ann:[],src:"En cours de vérification"},
- {id:"attal",name:"Gabriel Attal",mv:"Renaissance",color:"#d9a400",prog:"non publié",progDoc:"Pas de programme complet publié",status:"Déclaré le 22 mai 2026.",
-  o:{},ann:["100 000 fonctionnaires en moins (entretien, juillet 2026)"],src:"Acteurs publics (2026)"},
- {id:"villepin",name:"Dominique de Villepin",mv:"La France humaniste",color:"#5f6679",prog:"partiel",progDoc:"Textes thématiques publiés par La France humaniste (dont un volet économique en août 2026)",status:"Candidature annoncée fin novembre 2026 selon LCP ; collecte des parrainages en cours.",
-  o:{},ann:["Suppression de toutes les niches fiscales et sociales","Impôt unique sur le patrimoine","Déficit ramené à 3 % du PIB en fin de mandat"],src:"LCP (2026)"},
- {id:"roussel",name:"Fabien Roussel",mv:"Parti communiste français",color:"#a5221f",prog:"non publié",progDoc:"Programme 2027 détaillé non trouvé",status:"Candidature lancée en septembre 2026.",o:{},ann:["Baisse du prix de l'essence (Fête de l'Humanité 2026)"],src:"LCP (2026)"},
- {id:"lisnard",name:"David Lisnard",mv:"Nouvelle Énergie",color:"#5f6679",prog:"non vérifié",progDoc:"Document officiel non encore consulté",status:"Déclaré le 31 mars 2026.",o:{},ann:[],src:"Toute l'Europe (2026)"},
- {id:"zemmour",name:"Éric Zemmour",mv:"Reconquête",color:"#7b4596",prog:"non publié",progDoc:"Programme 2027 non publié",status:"Déclaré (automne 2026).",o:{},ann:["« Remigration » des étrangers délinquants et chômeurs de longue durée (déclarations)"],src:"AFP, LCP (2026)"},
- {id:"arthaud",name:"Nathalie Arthaud",mv:"Lutte ouvrière",color:"#5f6679",prog:"non vérifié",progDoc:"Brochure de campagne publiée en mai 2026, présentée comme une campagne « de classe » plutôt qu'un programme de gouvernement",status:"Déclarée (mai 2026).",o:{},ann:[],src:"Lutte ouvrière (document de campagne, mai 2026) ; LCP (nov. 2026)"},
- {id:"kazib",name:"Anasse Kazib",mv:"Révolution permanente",color:"#5f6679",prog:"non publié",progDoc:"Programme détaillé non trouvé",status:"Déclaré (juin 2026).",o:{},ann:[],src:"LCP (nov. 2026)"},
- {id:"nda",name:"Nicolas Dupont-Aignan",mv:"Debout la France",color:"#5f6679",prog:"non publié",progDoc:"Programme 2027 détaillé non trouvé",status:"Déclaré (mars 2025).",o:{},ann:[],src:"LCP (nov. 2026)"},
- {id:"philippot",name:"Florian Philippot",mv:"Les Patriotes",color:"#5f6679",prog:"non publié",progDoc:"Programme 2027 détaillé non trouvé",status:"Déclaré.",o:{},ann:[],src:"LCP (nov. 2026)"},
- {id:"asselineau",name:"François Asselineau",mv:"Union populaire républicaine",color:"#5f6679",prog:"non publié",progDoc:"Programme 2027 détaillé non trouvé",status:"Déclaré.",o:{},ann:[],src:"LCP (nov. 2026)"},
- {id:"riner",name:"Teddy Riner",mv:"Sans étiquette",color:"#5f6679",prog:"non publié",progDoc:"Pas de programme publié",status:"Déclaré le 9 novembre 2026.",o:{},ann:["Une réforme des retraites, car « le système actuel ne tient pas »","Augmenter le salaire net"],src:"LCP, Le Parisien (nov. 2026)"}
+ {id:"melenchon",name:"Jean-Luc Mélenchon",mv:"La France insoumise",color:"#cc2f52",prog:"officiel",progDoc:"« L'Avenir en commun », nouvelle édition publiée le 6 novembre 2026 (1 069 mesures)",status:"Déclaré. Le 30 novembre 2026, Les Écologistes ont annoncé un accord pour soutenir sa candidature, soumis au vote de leurs adhérents du 10 au 13 décembre.",
+  o:{retraite62:[2,"Rétablir le droit à la retraite à 60 ans à taux plein après 40 annuités"],smic:[2,"SMIC porté à 1 700 € net"],isf:[2,"Rétablissement de l'ISF avec un volet climatique"],zucman:[2,"Taxation des patrimoines de plus de 100 millions d'euros"]},
+  ann:[],src:"LCP, Public Sénat (nov. 2026)"},
+ {id:"philippe",name:"Édouard Philippe",mv:"Horizons",color:"#1d93c9",prog:"partiel",progDoc:"Projet présenté en septembre et novembre 2026 ; un second volet est annoncé",status:"Déclaré.",
+  o:{retraite62:[-2,"Âge légal porté à 65 ans et durée de cotisation à 45 ans, en moins de dix ans"],capitalisation:[2,"Système mixte associant répartition et capitalisation, avec un fonds collectif obligatoire"],h35:[1,"Liberté pour les entreprises de négocier une durée du travail au-delà de 35 heures, heures supplémentaires défiscalisées"],fonctionnaires:[2,"Suppression de 250 000 postes de fonctionnaires"]},
+  ann:[],src:"LCP, Public Sénat (sept.-nov. 2026)"},
+ {id:"retailleau",name:"Bruno Retailleau",mv:"Les Républicains",color:"#2f63c7",prog:"non vérifié",progDoc:"Programme non encore vérifié sur une source autorisée",status:"Désigné candidat par les adhérents LR le 19 avril 2026.",o:{},ann:[],src:"LCP (avril 2026)"},
+ {id:"lepen",name:"Marine Le Pen",mv:"Rassemblement national",color:"#22377a",prog:"non publié",progDoc:"Pas de programme présidentiel complet publié",status:"Candidate déclarée. Condamnée en appel le 7 juillet 2026 ; la cour d'appel a fixé une inéligibilité de 45 mois dont 30 avec sursis, qu'elle a jugée déjà exécutée depuis le 31 mars 2025.",o:{},ann:[],src:"Cour d'appel de Paris (communiqué du 7 juil. 2026) ; LCP"},
+ {id:"glucksmann",name:"Raphaël Glucksmann",mv:"Place publique",color:"#e0588a",prog:"non vérifié",progDoc:"Programme non encore vérifié sur une source autorisée",status:"Désigné le 11 octobre 2026 par la primaire de la gauche sociale-démocrate, avec 66 % des voix.",o:{},ann:[],src:"Public Sénat (oct. 2026)"},
+ {id:"tondelier",name:"Marine Tondelier",mv:"Les Écologistes",color:"#2f9a4e",prog:"non publié",progDoc:"Sans objet si l'accord avec LFI est validé",status:"A annoncé le 30 novembre 2026 un accord avec LFI : Les Écologistes ne présenteraient pas de candidat et soutiendraient Jean-Luc Mélenchon, sous réserve du vote des adhérents (10-13 décembre).",o:{},ann:[],src:"LCP, Public Sénat (nov. 2026)"},
+ {id:"attal",name:"Gabriel Attal",mv:"Renaissance",color:"#d9a400",prog:"non publié",progDoc:"Pas de programme complet publié",status:"A officialisé sa candidature le 22 mai 2026.",o:{},ann:["Priorités annoncées : école, salaires, frontières, intelligence artificielle"],src:"LCP, Public Sénat (2026)"},
+ {id:"villepin",name:"Dominique de Villepin",mv:"La France humaniste",color:"#5f6679",prog:"non vérifié",progDoc:"Textes de programme non encore vérifiés sur une source autorisée",status:"Candidature officialisée le 20 novembre 2026 ; collecte des parrainages en cours.",o:{},ann:["« Nouvelle abolition des privilèges » et « big bang » fiscal"],src:"LCP (2026)"},
+ {id:"lisnard",name:"David Lisnard",mv:"Nouvelle Énergie",color:"#5f6679",prog:"non vérifié",progDoc:"Programme non encore vérifié sur une source autorisée",status:"A annoncé sa candidature et quitté LR le 31 mars 2026.",o:{},ann:[],src:"LCP, Public Sénat (2026)"},
+ {id:"roussel",name:"Fabien Roussel",mv:"Parti communiste français",color:"#a5221f",prog:"non publié",progDoc:"Programme 2027 non publié",status:"Déclaré.",o:{},ann:["Baisse des prix de l'essence (Fête de l'Humanité 2026)"],src:"LCP (2026)"},
+ {id:"zemmour",name:"Éric Zemmour",mv:"Reconquête",color:"#7b4596",prog:"non publié",progDoc:"Programme 2027 non publié",status:"A officialisé sa candidature.",o:{},ann:[],src:"LCP (2026)"},
+ {id:"arthaud",name:"Nathalie Arthaud",mv:"Lutte ouvrière",color:"#5f6679",prog:"non vérifié",progDoc:"Document de campagne publié en mai 2026, non encore analysé",status:"Déclarée.",o:{},ann:[],src:"LCP (nov. 2026)"},
+ {id:"kazib",name:"Anasse Kazib",mv:"Révolution permanente",color:"#5f6679",prog:"non publié",progDoc:"Programme non trouvé",status:"Déclaré.",o:{},ann:[],src:"LCP (nov. 2026)"},
+ {id:"nda",name:"Nicolas Dupont-Aignan",mv:"Debout la France",color:"#5f6679",prog:"non publié",progDoc:"Programme non trouvé",status:"Déclaré.",o:{},ann:[],src:"LCP (nov. 2026)"},
+ {id:"philippot",name:"Florian Philippot",mv:"Les Patriotes",color:"#5f6679",prog:"non publié",progDoc:"Programme non trouvé",status:"Déclaré.",o:{},ann:[],src:"LCP (nov. 2026)"},
+ {id:"asselineau",name:"François Asselineau",mv:"Union populaire républicaine",color:"#5f6679",prog:"non publié",progDoc:"Programme non trouvé",status:"Déclaré.",o:{},ann:[],src:"LCP (nov. 2026)"},
+ {id:"riner",name:"Teddy Riner",mv:"Sans étiquette",color:"#5f6679",prog:"non publié",progDoc:"Pas de programme publié",status:"A annoncé sa candidature le 9 novembre 2026.",o:{},ann:[],src:"LCP (nov. 2026)"}
 ];
-const OTHER_CANDIDATES = "Jean Lassalle, Francis Lalanne, Selma Labib, Mira Markovic, Juan Branco, Clara Egger, Antoine Mikolajczak, Joël Chevé et d'autres personnalités se sont aussi déclarés. François Hollande et Thierry Breton sont cités comme candidats possibles. Seule la liste officielle du Conseil constitutionnel, après la collecte des 500 parrainages (mars 2027), fera foi.";
+const OTHER_CANDIDATES = "LCP recense d'autres candidatures annoncées, dont celles de Jean Lassalle, Francis Lalanne, Selma Labib et Mira Markovic. Seule la liste officielle du Conseil constitutionnel, publiée après la collecte des 500 parrainages (mars 2027), fera foi.";
+
+/* Promesses écrites (attestées par une source autorisée) et votes officiels qui ont suivi. */
+const PROMISES = [
+ {parties:["LFI","PCF","ECO","PS"],promise:"Abroger la réforme des retraites de 2023 (programme du Nouveau Front populaire, législatives 2024).",src:"Public Sénat ; LCP",
+  outcome:"À ce jour, la réforme n'est pas abrogée : son application est suspendue jusqu'au 1er janvier 2028.",
+  follow:{
+   LFI:"N'a pas pris part au vote sur la proposition d'abrogation du RN (31 oct. 2024, scrutin 217). A voté contre l'article de suspension (60 contre, 12 nov. 2025, scrutin 3684) et contre son rétablissement (30 contre, 5 déc. 2025, scrutin 4642).",
+   PCF:"A voté contre la proposition du RN (9 contre, scrutin 217). Sur la suspension : 1 pour, 11 contre (scrutin 3684), puis 1 pour, 1 contre, 2 abstentions (scrutin 4642).",
+   ECO:"A voté contre la proposition du RN (26 contre, scrutin 217). A voté pour la suspension (30 pour, scrutin 3684 ; 13 pour, scrutin 4642).",
+   PS:"A voté contre la proposition du RN (1 pour, 51 contre, scrutin 217). A voté pour la suspension (67 pour, scrutin 3684 ; 55 pour, scrutin 4642)."}},
+ {parties:["LFI","PCF","ECO","PS"],promise:"Rétablir un impôt de solidarité sur la fortune « renforcé » (programme du Nouveau Front populaire, législatives 2024).",src:"Public Sénat",
+  outcome:"La taxe Zucman, impôt minimum sur les très grands patrimoines, a été adoptée en première lecture en février 2025 puis rejetée lors du budget 2026.",
+  follow:{LFI:"Pour la taxe Zucman (37 pour, scrutin 881 ; 60 pour, scrutin 3300).",PCF:"Pour (5 pour, scrutin 881 ; 12 pour, scrutin 3300).",ECO:"Pour (38 pour, scrutin 881 ; 33 pour, scrutin 3300).",PS:"Pour (36 pour, scrutin 881 ; 61 pour, scrutin 3300)."}},
+ {parties:["RN"],promise:"Remplacer l'impôt sur la fortune immobilière par un « impôt sur la fortune financière » qui exclurait l'outil de travail et la résidence principale.",src:"Public Sénat",
+  outcome:"En octobre 2025, l'Assemblée a adopté en première lecture un amendement créant un « impôt sur la fortune improductive », voté notamment par le RN.",
+  follow:{RN:"Abstention sur la taxe Zucman en février 2025 (28 abstentions, scrutin 881), vote contre en octobre 2025 (88 contre, scrutin 3300). Vote pour l'« impôt sur la fortune improductive » (octobre 2025, selon LCP)."}}
+];
+const PSTATUS={};
+
+/* Votes à noter (faits officiels, sans interprétation) et décisions de justice vérifiées. */
+const INTEGRITY = {
+ LFI:{evol:[{t:"Retraites : n'a pas pris part au vote sur la proposition d'abrogation du RN (oct. 2024) ; a voté contre la suspension de la réforme (nov. et déc. 2025).",why:"Assemblée nationale, scrutins 217, 3684 et 4642."}],
+  justice:[{s:"definitive",vf:"2 déc. 2026",t:"Perquisition de 2018",d:"Le 9 décembre 2019, le tribunal correctionnel de Bobigny a condamné Jean-Luc Mélenchon à trois mois de prison avec sursis et 8 000 € d'amende, notamment pour rébellion et provocation, lors de la perquisition du siège de LFI en octobre 2018. Il a annoncé ne pas faire appel.",src:"Public Sénat (déc. 2019)"}]},
+ PCF:{evol:[],justice:[]},
+ ECO:{evol:[{t:"Défense : contre l'actualisation de la programmation militaire (36 contre, mai 2026 ; 36 contre, juillet 2026).",why:"Assemblée nationale, scrutins 6736 et 7905."}],justice:[]},
+ PS:{evol:[{t:"Motion de censure du 2 février 2026 déposée par LFI, les écologistes et la GDR : 5 députés socialistes ont voté pour.",why:"Assemblée nationale, scrutin 5284."}],justice:[]},
+ REN:{evol:[{t:"Suspension de la réforme des retraites, issue d'un amendement du gouvernement : 3 pour, 5 contre, 67 abstentions dans le groupe EPR (12 nov. 2025).",why:"Assemblée nationale, scrutins 3683 et 3684."}],justice:[]},
+ MDM:{evol:[],justice:[{s:"appel",vf:"2 déc. 2026",t:"Assistants parlementaires européens",d:"En février 2024, le tribunal correctionnel de Paris a condamné le MoDem, en tant que parti, à 300 000 € d'amende ferme, et a relaxé François Bayrou. Le parquet a fait appel : la décision d'appel n'était pas rendue au 2 décembre 2026.",src:"Public Sénat"}]},
+ HOR:{evol:[],justice:[]},
+ LR:{evol:[],justice:[
+   {s:"appel",vf:"2 déc. 2026",t:"Financement libyen de la campagne de 2007 (Nicolas Sarkozy, ancien président de l'UMP)",d:"Condamné en appel le 30 novembre 2026 à cinq ans de prison ferme. N. Sarkozy n'est plus dirigeant du parti.",src:"LCP (30 nov. 2026)"},
+   {s:"definitive",vf:"2 déc. 2026",t:"Affaire des écoutes (Nicolas Sarkozy)",d:"Le 18 décembre 2024, la Cour de cassation a rejeté son pourvoi : condamnation définitive à trois ans de prison dont un an ferme sous bracelet électronique.",src:"Public Sénat (déc. 2024)"},
+   {s:"definitive",vf:"2 déc. 2026",t:"Affaire Bygmalion (Nicolas Sarkozy)",d:"La Cour de cassation a rejeté son pourvoi : la condamnation pour financement illégal de la campagne de 2012 (un an de prison dont six mois avec sursis) est définitive.",src:"Public Sénat (2025)"}]},
+ UDR:{evol:[],justice:[]},
+ RN:{evol:[{t:"Taxe Zucman : 28 abstentions (février 2025), puis 88 votes contre (octobre 2025).",why:"Assemblée nationale, scrutins 881 et 3300."},
+           {t:"Régulation de l'installation des médecins : 50 votes contre l'article clé (avril 2025), puis 8 abstentions sur l'ensemble du texte (mai 2025).",why:"Assemblée nationale, scrutins 1214 et 1607."}],
+  justice:[{s:"appel",vf:"2 déc. 2026",t:"Assistants parlementaires européens du FN-RN (2004-2016)",d:"Le 7 juillet 2026, la cour d'appel de Paris a déclaré le RN, en tant que parti, coupable de complicité de détournement de fonds publics et de recel par personne morale : 2 millions d'euros d'amende dont 1 million avec sursis, et confiscation de 1 million d'euros. Marine Le Pen a été condamnée à trois ans de prison dont deux avec sursis (partie ferme sous surveillance électronique) et à 45 mois d'inéligibilité dont 30 avec sursis. Le préjudice du Parlement européen est évalué à 2,8 millions d'euros. L'arrêt peut faire l'objet d'un pourvoi en cassation.",src:"Cour d'appel de Paris (communiqué et tableau des peines du 7 juil. 2026)"}]},
+ REC:{evol:[],justice:[{s:"definitive",vf:"2 déc. 2026",t:"Propos publics d'Éric Zemmour",d:"Condamnation devenue définitive en 2019, après le rejet de son pourvoi, à 3 000 € d'amende pour provocation à la haine religieuse, pour des propos tenus en 2016.",src:"Public Sénat (2019)"}]}
+};
 
 /* Intégrité. PROMISES : promesse écrite et documentée, puis votes qui ont suivi.
    Statuts : tenue, partielle, maintenue (promesse défendue mais non obtenue), non tenue. */
-const PROMISES = [
- {parties:["LFI","PCF","ECO","PS"],promise:"Abroger la réforme des retraites de 2023 (programme du Nouveau Front populaire, législatives 2024).",
-  follow:{PS:["partielle","A obtenu puis voté la suspension de la réforme jusqu'en 2028 (nov.-déc. 2025), en échange de sa non-censure du gouvernement."],
-          LFI:["maintenue","A refusé de voter le texte d'abrogation du RN (oct. 2024), puis a voté contre la suspension, jugée insuffisante (nov. 2025). Continue de demander l'abrogation."],
-          PCF:["maintenue","S'est abstenu sur le rétablissement de la suspension (déc. 2025), jugée insuffisante."],
-          ECO:["inconnue","Vote du groupe sur la suspension non détaillé dans nos sources."]},
-  src:"Programme NFP 2024 ; NosParlementaires ; franceinfo ; LCP"},
- {parties:["RN"],promise:"Revenir sur la réforme des retraites, avec un départ plus tôt pour les carrières longues (législatives 2024).",
-  follow:{RN:["tenue","A déposé et voté une proposition d'abrogation (oct. 2024, rejetée), puis a voté la suspension (111 voix, nov. 2025)."]},
-  src:"LCP ; NosParlementaires"},
- {parties:["REN"],promise:"Maintenir la réforme des retraites de 2023 (camp présidentiel, législatives 2024).",
-  follow:{REN:["partielle","Le groupe EPR s'est abstenu sur la suspension proposée par son propre gouvernement (nov. 2025) : il ne l'a ni défendue ni bloquée."]},
-  src:"NosParlementaires"},
- {parties:["LFI","PCF","ECO","PS"],promise:"Taxer davantage les plus hauts patrimoines (programme NFP 2024).",
-  follow:{LFI:["tenue","A voté la taxe Zucman (fév. et oct. 2025)."],PCF:["tenue","A voté la taxe Zucman (fév. et oct. 2025)."],ECO:["tenue","A porté et voté la taxe Zucman (fév. 2025) et l'a revotée en oct. 2025."],PS:["tenue","A voté la taxe Zucman et proposé une version allégée (oct. 2025)."]},
-  src:"NosParlementaires ; LCP"},
- {parties:["RN"],promise:"Remplacer l'impôt sur la fortune immobilière par un « impôt sur la fortune financière » (programmes 2022 et 2024).",
-  follow:{RN:["tenue","A voté contre la taxe Zucman en oct. 2025 et pour un amendement créant un « impôt sur la fortune improductive », que ses opposants ont rapproché de cette promesse."]},
-  src:"LCP ; Public Sénat"},
- {parties:["REN","MDM"],promise:"Légiférer sur la fin de vie (engagement d'Emmanuel Macron, 2022).",
-  follow:{REN:["tenue","EPR a majoritairement voté la loi sur l'aide à mourir (64 pour, 11 contre en 1re lecture, mai 2025) ; loi adoptée en juillet 2026."],MDM:["tenue","Texte porté par Olivier Falorni (Les Démocrates) ; adopté définitivement en juillet 2026."]},
-  src:"datan.fr ; Assemblée nationale"}
-];
-const PSTATUS={tenue:["Promesse tenue dans les votes","good"],partielle:["Tenue en partie","blue"],maintenue:["Défendue, non obtenue","warn"],"non tenue":["Non tenue","bad"],inconnue:["Vote non documenté",""]};
-
 /* Évolutions de position : rapportées avec la raison avancée, sans jugement. */
-const INTEGRITY = {
- LFI:{evol:[{t:"ZFE : vote pour leur suppression en mai 2025, opposition au texte du RN qui la proposait en octobre 2026.",why:"Les opposants au texte de 2026, dont la gauche, ont dit vouloir réformer les ZFE plutôt qu'une « suppression sèche » sans alternative."}],
-  justice:[
-   {s:"enquete",vf:"1er déc. 2026",t:"Comptes de la campagne présidentielle 2017",d:"Information judiciaire close en 2026 avec quatre mises en examen, dont le trésorier du mouvement et Sophia Chikirou. Jean-Luc Mélenchon et Manuel Bompard n'ont pas été mis en examen. La décision sur un éventuel procès n'est pas connue. LFI conteste le dossier.",src:"Le Club des juristes, Europe 1 (2026)"},
-   {s:"definitive",vf:"1er déc. 2026",t:"Perquisition de 2018",d:"Le 9 décembre 2019, le tribunal correctionnel de Bobigny a condamné Jean-Luc Mélenchon à trois mois de prison avec sursis et 8 000 € d'amende, notamment pour rébellion et provocation, lors de la perquisition du siège de LFI en octobre 2018. Il a annoncé ne pas faire appel, ce qui rend la condamnation définitive. Il a dénoncé un « jugement politique ».",src:"Public Sénat (déc. 2019)"}]},
- PCF:{evol:[],justice:[]},
- ECO:{evol:[],justice:[]},
- PS:{evol:[{t:"Ne vote pas les motions de censure contre le gouvernement Lecornu (février 2026) tout en restant dans l'opposition.",why:"Le PS l'a présenté comme la contrepartie de la suspension de la réforme des retraites et de l'adoption d'un budget."}],justice:[]},
- REN:{evol:[{t:"Abstention sur la suspension de la réforme des retraites proposée par son propre gouvernement (novembre 2025).",why:"Mesure concédée au PS pour éviter une censure, alors que le groupe avait défendu la réforme."}],
-  justice:[{s:"enquete",vf:"1er déc. 2026",t:"Rôle de cabinets de conseil (dont McKinsey) dans les campagnes d'Emmanuel Macron",d:"Informations judiciaires ouvertes en 2022 (comptes de campagne 2017 et 2022, favoritisme). Aucune décision de justice à ce jour.",src:"Public Sénat (2022)"}]},
- MDM:{evol:[],justice:[{s:"appel",vf:"1er déc. 2026",t:"Assistants parlementaires européens (2005-2017)",d:"En février 2024, le MoDem (en tant que parti) a été condamné en première instance à 350 000 € d'amende dont 300 000 € ferme ; François Bayrou a été relaxé. Le parquet a fait appel ; décision attendue le 17 décembre 2026.",src:"Le Club des juristes, Public Sénat, Euronews (2024-2026)"}]},
- HOR:{evol:[],justice:[]},
- LR:{evol:[],justice:[
-   {s:"appel",vf:"1er déc. 2026",t:"Financement libyen de la campagne de 2007 (Nicolas Sarkozy, ancien président de l'UMP)",d:"Condamné en appel le 30 novembre 2026 à cinq ans de prison ferme pour association de malfaiteurs. Pourvoi en cassation annoncé. N. Sarkozy n'est plus dirigeant du parti.",src:"France 24, LCP (30 nov. 2026)"},
-   {s:"definitive",vf:"1er déc. 2026",t:"Affaire des écoutes (Nicolas Sarkozy)",d:"Le 18 décembre 2024, la Cour de cassation a rejeté son pourvoi : condamnation définitive à trois ans de prison dont un an ferme sous bracelet électronique, pour corruption et trafic d'influence. Il maintient son innocence et a saisi la Cour européenne des droits de l'homme (recours non suspensif).",src:"Le Club des juristes, Public Sénat (déc. 2024)"},
-   {s:"definitive",vf:"1er déc. 2026",t:"Affaire Bygmalion (Nicolas Sarkozy)",d:"Condamnation pour financement illégal de la campagne de 2012, rendue définitive par la Cour de cassation le 26 novembre 2025.",src:"Le Temps, RTBF (nov. 2025)"}]},
- UDR:{evol:[],justice:[]},
- RN:{evol:[{t:"Taxe Zucman : abstention en février 2025, vote contre en octobre 2025.",why:"Le RN a expliqué préférer son propre impôt sur la fortune financière, qui exclurait les biens professionnels."},
-           {t:"Loi « plein emploi » (2023) : votes contre et abstentions alternés sur l'obligation de 15 heures pour le RSA, puis vote contre le texte final.",why:"Raison détaillée non documentée dans nos sources."}],
-  justice:[{s:"appel",vf:"1er déc. 2026",t:"Assistants parlementaires européens du FN-RN (2004-2016)",d:"Le 7 juillet 2026, la cour d'appel a condamné le RN, en tant que parti, pour recel et complicité de détournement de fonds publics (amende de 2 millions d'euros, dont une partie ferme), ainsi que Marine Le Pen (trois ans de prison dont un an ferme sous bracelet, 100 000 € d'amende, 45 mois d'inéligibilité dont 30 avec sursis). Pourvoi en cassation formé.",src:"Cour d'appel de Paris (7 juil. 2026), Public Sénat"}]},
- REC:{evol:[],justice:[{s:"definitive",vf:"1er déc. 2026",t:"Propos publics d'Éric Zemmour",d:"Plusieurs condamnations définitives pour provocation à la haine ou injure (propos de 2016, de 2019 et de 2020 ; la dernière confirmée par la Cour de cassation le 2 décembre 2025).",src:"Le Club des juristes (2019-2025)"}]}
-};
-
 /* Chaque préoccupation sous quatre angles : 5 ans, long terme, territoires, monde. */
 const HORIZONS = {
- pouvoir:["L'inflation est repartie à 3,4 % (octobre 2026), tirée par l'énergie ; les salaires suivent avec retard.","Le pouvoir d'achat dépend à long terme de la productivité et du prix de l'énergie, donc de la transition énergétique.","Les ménages ruraux et périurbains, plus dépendants de la voiture, sont les plus exposés au prix des carburants.","Les prix de l'énergie dépendent des tensions au Moyen-Orient et du marché européen de l'électricité."],
+ pouvoir:["L'inflation est repartie à 3,4 % (octobre 2026), tirée par l'énergie ; les salaires suivent avec retard.","Le pouvoir d'achat dépend à long terme de la productivité et du prix de l'énergie, donc de la transition énergétique.","Les ménages ruraux et périurbains, plus dépendants de la voiture, sont les plus exposés au prix des carburants.","Les prix de l'énergie dépendent des marchés mondiaux du pétrole et du gaz, et du marché européen de l'électricité."],
  dette:["Dette à 119 % du PIB fin juin 2026 ; le budget 2027 n'est pas adopté.","Selon des projections publiques, la charge d'intérêts pourrait dépasser 100 milliards d'euros par an vers 2030, réduisant les marges pour investir.","Les collectivités réalisent la majorité de l'investissement public : les économies qui leur sont demandées touchent les services locaux.","Le coût d'emprunt de la France dépend de la confiance des investisseurs et des règles budgétaires européennes."],
  emploi:["Chômage à 8,2 %, et 21 % chez les 15-24 ans (3e trimestre 2026).","Le vieillissement réduira la population active ; l'intelligence artificielle transforme de nombreux métiers.","Le chômage est nettement plus élevé dans certaines régions (Hauts-de-France, pourtour méditerranéen) et dans les outre-mer.","La concurrence industrielle avec la Chine et les États-Unis pèse sur l'emploi industriel."],
  retraites:["La réforme de 2023 est suspendue jusqu'au 1er janvier 2028 : la suite se décidera après la présidentielle.","Environ 1,7 cotisant par retraité aujourd'hui ; selon le Conseil d'orientation des retraites, le système reste en déficit sans nouvelle mesure.","Les départements les plus âgés dépendent davantage des pensions pour leur économie locale.","La plupart des grands pays européens ont relevé l'âge de départ (67 ans en Allemagne et en Italie)."],
@@ -1032,7 +994,7 @@ const HORIZONS = {
  logement:["Construction au plus bas et plus de 2,7 millions de ménages en attente d'un logement social.","Ce qui n'est pas construit aujourd'hui manquera pendant des décennies ; des millions de logements doivent être rénovés.","Pénurie dans les métropoles et les zones touristiques, logements vacants dans certaines zones rurales.","Les taux d'intérêt, fixés par la Banque centrale européenne, conditionnent l'achat immobilier."],
  agriculture:["Revenus fragiles, normes, accord avec le Mercosur bloqué en attendant la Cour de justice de l'UE.","Un agriculteur sur deux partira à la retraite d'ici dix ans ; il faut s'adapter aux sécheresses.","L'agriculture façonne la vie rurale, les paysages et l'aménagement du territoire.","La politique agricole commune européenne finance une large part des revenus agricoles ; les accords commerciaux fixent la concurrence."],
  democratie:["Assemblée sans majorité : budgets adoptés par 49.3 ou rejetés.","La défiance envers les institutions et l'abstention progressent depuis des années.","Les maires restent les élus qui inspirent le plus confiance selon les baromètres d'opinion.","Les autorités françaises signalent des ingérences étrangères et des campagnes de désinformation lors des élections."],
- europe:["Guerre en Ukraine (négociations en cours fin 2026) et hausse des budgets de défense jusqu'en 2030.","Place de l'Europe face aux États-Unis et à la Chine ; possible élargissement de l'UE.","Les fonds européens financent de nombreux projets locaux (agriculture, régions, rénovation).","Tensions commerciales et conflit au Moyen-Orient."],
+ europe:["Guerre en Ukraine et hausse du budget de la défense jusqu'en 2030.","Place de l'Europe face aux États-Unis et à la Chine ; possible élargissement de l'UE.","Les fonds européens financent de nombreux projets locaux (agriculture, régions, rénovation).","Relations commerciales avec les États-Unis et la Chine ; guerre en Ukraine."],
  inegalites:["Taux de pauvreté à 15,4 % en 2024, au plus haut depuis 1996.","Selon l'INSEE, la pauvreté devient plus durable ; le patrimoine hérité pèse de plus en plus dans les écarts de richesse.","La pauvreté est plus forte en Seine-Saint-Denis, dans le Nord et dans les outre-mer.","Après redistribution, les inégalités de revenus en France restent inférieures à la moyenne de l'OCDE."]
 };
 const HZ_LABELS=["Dans les 5 ans","À plus long terme","Dans les territoires","Dans le monde"];
@@ -1051,26 +1013,23 @@ const FRANCE={
   ["Électricité bas carbone","95,2 %","de l'électricité produite en 2025 était bas carbone (nucléaire, hydraulique, éolien, solaire). Production nucléaire en hausse à 373 TWh.","RTE, bilan électrique 2025"],
   ["Exportations d'électricité","92 TWh","d'exportations nettes en 2025, un record historique : la France est le premier exportateur d'électricité d'Europe.","RTE, bilan électrique 2025"],
   ["Déficit en baisse","5,1 % du PIB","en 2025, après 5,8 % en 2024. Les recettes ont progressé plus vite que les dépenses.","INSEE, mai 2026"],
-  ["Attractivité","1er","pays d'Europe pour les projets d'investissements étrangers depuis 2019 : usines, centres de recherche, sièges.","Baromètre EY, 2025"],
   ["Espérance de vie","85,6 / 80,0 ans","Femmes / hommes en 2024, parmi les plus élevées d'Europe.","INSEE"],
   ["Émissions de CO₂","≈ −30 %","Baisse des émissions de gaz à effet de serre depuis 1990, alors que la population a augmenté.","CITEPA"]],
  bad:[
   ["Dette publique","119 % du PIB","Fin juin 2026 : 3 595 milliards d'euros, un niveau jamais atteint, soit environ 52 000 € par habitant. La dette progresse plus vite que la richesse produite.","INSEE, sept. 2026"],
   ["Chômage en hausse","8,2 %","au 3e trimestre 2026, en hausse de 0,4 point sur un an (environ 2,6 millions de chômeurs). 21 % chez les 15-24 ans.","INSEE, nov. 2026"],
-  ["Retour de l'inflation","3,4 %","de hausse des prix sur un an en octobre 2026, la plus forte depuis début 2024. L'énergie a pris 24 % sur un an, avec les tensions au Moyen-Orient (détroit d'Ormuz) ; le gazole a dépassé 2,40 € le litre en septembre.","INSEE, nov. 2026 ; prix-carburants.gouv.fr"],
+  ["Retour de l'inflation","3,4 %","de hausse des prix sur un an en octobre 2026. Les prix de l'énergie ont augmenté de 24,1 % sur un an, ceux des produits pétroliers de 38,5 %.","INSEE, nov. 2026"],
   ["Pauvreté","15,4 %","Taux de pauvreté en 2024, stable mais à son plus haut depuis 1996 : 9,8 millions de personnes sous le seuil de 1 337 € par mois. 22,4 % des enfants sont concernés.","INSEE, juil. 2026"],
   ["Instabilité politique","0 voix","pour la partie « recettes » du budget 2027 à l'Assemblée (458 contre), le 4 novembre 2026. Le budget 2026 n'était passé que par trois 49.3.","Assemblée nationale"],
   ["Accès aux soins","≈ 6 millions","de personnes sans médecin traitant. Les urgences de nombreux hôpitaux ferment ponctuellement.","Assurance maladie"],
   ["Niveau scolaire","−21 points","Baisse du score des élèves de 15 ans en mathématiques entre 2018 et 2022, la plus forte jamais mesurée.","OCDE, PISA 2022"],
   ["Natalité","1,56 enfant","par femme en 2025, le plus bas depuis la fin de la Première Guerre mondiale. Pour la première fois depuis 1945, les décès (651 000) ont dépassé les naissances (645 000).","INSEE, bilan démographique 2025"]],
  next:[
-  ["Présidentielle","18 avril 2027","Premier tour le 18 avril, second tour le 2 mai. Emmanuel Macron ne peut pas se représenter. Candidats déjà connus, entre autres : Marine Le Pen (RN), Édouard Philippe, Gabriel Attal, Bruno Retailleau, Raphaël Glucksmann, Marine Tondelier, Éric Zemmour, David Lisnard.","Constitution ; presse, nov. 2026"],
+  ["Présidentielle","18 avril 2027","Premier tour le 18 avril, second tour le 2 mai. Emmanuel Macron ne peut pas se représenter (article 6 de la Constitution). La liste officielle des candidats sera publiée par le Conseil constitutionnel après la collecte des parrainages.","Constitution ; Conseil constitutionnel"],
   ["Budget 2027","Au Sénat","Rejeté à l'Assemblée en 1re lecture, le budget est examiné au Sénat. Sans accord avant la fin de l'année, une « loi spéciale » assurerait le minimum (impôts, dépenses courantes) en attendant.","Vie publique, nov. 2026"],
-  ["Décision de justice","Début 2027","La Cour de cassation doit se prononcer sur le pourvoi de Marine Le Pen au plus tard début janvier 2027.","Presse, nov. 2026"],
   ["Retraites","1er janv. 2028","La suspension de la réforme prend fin : sans nouvelle loi, l'âge légal reprendra sa hausse vers 64 ans. Le sujet sera au cœur de la présidentielle.","LFSS 2026"],
-  ["Voitures en 2035","Vote européen mi-décembre","Le Parlement européen doit voter en plénière l'assouplissement de la fin des moteurs thermiques, avant une négociation avec les États.","Parlement européen, nov. 2026"],
   ["Vieillissement","1 sur 4","Français aura plus de 65 ans vers 2040 : plus de besoins en santé et dépendance, moins d'actifs pour financer les retraites.","INSEE, projections"],
-  ["Ukraine et défense","Négociations","Des pourparlers Russie-Ukraine ont lieu à Abou Dhabi sous médiation américaine, sans cessez-le-feu général. La France augmente son budget militaire jusqu'en 2030.","Presse, nov. 2026 ; LPM actualisée"],
+  ["Défense","+36 Md€","supplémentaires pour les armées sur 2024-2030 avec l'actualisation de la loi de programmation militaire, adoptée en juillet 2026.","Assemblée nationale ; Vie publique"],
   ["Climat","+4 °C","Scénario de réchauffement en France en 2100 sur lequel l'État demande de préparer le pays (canicules, sécheresses, inondations).","Plan national d'adaptation"]]
 };
 const DEBT=[[2007,64.5],[2010,85.3],[2012,90.6],[2015,95.6],[2017,98.1],[2019,97.9],[2020,114.6],[2021,112.7],[2022,111.2],[2023,109.8],[2024,113.2],[2025,115.7],[2026.5,119.0]];
@@ -1082,7 +1041,7 @@ const C = Object.fromEntries(CANDIDATES.map(c=>[c.id,c]));
 const SHORT_IDS=["retraite62","zucman","depenses","smic","chomage","medecins","hopital","peines","immig","droitsol","thermique2035","nucleaire","eolien","loyers","ue","frexit","ukraine","proportionnelle","ric","findevie"];
 const LEVELS=[{v:0,l:"Secondaire",f:0.5},{v:1,l:"Important",f:1},{v:2,l:"Très important",f:1.5},{v:3,l:"Urgent",f:2}];
 const ANS=[{v:2,label:"Tout à fait d'accord"},{v:1,label:"Plutôt d'accord"},{v:0,label:"Partagé·e"},{v:-1,label:"Plutôt pas d'accord"},{v:-2,label:"Pas du tout d'accord"}];
-const ROUTES=[["accueil","Accueil"],["test","Le test"],["resultats","Mes résultats"],["candidats","Candidats 2027"],["partis","Les partis"],["integrite","Intégrité"],["votes","Votes décryptés"],["france","La France"],["lexique","Lexique"],["methode","Méthode"]];
+const ROUTES=[["accueil","Accueil"],["test","Le test"],["resultats","Mes résultats"],["candidats","Candidats 2027"],["partis","Les partis"],["integrite","Intégrité"],["votes","Votes"],["france","La France"],["lexique","Lexique"],["methode","Méthode"]];
 
 /* ---------------- état ---------------- */
 const DEFAULT=()=>({mode:null,themes:[],step:"start",qi:0,concerns:{},values:{},answers:{},weights:{prog:40,votes:40,vals:20},strict:true,showJustice:true,alwaysExplain:false,seenExplain:false,example:false,resTab:"partis"});
@@ -1177,13 +1136,12 @@ function agreements(getPos){
 
 function promisesHTML(pid){
   const list=PROMISES.filter(x=>x.follow[pid]);
-  if(!list.length)return `<p class="small muted">Aucune promesse suivie d'un vote n'est encore documentée pour ce parti dans nos sources.</p>`;
-  return list.map(x=>{const [st,txt]=x.follow[pid];const S2=PSTATUS[st];
-    return `<div class="jitem"><div class="row" style="gap:8px"><span class="chip ${S2[1]}">${S2[0]}</span></div><p class="small"><b>Promesse :</b> ${esc(x.promise)}</p><p class="small"><b>Votes qui ont suivi :</b> ${esc(txt)}</p><p class="src">Sources : ${esc(x.src)}</p></div>`;}).join("");
+  if(!list.length)return `<p class="small muted">Aucune promesse écrite reliée à des votes n'est encore vérifiée pour ce parti.</p>`;
+  return list.map(x=>`<div class="jitem"><p class="small"><b>Promesse :</b> ${esc(x.promise)}</p><p class="small"><b>Ses votes ensuite :</b> ${esc(x.follow[pid])}</p><p class="small muted"><b>Résultat :</b> ${esc(x.outcome)}</p><p class="src">Sources : ${esc(x.src)} ; Assemblée nationale (scrutins publics)</p></div>`).join("");
 }
-function promiseCounts(pid){const c={tenue:0,partielle:0,maintenue:0,"non tenue":0,inconnue:0};PROMISES.forEach(x=>{if(x.follow[pid])c[x.follow[pid][0]]++;});return c;}
+function promiseCounts(pid){return PROMISES.filter(x=>x.follow[pid]).length;}
 function evolHTML(pid){const I=INTEGRITY[pid];if(!I||!I.evol.length)return `<p class="small muted">Aucune évolution relevée sur les scrutins que nous suivons.</p>`;
-  return `<ul class="small" style="margin:4px 0 0;padding-left:1.1em;display:grid;gap:6px">${I.evol.map(e=>`<li>${esc(e.t)} <span class="muted">Raison avancée : ${esc(e.why)}</span></li>`).join("")}</ul>`;}
+  return `<ul class="small" style="margin:4px 0 0;padding-left:1.1em;display:grid;gap:6px">${I.evol.map(e=>`<li>${esc(e.t)} <span class="muted">Source : ${esc(e.why)}</span></li>`).join("")}</ul>`;}
 function hzHTML(id){const h=HORIZONS[id];if(!h)return "";
   return `<div class="hz">${h.map((t,i)=>`<div><span class="kicker" style="color:var(--ink-3)">${HZ_LABELS[i]}</span><p class="small">${linkTerms(t)}</p></div>`).join("")}</div>`;}
 
@@ -1266,7 +1224,7 @@ function renderAccueil(){
   <div class="entries">
     <a class="entry" href="#candidats"><span class="kicker">${CANDIDATES.length} candidats</span><h3>Les candidats 2027</h3><p class="muted">Leurs programmes officiels quand ils existent, y compris ceux des candidats sans député.</p><span class="go">Consulter →</span></a>
     <a class="entry" href="#integrite"><span class="kicker">Confiance</span><h3>Intégrité des partis</h3><p class="muted">Ce qu'ils ont promis, ce qu'ils ont voté ensuite, leurs évolutions et les décisions de justice.</p><span class="go">Consulter →</span></a>
-    <a class="entry" href="#votes"><span class="kicker">${QUESTIONS.filter(q=>q.scrutins).reduce((n,q)=>n+q.scrutins.length,0)+EXTRA_SCRUTINS.length} scrutins</span><h3>Votes décryptés</h3><p class="muted">Pourquoi un texte est rejeté : désaccord, défaut du texte ou jeu politique.</p><span class="go">Comprendre →</span></a>
+    <a class="entry" href="#votes"><span class="kicker">${QUESTIONS.filter(q=>q.scrutins).reduce((n,q)=>n+q.scrutins.length,0)+EXTRA_SCRUTINS.length} scrutins</span><h3>Votes à l'Assemblée</h3><p class="muted">Ce que chaque groupe a voté, scrutin par scrutin, d'après les pages officielles.</p><span class="go">Comprendre →</span></a>
     <a class="entry" href="#france"><span class="kicker">Les chiffres</span><h3>Où en est la France ?</h3><p class="muted">Ce qui va, ce qui ne va pas, ce qui nous attend.</p><span class="go">Explorer →</span></a>
   </div>
   <div class="box alt grid3">
@@ -1498,18 +1456,18 @@ function drawRanking(){
   const T=partyTotals();
   box.innerHTML=(S.strict?`<p class="notice small"><b>Mode « faits vérifiés » :</b> les partis sont comparés uniquement sur les votes de leurs députés lors des scrutins que nous avons vérifiés (${QUESTIONS.filter(q=>q.votes).length} propositions). Reconquête n'a pas de députés. <button class="btn ghost small" id="to-wide" style="min-height:32px;padding:4px 10px">Passer au mode élargi</button></p>`:`<p class="notice small"><b>Mode élargi :</b> inclut nos synthèses des programmes et des valeurs, qui ne sont pas sourcées position par position. <button class="btn ghost small" id="to-strict" style="min-height:32px;padding:4px 10px">Revenir aux faits vérifiés</button></p>`)+
   T.map((r,i)=>{const ag=agreements(qid=>S.strict?(Q[qid].votes?Q[qid].votes[r.p.id]:null):Q[qid].prog[r.p.id]);const pc=promiseCounts(r.p.id);
-    const pcTxt=[pc.tenue?pc.tenue+" tenue"+(pc.tenue>1?"s":""):null,pc.partielle?pc.partielle+" en partie":null,pc.maintenue?pc.maintenue+" défendue"+(pc.maintenue>1?"s":"")+", non obtenue"+(pc.maintenue>1?"s":""):null,pc["non tenue"]?pc["non tenue"]+" non tenue":null].filter(Boolean).join(", ");
-    return `<details class="prow" data-id="${r.p.id}" ${open.has(r.p.id)?"open":""}><summary><span class="rank">${r.total==null?"—":i+1}</span><span class="pname"><span class="dot" style="background:${r.p.c}"></span><span style="min-width:0"><b>${esc(r.p.name)}</b><small>${pcTxt?"Promesses suivies : "+pcTxt:esc(r.p.family)}</small></span></span>
+    const pcTxt=pc?pc+" promesse"+(pc>1?"s":"")+" écrite"+(pc>1?"s":"")+" suivie"+(pc>1?"s":"")+" dans ses votes":"";
+    return `<details class="prow" data-id="${r.p.id}" ${open.has(r.p.id)?"open":""}><summary><span class="rank">${r.total==null?"—":i+1}</span><span class="pname"><span class="dot" style="background:${r.p.c}"></span><span style="min-width:0"><b>${esc(r.p.name)}</b><small>${pcTxt||esc(r.p.family)}</small></span></span>
       <span class="bar" aria-hidden="true"><span style="width:${(r.total||0)*100}%;background:${r.p.c}"></span></span><span class="pct">${pct(r.total)}</span><span class="chev" aria-hidden="true">›</span></summary>
       <div class="pdetail"><div class="subscores">
         <div><span class="small muted">Votes vérifiés</span><span class="mono">${pct(r.votes)}</span><span class="small muted">${r.votes==null?(r.p.id==="REC"?"pas de députés":"pas assez de scrutins parmi vos réponses"):r.nv+" scrutins"}</span></div>
         <div><span class="small muted">Programme (synthèse)</span><span class="mono">${pct(r.prog)}</span><span class="small muted">${S.strict?"non compté en mode faits":"sur "+r.n+" propositions"}</span></div>
         <div><span class="small muted">Valeurs (repères)</span><span class="mono">${pct(r.vals)}</span><span class="small muted">${S.strict?"non comptées en mode faits":"interprétation"}</span></div>
-        <div><span class="small muted">Promesses documentées</span><span class="mono">${pc.tenue+pc.partielle+pc.maintenue+pc["non tenue"]+pc.inconnue}</span><span class="small muted">suivies d'un vote</span></div></div>
+        <div><span class="small muted">Promesses vérifiées</span><span class="mono">${pc}</span><span class="small muted">reliées à ses votes</span></div></div>
       ${!S.strict&&r.prog!=null&&r.votes!=null&&Math.abs(r.prog-r.votes)>=0.12?`<p class="notice small">Écart entre programme (${pct(r.prog)}) et votes (${pct(r.votes)}) : ${r.votes>r.prog?"ce parti vote plus souvent comme vous qu'il ne le promet":"ce parti promet des choses proches de vos idées, mais vote moins souvent comme vous"}.</p>`:""}
       ${agreeHTML(ag)}
       <div><b class="small">Intégrité : promesses et votes qui ont suivi</b>${promisesHTML(r.p.id)}</div>
-      <div><b class="small">Évolutions de position</b>${evolHTML(r.p.id)}</div>
+      <div><b class="small">Votes à noter</b>${evolHTML(r.p.id)}</div>
       ${S.showJustice?`<div><b class="small">Décisions de justice</b>${justiceHTML(r.p.id,true)}</div>`:""}
       <p class="small"><a href="#partis">Fiche du parti</a> · <a href="#integrite">Intégrité</a></p></div></details>`;}).join("");
   const tw=$("#to-wide");if(tw)tw.onclick=()=>{S.strict=false;save();renderResultats();};
@@ -1552,40 +1510,43 @@ function renderIntegrite(){
   const v=$("#v-integrite");
   v.innerHTML=`${pageHead("Accueil › Intégrité","L'intégrité des partis","Ce qui compte d'abord : ce qu'un parti a promis par écrit, et ce que ses députés ont voté ensuite. Nous ajoutons les évolutions de position et les décisions de justice, avec les mêmes critères pour tous.")}
   <div class="grid3">
-    <div class="box alt" style="display:grid;gap:6px"><h3>1. Promesses et votes</h3><p class="small muted">Une promesse écrite (programme, engagement public), puis les votes qui ont suivi à l'Assemblée. Nous indiquons si elle a été tenue, tenue en partie, ou défendue sans être obtenue.</p></div>
-    <div class="box alt" style="display:grid;gap:6px"><h3>2. Évolutions de position</h3><p class="small muted">Changer d'avis n'est pas une faute : cela peut traduire une réflexion approfondie, un compromis ou une stratégie. Nous rapportons la raison avancée, sans la juger.</p></div>
+    <div class="box alt" style="display:grid;gap:6px"><h3>1. Promesses et votes</h3><p class="small muted">Une promesse écrite (programme), attestée par une source autorisée, puis les votes officiels de ses députés qui ont suivi, et le résultat obtenu.</p></div>
+    <div class="box alt" style="display:grid;gap:6px"><h3>2. Votes à noter</h3><p class="small muted">Des votes différents sur un même sujet selon le texte. Changer de vote n'est pas une faute : cela peut traduire une réflexion, un compromis ou une stratégie. Nous rapportons les chiffres officiels, sans les juger.</p></div>
     <div class="box alt" style="display:grid;gap:6px"><h3>3. Décisions de justice</h3><p class="small muted">Condamnations et enquêtes visant le parti ou ses dirigeants, liées à l'activité politique. Seules les décisions dont le statut exact a été vérifié sur une source sont affichées, avec leur date de vérification. Elles ne sont jamais transformées en note.</p></div>
   </div>
   <p class="notice red"><b>Présomption d'innocence.</b> Une enquête ou une mise en examen n'est pas une condamnation. Un jugement frappé d'appel ou de pourvoi n'est pas définitif. L'absence d'information signifie seulement que nos recherches n'ont rien trouvé de documenté.</p>
   <div class="cards">${PARTIES.map(p=>`<article class="card"><div class="card-head"><span class="sig" style="background:${p.c}">${esc(p.short)}</span><div><h3>${esc(p.name)}</h3><span class="small muted">${esc(p.seats)}</span></div></div>
     <div class="card-body">
       <div><b class="small">Promesses et votes qui ont suivi</b>${promisesHTML(p.id)}</div>
-      <div><b class="small">Évolutions de position</b>${evolHTML(p.id)}</div>
+      <div><b class="small">Votes à noter</b>${evolHTML(p.id)}</div>
       <div><b class="small">Décisions de justice</b>${justiceHTML(p.id,true)}</div>
     </div></article>`).join("")}</div>
-  <div class="box alt prose"><h3>Ce que cette page ne dit pas</h3><p class="small">Nous ne recensons que les promesses écrites que nous avons pu rattacher à des votes vérifiés. La liste s'allonge chaque semaine. Un parti d'opposition qui vote contre un texte qu'il juge insuffisant reste fidèle à sa promesse même s'il vote « contre » : lisez toujours l'explication dans <a href="#votes">Votes décryptés</a>.</p></div>`;
+  <div class="box alt prose"><h3>Ce que cette page ne dit pas</h3><p class="small">Nous ne recensons que les promesses écrites attestées par une source autorisée et rattachées à des votes officiels. La liste s'allonge au fil des vérifications hebdomadaires. Un vote « contre » ne signifie pas toujours un rejet de l'objectif : un groupe peut voter contre un texte qu'il juge insuffisant. C'est pourquoi nous montrons tous les votes liés à une promesse, et pas un seul.</p></div>`;
 }
 /* ---------------- votes décryptés ---------------- */
-function scrutinCard(v){const t=VTYPES[v.type];
-  return `<div class="scrutin"><div class="row" style="justify-content:space-between;gap:8px"><span class="mono small muted">${esc(v.date)}</span><span class="chip ${t.cls==="good"?"good":t.cls==="warn"?"warn":t.cls==="bad"?"bad":"blue"}" title="${esc(t.d)}">${esc(t.label)}</span></div>
-  <h4>${linkTerms(v.title)}</h4><p class="small"><b>${esc(v.result)}</b></p><p class="small muted">${linkTerms(v.groups)}</p>
-  <p class="small"><b>Notre lecture :</b> ${linkTerms(v.analysis)}</p><p class="src">Sources : ${esc(v.src)}</p></div>`;}
+function scrutinCard(v){const t=ST[v.st];const g=v.groups||{};
+  const rows=ORDER.filter(pid=>g[pid]).map(pid=>{const [a,b,c]=g[pid];return `<tr><td><span class="dot" style="background:${P[pid].c}"></span> ${esc(P[pid].short)}</td><td class="mono">${a}</td><td class="mono">${b}</td><td class="mono">${c}</td></tr>`;}).join("");
+  return `<div class="scrutin"><div class="row" style="justify-content:space-between;gap:8px"><span class="mono small muted">${esc(v.date)}</span><span class="chip ${t.cls}">${esc(t.label)}</span></div>
+  <h4>${linkTerms(v.title)}</h4>${v.syn&&v.syn[0]!=null?`<p class="small"><b>${v.syn[0]} pour, ${v.syn[1]} contre${v.syn[2]!=null?", "+v.syn[2]+" abstentions":""}</b></p>`:""}
+  ${rows?`<div class="table-wrap" style="border:0"><table class="gvote"><thead><tr><th>Groupe</th><th>Pour</th><th>Contre</th><th>Abst.</th></tr></thead><tbody>${rows}</tbody></table></div>`:""}
+  ${v.facts?`<p class="small">${linkTerms(v.facts)}</p>`:""}
+  <p class="src">Sources : ${esc(v.src)} · <a href="${anUrl(v.key)}" target="_blank" rel="noopener">voir le scrutin officiel</a></p></div>`;}
 let voteFilter="all";
 function renderVotes(){
   const v=$("#v-votes");
-  const all=[...QUESTIONS.filter(q=>q.scrutins).flatMap(q=>q.scrutins.map(s=>({...s,q}))),...EXTRA_SCRUTINS.map(s=>({...s,q:null}))];
-  const counts=Object.fromEntries(Object.keys(VTYPES).map(k=>[k,all.filter(s=>s.type===k).length]));
-  const list=voteFilter==="all"?all:all.filter(s=>s.type===voteFilter);
-  v.innerHTML=`${pageHead("Accueil › Votes décryptés","Pourquoi un texte est-il rejeté ?","Quand un texte tombe, ce n'est pas toujours parce que les députés sont contre son idée. Pour chaque scrutin, nous distinguons quatre cas, à partir du résultat officiel, des positions des groupes et des explications données en séance ou dans la presse.")}
-  <div class="vtypes">${Object.entries(VTYPES).map(([k,t])=>`<button class="vtype ${voteFilter===k?"on":""}" data-f="${k}"><b>${esc(t.label)}</b><span class="small muted">${esc(t.d)}</span><span class="mono small">${counts[k]} scrutin${counts[k]>1?"s":""}</span></button>`).join("")}</div>
+  const all=[...QUESTIONS.filter(q=>q.scrutins).flatMap(q=>q.scrutins.map(x=>({...x,q}))),...EXTRA_SCRUTINS.map(x=>({...x,q:null}))];
+  const counts=Object.fromEntries(Object.keys(ST).map(k=>[k,all.filter(x=>x.st===k).length]));
+  const list=voteFilter==="all"?all:all.filter(x=>x.st===voteFilter);
+  v.innerHTML=`${pageHead("Accueil › Votes à l'Assemblée","Ce que les députés ont voté","Chaque vote est relevé sur la page officielle du scrutin public de l'Assemblée nationale, groupe par groupe. Nous n'interprétons pas les intentions des groupes : nous montrons les chiffres et les faits établis.")}
+  <div class="vtypes">${Object.entries(ST).map(([k,t])=>`<button class="vtype ${voteFilter===k?"on":""}" data-f="${k}"><span class="chip ${t.cls}">${esc(t.label)}</span><span class="mono small">${counts[k]} scrutin${counts[k]>1?"s":""}</span></button>`).join("")}</div>
   ${voteFilter!=="all"?`<div><button class="btn ghost" id="vf-all">Voir tous les scrutins</button></div>`:""}
-  <div class="scrutins">${list.map(s=>`<article class="box" style="display:grid;gap:8px">${s.q?`<p class="kicker">${esc(THEMES[s.q.theme])}</p><p class="small muted">Proposition : ${esc(s.q.text)}</p>`:`<p class="kicker">Budget et institutions</p>`}${scrutinCard(s)}</article>`).join("")}</div>
-  <div class="box alt prose"><h2>Ce qu'il faut retenir</h2>
-   <p><b>Les refus liés à l'auteur du texte existent, mais ils sont rarement avoués.</b> Le cas le plus net est la proposition du RN pour abroger la réforme des retraites (octobre 2024), que la gauche a refusé de voter alors qu'elle partageait l'objectif.</p>
-   <p><b>Beaucoup de mesures tombent pour un défaut du texte.</b> Le Conseil constitutionnel a annulé la prolongation des caméras algorithmiques (2025), la suppression des ZFE (2025), une grande partie de la loi immigration (2024) et la réautorisation d'un pesticide (2025), souvent parce qu'elles étaient placées dans une loi sans rapport.</p>
-   <p><b>Les coalitions changent selon les sujets.</b> LFI et le RN ont voté ensemble contre les ZFE en 2025 ; une coalition allant de LFI à une partie de LR a voté la régulation des médecins ; aucun groupe n'a voté la partie recettes du budget 2027.</p>
-   <p><b>La présence compte.</b> Des décisions importantes sont prises par moins de 130 députés sur 577.</p>
-   <p class="small muted">Nous classons un vote en « jeu politique » seulement quand un groupe l'assume publiquement, ou quand il vote différemment sur une mesure identique selon le camp qui la propose.</p></div>`;
+  <div class="scrutins">${list.map(x=>`<article class="box" style="display:grid;gap:8px;align-content:start">${x.q?`<p class="kicker">${esc(THEMES[x.q.theme])}</p><p class="small muted">Proposition du test : ${esc(x.q.text)}</p>`:`<p class="kicker">Budget et institutions</p>`}${scrutinCard(x)}</article>`).join("")}</div>
+  <div class="box alt prose"><h2>Ce que montrent les chiffres</h2>
+   <p><b>Des groupes votent différemment sur un même sujet selon le texte.</b> Sur les retraites, LFI n'a pas pris part au vote sur la proposition d'abrogation du RN, puis a voté contre la suspension ; les socialistes ont voté contre la proposition du RN puis pour la suspension. Sur la taxe Zucman, le RN s'est abstenu en février 2025, puis a voté contre en octobre 2025.</p>
+   <p><b>Le Conseil constitutionnel corrige des lois.</b> Il a censuré 35 dispositions de la loi immigration (décision 2023-863 DC) et plusieurs dispositions de la loi Duplomb, dont la dérogation sur des pesticides néonicotinoïdes (décision 2025-891 DC).</p>
+   <p><b>La présence compte.</b> Le moratoire sur l'éolien a été adopté avec 131 votants sur 577 députés, la taxe Zucman en février 2025 avec 186 votants.</p>
+   <p><b>Les majorités changent selon les sujets.</b> La suppression des ZFE a été votée par des députés RN, LFI, LR et UDR ; la régulation de l'installation des médecins par des députés de la gauche, du centre et de LR ; aucun député n'a voté pour la partie recettes du budget 2027.</p>
+  </div>`;
   v.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{voteFilter=voteFilter===b.dataset.f?"all":b.dataset.f;renderVotes();});
   const a=$("#vf-all");if(a)a.onclick=()=>{voteFilter="all";renderVotes();};
 }
@@ -1618,9 +1579,9 @@ function renderFrance(){
     <div><b>Déc. 2024</b>Le gouvernement Barnier est renversé par une motion de censure, une première depuis 1962.</div>
     <div><b>2025</b>François Bayrou perd un vote de confiance ; Sébastien Lecornu lui succède. Suspension de la réforme des retraites.</div>
     <div><b>Fév. 2026</b>Le budget 2026 est adopté grâce à trois 49.3.</div>
-    <div><b>Mars 2026</b>Municipales : la gauche conserve Paris, Marseille et Lyon ; la droite reste majoritaire dans les villes moyennes.</div>
+    <div><b>Mars 2026</b>Élections municipales.</div>
     <div><b>Juil. 2026</b>Marine Le Pen condamnée en appel mais éligible. Lois sur l'aide à mourir et sur la hausse du budget militaire.</div>
-    <div><b>Sept.-nov. 2026</b>Flambée des carburants. Primaire de la gauche sociale-démocrate. Rejet de la partie recettes du budget 2027 (0 voix pour). Condamnation en appel de Nicolas Sarkozy (30 novembre).</div>
+    <div><b>Sept.-nov. 2026</b>Forte hausse des prix de l'énergie (INSEE). Primaire de la gauche sociale-démocrate (11 octobre). Rejet de la partie recettes du budget 2027, sans aucune voix pour (4 novembre). Condamnation en appel de Nicolas Sarkozy (30 novembre). Accord entre Les Écologistes et LFI pour soutenir Jean-Luc Mélenchon (30 novembre).</div>
     <div><b>18 avril 2027</b>Premier tour de l'élection présidentielle (second tour le 2 mai).</div>
   </div></section>`;
   v.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{frTab=b.dataset.tab;renderFrance();});
@@ -1642,9 +1603,10 @@ function renderMethode(){
     <p><b>Faits vérifiés (par défaut).</b> Les partis sont comparés uniquement sur les votes de leurs députés lors de scrutins publics que nous avons vérifiés. Les candidats sont comparés uniquement sur les mesures écrites dans leur programme officiel publié. Rien n'est déduit.</p>
     <p><b>Mode élargi (au choix).</b> Il ajoute nos synthèses des programmes des partis et leurs repères de valeurs historiques. Plus complet, il repose en partie sur notre lecture : il est signalé comme tel.</p>
     <h2>Nos sources</h2>
-    <p>Nous ne retenons que des sources étayées : documents officiels (programmes des candidats, Assemblée nationale, Sénat, Conseil constitutionnel, juridictions, INSEE), agences de presse, médias publics, presse nationale et juridique de référence, et outils civiques qui reprennent les données officielles de l'Assemblée (datan.fr, NosParlementaires). Nous écartons la presse people, les blogs, les agrégateurs et les sites militants. Une information qui ne repose que sur ce type de source n'est pas publiée.</p>
+    <p>Nous n'utilisons que des sources officielles ou publiques : textes et données de l'État et des institutions (Assemblée nationale, Sénat, Conseil constitutionnel, juridictions, Légifrance, INSEE, Vie publique, ministères), les chaînes parlementaires LCP et Public Sénat, et, pour leurs propres positions, les programmes publiés par les candidats et les partis. Une information qui n'est pas vérifiée sur l'une de ces sources n'est pas publiée.</p>
+    <p>Les textes d'explication (contexte, arguments pour et contre, vue d'ensemble de chaque sujet) sont rédigés par nous pour aider à comprendre ; ils sont progressivement rattachés à ces sources.</p>
     <h2>Les votes</h2>
-    <p>Pour ${QUESTIONS.filter(q=>q.votes).length} propositions, nous avons vérifié des scrutins publics de l'Assemblée nationale. Quand le détail par groupe n'est pas établi, la position n'est pas comptée. Un refus tactique (refuser le texte d'un adversaire tout en partageant l'objectif) n'est pas compté comme un désaccord : voir <a href="#votes">Votes décryptés</a>.</p>
+    <p>Les votes sont relevés, groupe par groupe, sur les pages officielles des scrutins publics de l'Assemblée nationale. Ils servent au calcul pour ${QUESTIONS.filter(q=>q.votes).length} propositions, uniquement quand l'objet du scrutin correspond directement à la proposition. La position d'un groupe est calculée à partir de ses votes pour, contre et abstentions ; un groupe qui n'a pas voté n'est pas compté. Voir <a href="#votes">Votes</a>.</p>
     <h2>Le calcul</h2>
     <p>Pour chaque réponse, la proximité vaut 100 % si vous avez la même position, 0 % si vous êtes à l'opposé. Une proposition pèse plus si vous l'avez marquée comme très importante, et selon le niveau de préoccupation donné à son thème (de ×0,5 pour « secondaire » à ×2 pour « urgent »).</p>
     <h2>Une vision d'ensemble</h2>
