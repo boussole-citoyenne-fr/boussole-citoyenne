@@ -242,6 +242,9 @@ details>summary::-webkit-details-marker{display:none}
 .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .topic{display:grid;gap:12px;align-content:start;border:1px solid var(--line);border-radius:var(--r);padding:18px}
 .topic.l3{border-top:4px solid var(--red)} .topic.l2{border-top:4px solid var(--blue)} .topic.l1{border-top:4px solid var(--line-2)} .topic.l0{border-top:4px solid var(--line)}
+.eff{border-radius:var(--r);padding:10px 12px}
+.eff.plus{background:var(--good-soft)}
+.eff.minus{background:var(--bad-soft)}
 .sci-list{margin:6px 0 0;padding-left:1.1em;display:grid;gap:8px}
 .sci-list .src a{color:var(--ink-3)}
 .hz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -670,6 +673,7 @@ const LEVEL = {
 };
 const SCI = {
  retraite62:{
+  effects:{plus:[],minus:[{t:"Toutes choses égales par ailleurs, abaisser l'âge de départ augmente les dépenses d'un système déjà déficitaire (5,1 milliards d'euros en 2025), alors que le COR identifie le recul de l'âge de départ comme l'un des deux leviers qui contiennent la hausse des dépenses.",r:["cor2026"],l:"projection"}]},
   facts:[
    {t:"Les dépenses de retraite représentent 14,1 % du PIB en 2025.",r:["cor2026"],l:"mesure"},
    {t:"En 2025, le système de retraite (régimes de base et complémentaires) est déficitaire de 5,1 milliards d'euros, soit 0,2 point de PIB.",r:["cor2026"],l:"mesure"},
@@ -680,6 +684,7 @@ const SCI = {
    {t:"Selon le COR, les réformes qui augmentent le taux d'emploi des seniors et reculent l'âge de départ atténuent les effets du vieillissement sur les dépenses ; l'autre levier observé est une moindre progression du niveau de vie des retraités par rapport aux actifs.",r:["cor2026"],l:"projection"}],
   open:"Le choix de l'âge de départ relève d'un arbitrage politique entre trois leviers : l'âge, le niveau des pensions et le niveau des cotisations. La science peut chiffrer les effets de chaque levier ; elle ne tranche pas entre eux."},
  depenses:{
+  effects:{plus:[{t:"Selon la Cour des comptes, la hausse de la charge de la dette (+11,7 milliards d'euros en 2026) « consomme » les marges de manœuvre : la réduire libérerait des moyens pour d'autres dépenses.",r:["ccomptes2026"],l:"avis"}],minus:[]},
   facts:[
    {t:"La dette publique atteint 3 595,5 milliards d'euros fin juin 2026, soit 119,0 % du PIB.",r:["insee_dette"],l:"mesure"},
    {t:"Le déficit public est de 152,5 milliards d'euros en 2025, soit 5,1 % du PIB (5,8 % en 2024).",r:["insee_deficit","ccomptes2026"],l:"mesure"},
@@ -688,6 +693,7 @@ const SCI = {
    {t:"La Cour des comptes estime que les efforts prévus de maîtrise de la dépense sont insuffisants pour compenser la hausse de la charge de la dette, qui représente plus du quart de la progression des dépenses, et que la charge d'intérêts est déjà supérieure à l'investissement national dans l'éducation ou la défense.",r:["ccomptes2026"],l:"avis"}],
   open:"Le rythme de réduction du déficit et le partage entre baisse des dépenses et hausse des recettes sont des choix politiques ; leurs effets sur la croissance à court terme font l'objet de débats entre économistes."},
  smic:{
+  effects:{plus:[{t:"Une revalorisation augmente directement le salaire des salariés payés au SMIC (+1,6 % au 1er décembre 2026, soit environ 24 € net par mois).",r:["smic_dreets"],l:"mesure"}],minus:[{t:"Le groupe d'experts considère que les conditions ne sont pas réunies pour une hausse au-delà de l'indexation légale ; les études citées montrent que l'emploi peu qualifié est sensible au coût du travail.",r:["smic_experts2025","crepon2001"],l:"avis"}]},
   facts:[
    {t:"Au 1er décembre 2026, le SMIC est de 12,51 € brut de l'heure, soit 1 897,35 € brut par mois (environ 1 502 € net) pour un temps plein.",r:["smic_dreets"],l:"mesure"}],
   evidence:[
@@ -695,6 +701,7 @@ const SCI = {
    {t:"Les évaluations empiriques des allègements de cotisations sur les bas salaires trouvent des effets positifs sur l'emploi : 460 000 emplois créés ou sauvegardés entre 1994 et 1997 selon Crépon et Desplatz (2001), cités par le groupe d'experts.",r:["crepon2001","smic_experts2025"],l:"etude"}],
   open:"L'effet d'une forte hausse du SMIC sur l'emploi en France n'a pas été mesuré directement à cette échelle ; il fait l'objet de débats entre économistes. Le choix entre hausse du salaire minimum, baisse des cotisations ou aides sociales est politique."},
  zucman:{
+  effects:{plus:[{t:"Rendement estimé par Gabriel Zucman à environ 20 milliards d'euros par an (± 5 milliards).",r:["senat_ipf"],l:"etude"}],minus:[{t:"Départs supplémentaires de 0,02 % à 0,23 % des contribuables concernés par point d'imposition supplémentaire, selon le CAE ; effets macroéconomiques estimés faibles, mais les autres réactions (optimisation, valorisation des patrimoines) ne sont pas mesurées.",r:["cae118"],l:"etude"}]},
   facts:[
    {t:"La proposition crée un impôt plancher de 2 % sur les patrimoines supérieurs à 100 millions d'euros.",r:["an_ppl768"],l:"mesure"},
    {t:"Adoptée en première lecture à l'Assemblée le 20 février 2025, elle a été rejetée le 31 octobre 2025 lors de l'examen du budget 2026.",r:["an881","an3300"],l:"mesure"}],
@@ -703,6 +710,7 @@ const SCI = {
    {t:"Le Conseil d'analyse économique estime qu'une hausse d'un point du taux effectif d'imposition des plus hauts patrimoines entraînerait à long terme le départ supplémentaire de 0,02 % à 0,23 % des contribuables concernés, avec des effets macroéconomiques faibles. Les auteurs précisent que leurs résultats ne couvrent pas l'ensemble des effets d'une réforme de l'imposition du patrimoine.",r:["cae118"],l:"etude"}],
   open:"Le rendement réel dépendrait de l'évaluation des patrimoines professionnels et des comportements d'optimisation, qui restent incertains. Le niveau souhaitable de taxation des plus riches relève d'un choix de société."},
  medecins:{
+  effects:{plus:[{t:"La régulation de l'installation produit une « distribution plus équilibrée » des médecins dans les pays qui l'appliquent.",r:["drees89"],l:"synthese"}],minus:[{t:"Elle « n'évite cependant pas les pénuries locales », et le niveau de preuve reste modeste faute d'évaluations robustes.",r:["drees89"],l:"synthese"}]},
   facts:[
    {t:"En 2021, 5,9 millions de patients n'avaient pas de médecin traitant, soit 11 % de la population.",r:["senat_mt"],l:"mesure"},
    {t:"Au 30 juin 2026, 4,1 % des patients en affection de longue durée (ALD) de 17 ans et plus n'ont pas de médecin traitant déclaré.",r:["ameli_obs"],l:"mesure"}],
@@ -712,6 +720,7 @@ const SCI = {
    {t:"La DREES souligne que le niveau de preuve sur l'efficacité de ces politiques est modeste, faute d'évaluations robustes, et qu'il faut se garder de transpositions hâtives (80 % des études portent sur les États-Unis, l'Australie et le Canada).",r:["drees89"],l:"synthese"}],
   open:"Aucune mesure isolée n'a fait la preuve de son efficacité ; la littérature plaide pour des combinaisons de leviers. Le degré de contrainte acceptable pour les médecins est un choix politique."},
  nucleaire:{
+  effects:{plus:[{t:"Selon RTE, les scénarios avec de nouveaux réacteurs ont un coût complet plus bas pour la collectivité, de l'ordre de 10 milliards d'euros par an d'écart avec le meilleur scénario 100 % renouvelable dans le cas de référence.",r:["rte2050"],l:"projection"}],minus:[{t:"Cet avantage serait « nettement réduit » si le coût des nouveaux réacteurs restait proche de celui de l'EPR de Flamanville ; les incertitudes sur les coûts à cette échéance sont « majeures ».",r:["rte2050"],l:"projection"}]},
   facts:[
    {t:"RTE a comparé six scénarios pour 2050, d'un système 100 % renouvelable à un scénario avec 14 nouveaux réacteurs.",r:["rte2050"],l:"projection"}],
   evidence:[
@@ -741,6 +750,7 @@ function sciHTML(qid){
   const item=x=>`<li><span class="chip ${LEVEL[x.l].c}" style="font-size:.7rem">${LEVEL[x.l].l}</span> ${linkTerms(x.t)} <span class="src">${refLinks(x.r)}</span></li>`;
   return `<div style="display:grid;gap:10px"><div><b>Les faits</b><ul class="small sci-list">${s.facts.map(item).join("")}</ul></div>
   <div><b>Ce que disent les études et les expertises publiques</b><ul class="small sci-list">${s.evidence.map(item).join("")}</ul></div>
+  ${s.effects&&(s.effects.plus.length||s.effects.minus.length)?`<div class="grid2" style="gap:10px">${s.effects.plus.length?`<div class="eff plus"><b>Effets positifs possibles</b><ul class="small sci-list">${s.effects.plus.map(item).join("")}</ul></div>`:""}${s.effects.minus.length?`<div class="eff minus"><b>Effets négatifs possibles</b><ul class="small sci-list">${s.effects.minus.map(item).join("")}</ul></div>`:""}</div>`:""}
   <div class="small"><b>Ce que la science ne tranche pas :</b> ${esc(s.open)}</div></div>`;
 }
 
@@ -836,11 +846,11 @@ const CANDIDATES = [
   o:{retraite62:[-2,"Âge légal porté à 65 ans et durée de cotisation à 45 ans, en moins de dix ans","programme"],capitalisation:[2,"Système mixte associant répartition et capitalisation, avec un fonds collectif obligatoire","programme"],h35:[1,"Liberté pour les entreprises de négocier une durée du travail au-delà de 35 heures, heures supplémentaires défiscalisées","programme"],fonctionnaires:[2,"Suppression de 250 000 postes de fonctionnaires","programme"]},
   ann:[],src:"LCP, Public Sénat (sept.-nov. 2026)"},
  {id:"retailleau",name:"Bruno Retailleau",mv:"Les Républicains",color:"#2f63c7",prog:"partiel",progDoc:"Propositions présentées pendant la campagne",status:"Désigné candidat par les adhérents LR le 19 avril 2026.",o:{retraite62:[-2,"Âge minimal de départ à 63 ans et taux plein à 65 ans","programme"],capitalisation:[1,"Une part de capitalisation pour les jeunes","programme"],ref_immig:[2,"Révision de la Constitution pour permettre un référendum sur l'immigration, soumis aux Français dès l'automne 2027","programme"],droitfr:[2,"Primauté du droit national","programme"]},ann:["Heures de travail au-delà de 1 623 heures par an exonérées de cotisations"],src:"LCP, Public Sénat (2026)"},
- {id:"lepen",name:"Marine Le Pen",mv:"Rassemblement national",color:"#22377a",prog:"partiel",progDoc:"Réforme des retraites présentée en 2026 ; pas de programme complet publié",status:"Candidate déclarée. Condamnée en appel le 7 juillet 2026 ; la cour d'appel a fixé une inéligibilité de 45 mois dont 30 avec sursis, qu'elle a jugée déjà exécutée depuis le 31 mars 2025.",o:{retraite62:[2,"Départ à 60 ou 62 ans","programme"],capitalisation:[2,"Création d'un pilier de capitalisation obligatoire","programme"],smic:[-1,"N'a jamais été favorable à une hausse du SMIC, en invoquant son coût pour les entreprises ; privilégie des baisses de TVA","déclaration"]},ann:[],src:"Cour d'appel de Paris (communiqué du 7 juil. 2026) ; Public Sénat ; LCP"},
+ {id:"lepen",name:"Marine Le Pen",mv:"Rassemblement national",color:"#22377a",prog:"partiel",progDoc:"Programme publié par volets ; volet retraites présenté le 17 novembre 2026",status:"Candidate déclarée. Condamnée en appel le 7 juillet 2026 ; la cour d'appel a fixé une inéligibilité de 45 mois dont 30 avec sursis, qu'elle a jugée déjà exécutée depuis le 31 mars 2025.",o:{retraite62:[2,"Départ entre 60 et 62 ans selon l'âge d'entrée dans la vie active (40 à 42 annuités) ; abrogation de la réforme de 2023 au 1er janvier 2028","programme"],capitalisation:[2,"Second pilier de retraite par capitalisation, obligatoire et universel","programme"],smic:[-1,"N'a jamais été favorable à une hausse du SMIC, en invoquant son coût pour les entreprises ; privilégie des baisses de TVA","déclaration"]},ann:["Retraites : décote portée à 5 % par trimestre manquant, dans la limite de 50 %"],src:"Public Sénat, LCP, Ouest-France (nov. 2026) ; Cour d'appel de Paris (7 juil. 2026)"},
  {id:"glucksmann",name:"Raphaël Glucksmann",mv:"Place publique",color:"#e0588a",prog:"déclarations",progDoc:"Positions exprimées publiquement pendant la campagne",status:"Désigné le 11 octobre 2026 par la primaire de la gauche sociale-démocrate, avec 66 % des voix.",o:{smic:[2,"SMIC porté à 1 700 € net, financé notamment par une baisse de la CSG","déclaration"],retraite62:[1,"Abroger la réforme de 2023, sans faire de l'âge légal « le totem absolu » ; accent sur la pénibilité","déclaration"],heritage:[2,"Taxation des successions les plus importantes","déclaration"]},ann:[],src:"Public Sénat (2026)"},
  {id:"tondelier",name:"Marine Tondelier",mv:"Les Écologistes",color:"#2f9a4e",prog:"déclarations",progDoc:"Positions exprimées publiquement ; candidature sans objet si l'accord avec LFI est validé",status:"A annoncé le 30 novembre 2026 un accord avec LFI : Les Écologistes ne présenteraient pas de candidat et soutiendraient Jean-Luc Mélenchon, sous réserve du vote des adhérents (10-13 décembre).",o:{smic:[2,"SMIC porté à 2 000 € brut par mois dès 2027","déclaration"]},ann:[],src:"LCP, Public Sénat (2026)"},
  {id:"attal",name:"Gabriel Attal",mv:"Renaissance",color:"#d9a400",prog:"non publié",progDoc:"Pas de programme complet publié",status:"A officialisé sa candidature le 22 mai 2026.",o:{},ann:["Priorités annoncées : école, salaires, frontières, intelligence artificielle","Supprimer l'âge légal de départ et raisonner en durée de cotisation, avec décote et surcote","Réduire les charges sociales pour augmenter le salaire net, compensé par une TVA sociale ou un durcissement de l'assurance chômage"],src:"LCP, Public Sénat (2026)"},
- {id:"villepin",name:"Dominique de Villepin",mv:"La France humaniste",color:"#5f6679",prog:"non vérifié",progDoc:"Textes de programme non encore vérifiés sur une source autorisée",status:"Candidature officialisée le 20 novembre 2026 ; collecte des parrainages en cours.",o:{},ann:["« Nouvelle abolition des privilèges » et « big bang » fiscal"],src:"LCP (2026)"},
+ {id:"villepin",name:"Dominique de Villepin",mv:"La France humaniste",color:"#5f6679",prog:"officiel",progDoc:"Programme de 258 propositions publié en 2026 (positions sur nos propositions en cours d'analyse)",status:"Candidature officialisée le 20 novembre 2026 ; collecte des parrainages en cours.",o:{},ann:["« Nouvelle abolition des privilèges » et « big bang » fiscal"],src:"LCP (2026)"},
  {id:"lisnard",name:"David Lisnard",mv:"Nouvelle Énergie",color:"#5f6679",prog:"non vérifié",progDoc:"Programme non encore vérifié sur une source autorisée",status:"A annoncé sa candidature et quitté LR le 31 mars 2026.",o:{},ann:[],src:"LCP, Public Sénat (2026)"},
  {id:"roussel",name:"Fabien Roussel",mv:"Parti communiste français",color:"#a5221f",prog:"non publié",progDoc:"Programme 2027 non publié",status:"Déclaré.",o:{},ann:["Baisse des prix de l'essence (Fête de l'Humanité 2026)"],src:"LCP (2026)"},
  {id:"zemmour",name:"Éric Zemmour",mv:"Reconquête",color:"#7b4596",prog:"non publié",progDoc:"Programme 2027 non publié",status:"A officialisé sa candidature.",o:{},ann:[],src:"LCP (2026)"},
@@ -1110,6 +1120,7 @@ function renderAccueil(){
       <h1>Vos idées pour la France, face à celles des partis et des candidats.</h1>
       <p class="lead">Nous avons construit ce site pour aider chacun à y voir clair, sans jargon et sans dire pour qui voter. Vous dites ce qui vous préoccupe et ce que vous pensez ; nous vous montrons qui défend des idées proches des vôtres, ce qu'ils ont réellement voté, et les choix difficiles qui se cachent derrière chaque promesse.</p>
       <div class="row"><a class="btn primary" href="#test">Commencer le test</a>${resume}<a class="btn ghost" href="#methode">Comment ça marche ?</a></div>
+      ${S.mode||answered().length?`<div style="margin-top:12px">${restartBox("home")}</div>`:""}
     </div>
     <div style="display:grid;gap:12px">
       <p class="kicker" style="color:var(--ink-3)">Le test, en quatre étapes</p>
@@ -1132,12 +1143,23 @@ function renderAccueil(){
     <div style="display:grid;gap:6px"><h3>Ce que nous ne faisons pas</h3><p class="muted small">Nous ne donnons aucune consigne de vote et ne collectons aucune donnée. Nos synthèses sont simplifiées : lisez aussi les programmes.</p></div>
     <div style="display:grid;gap:6px"><h3>D'où viennent les données</h3><p class="muted small">Assemblée nationale, INSEE, Conseil constitutionnel, presse nationale. Chaque information indique sa source. <a href="#methode">Notre méthode</a></p></div>
   </div>`;
+  bindRestart($("#v-accueil"));
 }
 
 /* ---------------- test ---------------- */
 function stepper(cur){
   const st=[["concerns","Préoccupations"],["values","Valeurs"],["trust","Confiance"],["q","Propositions"]];const i=st.findIndex(s=>s[0]===cur);
   return `<div class="stepper" aria-label="Étape ${i+1} sur 4">${st.map((s,k)=>`<div class="${k===i?"on":k<i?"done":""}">${k+1}. ${s[1]}</div>`).join("")}</div>`;
+}
+function restartBox(id){
+  return `<div class="restart"><button class="btn ghost small" data-rs="${id}" style="min-height:36px;padding:6px 12px">↺ Recommencer le test à zéro</button>
+  <div class="notice red small" id="rsc-${id}" hidden><p><b>Effacer toutes vos réponses ?</b> Vos préoccupations, valeurs, critères et réponses seront supprimés de cet appareil.</p>
+  <div class="row" style="margin-top:8px"><button class="btn primary small" data-rsok="${id}">Oui, tout effacer</button><button class="btn ghost small" data-rsno="${id}">Annuler</button></div></div></div>`;
+}
+function bindRestart(root){
+  root.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{$("#rsc-"+b.dataset.rs).hidden=false;b.hidden=true;});
+  root.querySelectorAll("[data-rsno]").forEach(b=>b.onclick=()=>{$("#rsc-"+b.dataset.rsno).hidden=true;root.querySelector(`[data-rs="${b.dataset.rsno}"]`).hidden=false;});
+  root.querySelectorAll("[data-rsok]").forEach(b=>b.onclick=()=>{S=DEFAULT();save();if(location.hash==="#test")renderTest();else go("test");window.scrollTo(0,0);});
 }
 function renderTest(){
   const v=$("#v-test");
@@ -1149,14 +1171,14 @@ function renderTest(){
         <button class="mode" data-mode="themes"><span class="kicker">À la carte</span><b>Par thèmes</b><span class="muted small">Choisissez les thèmes qui vous intéressent.</span></button>
       </div>
       <div id="theme-box" hidden class="box alt" style="display:grid;gap:12px"><b>Quels thèmes ?</b><div class="theme-pick">${Object.entries(THEMES).map(([k,l])=>`<button data-th="${k}" aria-pressed="${S.themes.includes(k)}">${esc(l)} <span class="mono small">(${QUESTIONS.filter(q=>q.theme===k).length})</span></button>`).join("")}</div><div><button class="btn primary" id="go-themes">Commencer avec ces thèmes</button></div></div>
-      ${answered().length?`<p><button class="btn ghost" id="reset">Effacer mes réponses et recommencer</button></p>`:""}
+      ${answered().length||Object.keys(S.values).length?restartBox("start"):""}
     </div>`;
     v.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{
       if(b.dataset.mode==="themes"){$("#theme-box").hidden=false;return;}
       S.mode=b.dataset.mode;S.step="concerns";S.qi=0;S.example=false;save();renderTest();window.scrollTo(0,0);});
     v.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{const k=b.dataset.th;S.themes=S.themes.includes(k)?S.themes.filter(x=>x!==k):[...S.themes,k];b.setAttribute("aria-pressed",S.themes.includes(k));save();});
     $("#go-themes").onclick=()=>{if(!S.themes.length)return;S.mode="themes";S.step="concerns";S.qi=0;S.example=false;save();renderTest();window.scrollTo(0,0);};
-    const r=$("#reset",v);if(r)r.onclick=()=>{S=DEFAULT();save();renderTest();};
+    bindRestart(v);
     return;
   }
   if(S.step==="concerns"){
@@ -1165,7 +1187,8 @@ function renderTest(){
       <p class="muted">Vous n'avez rien à sacrifier : tous les sujets sont réglés sur « Important » au départ. Ajustez seulement ceux qui comptent plus ou moins pour vous. Cela donnera plus ou moins de poids aux propositions correspondantes.</p></div>
       <div class="box" style="padding-block:4px">${PRIORITIES.map(p=>`<div class="concern"><div><b>${esc(p.label)}</b><div class="muted small">${esc(p.d)}</div></div>
         <div class="seg" role="group" aria-label="${esc(p.label)}">${LEVELS.map(l=>`<button data-c="${p.id}" data-l="${l.v}" aria-pressed="${level(p.id)===l.v}">${l.l}</button>`).join("")}</div></div>`).join("")}</div>
-      <div class="qnav"><button class="btn ghost" id="back">← Parcours</button><button class="btn primary" id="next">Continuer</button></div></div>`;
+      <div class="qnav"><button class="btn ghost" id="back">← Parcours</button><button class="btn primary" id="next">Continuer</button></div>${restartBox("st")}</div>`;
+    bindRestart(v);
     v.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{S.concerns[b.dataset.c]=+b.dataset.l;save();v.querySelectorAll(`[data-c="${b.dataset.c}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b));});
     $("#back").onclick=()=>{S.step="start";save();renderTest();};
     $("#next").onclick=()=>{S.step="values";save();renderTest();window.scrollTo(0,0);};
@@ -1178,7 +1201,8 @@ function renderTest(){
         <p class="kicker">${esc(ax.title)}</p>
         <div class="poles"><div><b>${esc(ax.left)}</b><span class="muted">${esc(ax.leftD)}</span></div><div><b>${esc(ax.right)}</b><span class="muted">${esc(ax.rightD)}</span></div></div>
         <div class="scale5">${[-2,-1,0,1,2].map((n,i)=>`<button data-ax="${ax.id}" data-n="${n}" aria-pressed="${u===n}" aria-label="${esc(i<2?ax.left:i>2?ax.right:"Entre les deux")}">${["◀◀","◀","●","▶","▶▶"][i]}</button>`).join("")}</div></div>`}).join("")}</div>
-      <div class="qnav"><button class="btn ghost" id="back">← Préoccupations</button><button class="btn primary" id="next">Continuer</button></div></div>`;
+      <div class="qnav"><button class="btn ghost" id="back">← Préoccupations</button><button class="btn primary" id="next">Continuer</button></div>${restartBox("st")}</div>`;
+    bindRestart(v);
     v.querySelectorAll("[data-ax]").forEach(b=>b.onclick=()=>{const ax=b.dataset.ax,n=+b.dataset.n;if(S.values[ax]===n)delete S.values[ax];else S.values[ax]=n;save();
       v.querySelectorAll(`[data-ax="${ax}"]`).forEach(x=>x.setAttribute("aria-pressed",S.values[ax]===+x.dataset.n));});
     $("#back").onclick=()=>{S.step="concerns";save();renderTest();};
@@ -1199,7 +1223,8 @@ function renderTest(){
         <div class="concern"><div><b>Afficher les décisions de justice dans mes résultats</b><div class="muted small">Condamnations et enquêtes visant un parti ou ses dirigeants. Elles ne modifient jamais le calcul.</div></div>
           <div class="seg s3" style="grid-template-columns:repeat(2,auto)">${[[true,"Oui"],[false,"Non"]].map(([n,l])=>`<button data-j="${n}" aria-pressed="${S.showJustice===n}">${l}</button>`).join("")}</div></div>
       </div>
-      <div class="qnav"><button class="btn ghost" id="back">← Valeurs</button><button class="btn primary" id="next">Passer aux propositions</button></div></div>`;
+      <div class="qnav"><button class="btn ghost" id="back">← Valeurs</button><button class="btn primary" id="next">Passer aux propositions</button></div>${restartBox("st")}</div>`;
+    bindRestart(v);
     const map={1:15,2:30,3:50};
     v.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{S.weights[b.dataset.w]=map[b.dataset.n];save();v.querySelectorAll(`[data-w="${b.dataset.w}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b));});
     v.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{S.strict=b.dataset.st==="true";save();v.querySelectorAll("[data-st]").forEach(x=>x.setAttribute("aria-pressed",x===b));});
@@ -1241,7 +1266,9 @@ function renderTest(){
     </article>
     <div class="qnav"><button class="btn ghost" id="prev">← Précédent</button>
       <div class="row">${done>=3?`<button class="btn" id="finish">Voir mes résultats</button>`:""}<button class="btn primary" id="next">${S.qi===list.length-1?"Terminer":"Suivant →"}</button></div></div>
+    ${restartBox("q")}
   </div>`;
+  bindRestart(v);
   const eb=$("#explain-btn"),ex=$("#explain");
   eb.onclick=()=>{ex.hidden=!ex.hidden;eb.setAttribute("aria-expanded",!ex.hidden);eb.classList.remove("pulse");if(!S.seenExplain){S.seenExplain=true;save();}};
   $("#always").onchange=e=>{S.alwaysExplain=e.target.checked;S.seenExplain=true;save();ex.hidden=!S.alwaysExplain;eb.setAttribute("aria-expanded",S.alwaysExplain);};
@@ -1328,11 +1355,11 @@ function renderResultats(){
     <div class="table-wrap"><table class="cmp"><thead><tr><th>Proposition</th><th>Vous</th>${PARTIES.map(p=>`<th title="${esc(p.name)}">${esc(p.short)}</th>`).join("")}</tr></thead>
     <tbody>${answered().map(([qid,a])=>{const q=Q[qid];return `<tr><td>${esc(q.text)}${a.imp?' <span class="chip warn" style="font-size:.7rem">important</span>':""}</td><td><span class="cell ${cellClass(a.v)}" style="outline:2px solid var(--ink)">${cellSym(a.v)}</span></td>${PARTIES.map(p=>`<td><span class="cell ${cellClass(q.prog[p.id])}" title="${esc(p.short)} : ${posLabel(q.prog[p.id])}">${cellSym(q.prog[p.id])}</span></td>`).join("")}</tr>`}).join("")}</tbody></table></div>
   </section>
-  <div class="row"><a class="btn" href="#test">Modifier mes réponses</a><a class="btn ghost" href="#candidats">Voir les candidats</a><button class="btn ghost" id="restart">Recommencer à zéro</button></div>`;
+  <div class="row"><a class="btn" href="#test">Modifier mes réponses</a><a class="btn ghost" href="#candidats">Voir les candidats</a></div>${restartBox("res")}`;
   drawRanking();
   v.querySelectorAll("[data-w]").forEach(inp=>inp.oninput=()=>{S.weights[inp.dataset.w]=+inp.value;$("#wv-"+inp.dataset.w).textContent=inp.value;save();drawRanking();});
   v.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.resTab=b.dataset.tab;save();v.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b));drawRanking();});
-  $("#restart").onclick=()=>{S=DEFAULT();save();renderResultats();};
+  bindRestart(v);
   const er=$("#ex-real");if(er)er.onclick=()=>{S=DEFAULT();save();};
 }
 function agreeHTML(ag){return `<div class="agree-cols"><div><span class="chip good">Vous êtes d'accord</span><ul>${ag.agree.length?ag.agree.map(x=>`<li>${esc(x.q.text)} <span class="muted small">(${posLabel(x.p).toLowerCase()})</span></li>`).join(""):"<li class='muted'>Aucun accord net.</li>"}</ul></div>
