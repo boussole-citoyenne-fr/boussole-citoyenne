@@ -242,6 +242,8 @@ details>summary::-webkit-details-marker{display:none}
 .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .topic{display:grid;gap:12px;align-content:start;border:1px solid var(--line);border-radius:var(--r);padding:18px}
 .topic.l3{border-top:4px solid var(--red)} .topic.l2{border-top:4px solid var(--blue)} .topic.l1{border-top:4px solid var(--line-2)} .topic.l0{border-top:4px solid var(--line)}
+.sci-list{margin:6px 0 0;padding-left:1.1em;display:grid;gap:8px}
+.sci-list .src a{color:var(--ink-3)}
 .hz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .hz div{background:var(--bg-alt);border-radius:var(--r);padding:10px 12px;display:grid;gap:4px}
 @media (max-width:520px){.hz{grid-template-columns:1fr}}
@@ -451,302 +453,125 @@ const THEMES = {eco:"Économie et budget",travail:"Travail et salaires",social:"
    politique = refus lié à l'auteur ou à la stratégie ; mixte = plusieurs raisons à la fois. */
 const QUESTIONS = [
  {id:"retraite62",theme:"travail",short:true,text:"Ramener l'âge légal de départ à la retraite à 62 ans ou moins.",
-  ctx:"La réforme de 2023 a porté l'âge légal de 62 à 64 ans. Le budget de la Sécurité sociale 2026 l'a suspendue : l'âge légal reste à 62 ans et 9 mois jusqu'au 1er janvier 2028. Sans nouvelle loi, la marche vers 64 ans reprendra ensuite. Le financement dépend du nombre d'actifs qui cotisent pour chaque retraité, et ce ratio baisse avec le vieillissement.",
-  pour:"Les métiers pénibles usent le corps ; partir plus tôt est une question de justice. Le financement peut venir des cotisations ou des revenus du capital.",
-  contre:"Avec moins d'actifs par retraité, revenir à 62 ans coûterait plus d'une dizaine de milliards d'euros par an à terme, à financer par des impôts, des cotisations ou des pensions plus basses.",
   prog:L([2,2,2,2,-2,-1,-2,-1,1,1,-1]),votes:null},
  {id:"zucman",theme:"eco",short:true,text:"Créer un impôt minimum de 2 % sur les patrimoines de plus de 100 millions d'euros (« taxe Zucman »).",
-  ctx:"Proposée par l'économiste Gabriel Zucman, cette taxe viserait environ 1 800 foyers. Ses partisans estiment son rendement à 15-20 milliards d'euros par an ; d'autres économistes l'estiment beaucoup plus faible à cause des départs et des montages. Elle a été rejetée lors du budget 2026.",
-  pour:"Les plus grandes fortunes paient proportionnellement moins d'impôts que la classe moyenne. C'est une question d'équité et cela aiderait à réduire le déficit.",
-  contre:"Ces patrimoines sont surtout des parts d'entreprises : il faudrait parfois vendre des actions pour payer, au risque de faire fuir les fondateurs et les capitaux.",
   prog:L([2,2,2,2,-2,-1,-2,-2,-2,-1,-2]),votes:null},
  {id:"depenses",theme:"eco",short:true,text:"Réduire fortement la dépense publique pour faire baisser la dette, même si cela réduit certaines aides ou certains services.",
-  ctx:"La dette publique atteint 119 % du PIB fin juin 2026 (3 595 milliards d'euros), un niveau inédit. Le déficit a baissé à 5,1 % du PIB en 2025. Le budget 2027 a été rejeté à l'unanimité en première lecture à l'Assemblée le 4 novembre 2026.",
-  pour:"Les intérêts de la dette pèsent de plus en plus. Sans effort, la France perd des marges pour l'avenir et dépend des marchés financiers.",
-  contre:"Couper trop vite freine l'économie et touche les services dont dépendent les plus modestes : hôpital, école, aides sociales.",
   prog:L([-2,-2,-2,-1,1,2,2,2,2,0,2]),votes:null},
  {id:"smic",theme:"travail",short:true,text:"Augmenter nettement le SMIC (par exemple à 1 600 € net par mois).",
-  ctx:"Le SMIC est le salaire minimum. Le gouvernement l'a relevé de 1,6 % par anticipation au 1er décembre 2026, à environ 1 502 € net par mois à temps plein, à cause de la remontée des prix.",
-  pour:"Le coût de la vie remonte en 2026 (énergie, carburants). Mieux payer le travail soutient la consommation et réduit le recours aux aides.",
-  contre:"Une hausse forte renchérit le coût du travail peu qualifié et peut menacer des emplois, surtout dans les petites entreprises, alors que le chômage remonte.",
   prog:L([2,2,2,2,-1,-1,-2,-1,-1,-1,-1]),votes:null},
  {id:"rsa",theme:"travail",text:"Conditionner le RSA à 15 à 20 heures d'activité par semaine (formation, insertion…).",
-  ctx:"Le RSA est le revenu minimum pour les personnes sans ressources (environ 650 € pour une personne seule). La loi « plein emploi » de 2023 a généralisé cette obligation depuis 2025, avec des exemptions (santé, situation familiale).",
-  pour:"Un accompagnement actif aide à retrouver un emploi et renforce l'idée qu'aide et effort vont ensemble.",
-  contre:"Beaucoup d'allocataires ont des difficultés de santé ou de garde d'enfants ; la contrainte peut pousser les plus fragiles à renoncer à leurs droits.",
   prog:L([-2,-2,-2,-1,2,1,2,2,2,0,2]),votes:null},
  {id:"impotsprod",theme:"eco",text:"Baisser les impôts et les charges des entreprises pour favoriser l'emploi.",
-  ctx:"Depuis 2017, plusieurs impôts sur les entreprises ont baissé (impôt sur les sociétés à 25 %, impôts de production). Les aides publiques aux entreprises sont estimées à plus de 150 milliards d'euros par an selon un rapport du Sénat (2025). Le budget 2026 a instauré des hausses d'impôts ciblées sur certaines grandes entreprises (environ 7 milliards d'euros).",
-  pour:"Des entreprises compétitives investissent et embauchent en France ; la France reste parmi les pays où le travail est le plus taxé.",
-  contre:"Ces baisses coûtent cher à l'État et profitent souvent aux actionnaires plutôt qu'à l'emploi, alors que le déficit est élevé.",
   prog:L([-2,-2,-1,-1,2,1,2,2,2,1,2]),votes:null},
  {id:"nationalisation",theme:"eco",text:"Que l'État reprenne le contrôle d'entreprises stratégiques (autoroutes, énergie, eau…).",
-  ctx:"Les autoroutes ont été privatisées en 2006 ; les contrats arrivent à échéance à partir de 2031. EDF a été renationalisée à 100 % en 2023.",
-  pour:"Ces secteurs sont vitaux ; leurs bénéfices devraient revenir à la collectivité et permettre de baisser les prix.",
-  contre:"Racheter coûte des milliards, et l'État n'est pas toujours un meilleur gestionnaire ; mieux vaut réguler.",
   prog:L([2,2,1,1,-1,-1,-2,-1,-1,1,-1]),votes:null},
  {id:"medecins",theme:"social",short:true,text:"Réguler l'installation des médecins pour qu'ils s'installent en priorité dans les zones qui en manquent.",
-  ctx:"Environ 6 millions de Français n'ont pas de médecin traitant. Aujourd'hui, un médecin libéral s'installe où il veut. Une proposition de loi transpartisane (dite « Garot ») a été adoptée en 1re lecture en mai 2025 contre l'avis du gouvernement ; le Sénat a préféré adopter son propre texte, plus souple.",
-  pour:"L'égal accès aux soins est un droit ; les incitations financières n'ont pas suffi depuis 20 ans.",
-  contre:"Contraindre risque de décourager les jeunes médecins ; le vrai problème est le manque de médecins formés.",
   prog:L([2,2,1,2,-1,0,-1,-1,-1,1,-1]),votes:null},
  {id:"uniforme",theme:"ecole",text:"Imposer une tenue unique (uniforme) à l'école.",
-  ctx:"Une expérimentation a été lancée en 2024 dans une centaine d'établissements volontaires. Les résultats ne sont pas encore tranchés.",
-  pour:"L'uniforme gomme les différences sociales visibles, limite la pression des marques et renforce le sentiment d'appartenance.",
-  contre:"Aucune preuve solide d'effet sur les résultats scolaires ; le coût pèse sur les familles ou les communes.",
   prog:L([-2,-1,-2,-1,1,0,1,2,2,2,2]),votes:null},
  {id:"peines",theme:"secu",short:true,text:"Instaurer des peines minimales automatiques (peines planchers) et construire beaucoup plus de places de prison.",
-  ctx:"Les prisons françaises comptent plus de 84 000 détenus pour environ 62 000 places. Les peines planchers ont existé de 2007 à 2014.",
-  pour:"La certitude de la sanction dissuade ; trop de peines ne sont pas exécutées faute de places.",
-  contre:"Les juges doivent adapter la peine à chaque cas ; la prison seule favorise la récidive si elle n'est pas accompagnée.",
   prog:L([-2,-2,-2,-1,1,0,1,2,2,2,2]),votes:null},
  {id:"vsa",theme:"secu",text:"Généraliser les caméras de surveillance « intelligentes » (analyse automatique des images) dans l'espace public.",
-  ctx:"Cette « vidéosurveillance algorithmique » a été autorisée à titre expérimental pour les Jeux olympiques de 2024. Sa prolongation a été censurée une première fois en 2025, puis de nouveau votée en 2026 jusqu'à fin 2027.",
-  pour:"Elle aide à repérer rapidement des comportements dangereux (mouvements de foule, objets abandonnés).",
-  contre:"Elle pose des risques pour la vie privée et les libertés, et son efficacité réelle reste débattue.",
   prog:L([-2,-2,-2,-1,1,1,2,2,2,2,2]),votes:null},
  {id:"immig",theme:"immig",short:true,text:"Réduire fortement l'immigration, y compris l'immigration de travail et le regroupement familial.",
-  ctx:"Environ 330 000 premiers titres de séjour ont été délivrés en 2024 (études, famille, travail, asile). Les immigrés représentent environ 11 % de la population.",
-  pour:"L'intégration est plus difficile quand les arrivées sont nombreuses ; il faut maîtriser les flux pour préserver la cohésion et les services publics.",
-  contre:"Des secteurs entiers (soins, BTP, agriculture, restauration) manquent de bras, et le vieillissement de la population accroît ces besoins.",
   prog:L([-2,-2,-2,-1,0,-1,1,2,2,2,2]),votes:null},
  {id:"regul",theme:"immig",text:"Régulariser les travailleurs sans papiers qui occupent des métiers où l'on manque de main-d'œuvre.",
-  ctx:"Plusieurs centaines de milliers de personnes vivraient en France sans titre de séjour, dont beaucoup travaillent. Les régularisations se font aujourd'hui au cas par cas par les préfets.",
-  pour:"Ces personnes travaillent déjà ; les régulariser protège contre l'exploitation et rapporte des cotisations.",
-  contre:"Cela crée un « appel d'air » qui encourage l'immigration irrégulière.",
   prog:L([2,2,2,2,1,1,0,-2,-2,-2,-2]),votes:null},
  {id:"priorite",theme:"immig",text:"Réserver en priorité aux Français certaines aides sociales, logements sociaux et emplois (« priorité nationale »).",
-  ctx:"Cette mesure exigerait de modifier la Constitution, qui garantit l'égalité devant la loi, et se heurterait au droit européen pour les citoyens de l'Union.",
-  pour:"La solidarité nationale doit d'abord bénéficier à ceux qui en sont membres ; c'est une question de justice pour les Français.",
-  contre:"Elle crée une discrimination entre des personnes qui vivent, travaillent et cotisent en France, contraire au principe d'égalité.",
   prog:L([-2,-2,-2,-2,-2,-2,-1,0,2,2,2]),votes:null},
  {id:"thermique2035",theme:"env",short:true,text:"Maintenir l'objectif de 100 % de voitures neuves électriques (fin de l'essence et du diesel) en 2035.",
-  ctx:"Fin 2025, la Commission européenne a proposé d'assouplir cette règle (90 % de réduction des émissions au lieu de 100 %). Le 4 novembre 2026, la commission environnement du Parlement européen est allée plus loin (87,5 %). Le vote en séance plénière est prévu mi-décembre 2026.",
-  pour:"Le transport, premier secteur émetteur en France, doit se décarboner ; fixer un cap donne de la visibilité aux industriels et fait baisser le prix des voitures électriques.",
-  contre:"Les voitures électriques restent chères, la dépendance à la Chine est forte et l'industrie automobile européenne souffre.",
   prog:L([2,0,2,2,1,1,0,-2,-2,-2,-2]),votes:null},
  {id:"zfe",theme:"env",text:"Supprimer les zones à faibles émissions (ZFE), qui interdisent les véhicules les plus polluants dans certaines villes.",
-  ctx:"Les ZFE limitent l'accès des vieux véhicules dans les grandes agglomérations pour réduire la pollution de l'air. Leurs opposants les jugent injustes pour les ménages modestes qui ne peuvent pas changer de voiture.",
-  pour:"Les ZFE pénalisent surtout les ménages modestes et les habitants des périphéries, qui n'ont pas les moyens d'acheter un véhicule récent.",
-  contre:"La pollution de l'air cause des dizaines de milliers de décès prématurés par an ; mieux vaut aider à changer de véhicule que supprimer la règle.",
   prog:L([1,1,-2,-1,-1,-1,-1,2,2,2,2]),votes:null},
  {id:"nucleaire",theme:"env",short:true,text:"Construire de nouveaux réacteurs nucléaires.",
-  ctx:"Le nucléaire a produit 373 TWh en 2025, environ deux tiers de l'électricité française, et la France a battu son record d'exportations (92 TWh nets). L'État a lancé un programme de 6 nouveaux réacteurs EPR2, avec 8 en option.",
-  pour:"Le nucléaire fournit une électricité bas carbone, pilotable et souveraine.",
-  contre:"Il est coûteux, les chantiers prennent du retard, et les déchets restent dangereux très longtemps ; les renouvelables sont plus rapides à installer.",
   prog:L([-2,2,-2,1,2,2,2,2,2,2,2]),votes:null},
  {id:"eolien",theme:"env",text:"Arrêter le développement des éoliennes.",
-  ctx:"L'éolien produit environ 9 % de l'électricité. En juin 2025, un moratoire sur les nouveaux projets éoliens et solaires a été voté par amendement, avant que l'ensemble du texte soit rejeté.",
-  pour:"Les éoliennes abîment les paysages, produisent de manière intermittente et sont subventionnées.",
-  contre:"L'éolien est rapide à construire et bon marché ; s'en priver ralentit la sortie des énergies fossiles.",
   prog:L([-2,-1,-2,-2,-1,-1,-1,1,2,2,2]),votes:null},
  {id:"duplomb",theme:"env",text:"Assouplir les normes environnementales pour les agriculteurs (pesticides, accès à l'eau).",
-  ctx:"La loi dite « Duplomb » (juillet 2025) voulait notamment réautoriser un pesticide interdit (l'acétamipride). Une pétition contre a recueilli plus de 2 millions de signatures, et le Conseil constitutionnel a censuré cette disposition.",
-  pour:"Les agriculteurs français subissent plus de normes que leurs concurrents européens et étrangers ; il faut sauver les exploitations.",
-  contre:"Ces produits nuisent à la santé et à la biodiversité ; il faut plutôt aider à la transition.",
   prog:L([-2,-1,-2,-2,1,0,1,2,2,2,2]),votes:null},
  {id:"ue",theme:"europe",short:true,text:"Donner plus de pouvoirs à l'Union européenne (défense commune, emprunts communs).",
-  ctx:"L'Union européenne a emprunté en commun pour la première fois en 2020 (plan de relance). La guerre en Ukraine et l'incertitude sur l'engagement américain relancent le débat sur une défense européenne.",
-  pour:"Face aux États-Unis, à la Chine et à la Russie, les pays européens pèsent davantage ensemble.",
-  contre:"Chaque transfert de pouvoir éloigne les décisions des citoyens et réduit la souveraineté nationale.",
   prog:L([-1,-2,2,2,2,2,2,0,-2,-2,-2]),votes:null},
  {id:"droitfr",theme:"europe",text:"Faire primer le droit français sur le droit européen quand ils s'opposent.",
-  ctx:"Aujourd'hui, les traités européens s'imposent aux lois françaises (mais pas à la Constitution, selon le Conseil d'État). L'accord commercial UE-Mercosur, signé en janvier 2026, est bloqué au Parlement européen dans l'attente d'un avis de la Cour de justice.",
-  pour:"Le peuple français doit avoir le dernier mot sur ses lois, notamment sur l'immigration ou l'économie.",
-  contre:"Si chaque pays choisit les règles qu'il applique, l'Union et le marché commun ne peuvent plus fonctionner.",
   prog:L([1,1,-2,-1,-2,-2,-1,1,2,2,2]),votes:null},
  {id:"ukraine",theme:"europe",text:"Continuer à soutenir militairement l'Ukraine face à la Russie.",
-  ctx:"La France fournit des armes et de la formation à l'Ukraine depuis l'invasion russe de 2022. En novembre 2026, des négociations entre Kiev et Moscou se poursuivent à Abou Dhabi sous médiation américaine, sans cessez-le-feu général.",
-  pour:"Laisser la Russie gagner menacerait la sécurité de toute l'Europe.",
-  contre:"Ce soutien coûte cher et risque d'entraîner l'escalade ; il faut privilégier la négociation.",
   prog:L([-1,-1,2,2,2,2,2,1,0,0,-1]),votes:null},
  {id:"defense",theme:"europe",text:"Augmenter fortement le budget des armées.",
-  ctx:"L'actualisation de la loi de programmation militaire, adoptée en juillet 2026, ajoute 36 milliards d'euros (435,7 milliards sur 2024-2030). Le budget de la Défense prévu pour 2027 est de 63,4 milliards d'euros hors pensions.",
-  pour:"Le contexte international est plus dangereux ; l'armée française doit pouvoir tenir un conflit long.",
-  contre:"Dans un budget contraint, chaque euro pour l'armée manque ailleurs (santé, école, climat).",
   prog:L([-1,-1,1,1,2,2,2,2,2,2,2]),votes:null},
  {id:"proportionnelle",theme:"inst",short:true,text:"Élire les députés à la proportionnelle.",
-  ctx:"Aujourd'hui, chaque député est élu dans une circonscription au scrutin majoritaire à deux tours. Des propositions de loi transpartisanes ont été déposées fin 2025 (MoDem, Renaissance, Écologistes, PS), sans vote en séance à notre connaissance.",
-  pour:"L'Assemblée refléterait mieux les choix des électeurs, et les partis seraient poussés à négocier.",
-  contre:"Elle rend plus difficile la constitution de majorités stables et affaiblit le lien entre un député et son territoire.",
   prog:L([2,2,2,1,0,2,-1,-1,1,2,2]),votes:null},
  {id:"sixieme",theme:"inst",text:"Changer de Constitution (VIe République) pour réduire les pouvoirs du Président au profit du Parlement et des citoyens.",
-  ctx:"La Ve République (1958) donne un rôle central au Président. L'article 49.3 permet au gouvernement de faire adopter un texte sans vote, sauf motion de censure. Il a été utilisé trois fois pour le budget 2026.",
-  pour:"Le pouvoir est trop concentré ; un régime plus parlementaire redonnerait confiance.",
-  contre:"La Ve République assure la stabilité ; changer de régime ouvrirait une période d'incertitude.",
   prog:L([2,2,1,0,-2,-1,-2,-2,-2,-1,-2]),votes:null},
  {id:"loyers",theme:"logement",short:true,text:"Encadrer les loyers dans toutes les grandes villes.",
-  ctx:"L'encadrement existe aujourd'hui à titre expérimental dans quelques villes (Paris, Lyon, Lille, Montpellier, Bordeaux…). Plus de 2,7 millions de ménages attendent un logement social.",
-  pour:"Les loyers absorbent une part trop lourde des revenus ; l'encadrement protège les locataires.",
-  contre:"Il peut décourager les propriétaires de louer et freiner la construction, réduisant l'offre de logements.",
   prog:L([2,2,2,2,-1,0,-1,-2,-2,-1,-2]),votes:null},
  {id:"findevie",theme:"societe",text:"Conserver la loi de 2026 qui autorise l'aide à mourir pour les malades incurables, sous conditions strictes.",
-  ctx:"La loi a été définitivement adoptée par l'Assemblée le 15 juillet 2026 (291 pour, 241 contre), après trois lectures et le refus répété du Sénat, puis promulguée le 18 août 2026. Une loi sur les soins palliatifs a été adoptée en parallèle.",
-  pour:"Chacun doit pouvoir choisir une fin de vie digne quand la souffrance devient insupportable.",
-  contre:"Il faut d'abord développer les soins palliatifs ; la loi pourrait mettre une pression sur les plus vulnérables.",
   prog:L([2,1,2,2,1,1,0,-1,-2,-1,-2]),votes:null},
  {id:"cannabis",theme:"societe",text:"Légaliser le cannabis avec une vente encadrée par l'État.",
-  ctx:"La France compte parmi les plus gros consommateurs d'Europe malgré une loi parmi les plus sévères. Le trafic de drogue alimente une violence croissante.",
-  pour:"La légalisation priverait les trafiquants de revenus et permettrait de mieux protéger la santé.",
-  contre:"Elle banaliserait un produit nocif, surtout pour les jeunes, sans faire disparaître le marché noir.",
   prog:L([2,0,2,1,-1,-1,-1,-2,-2,-2,-2]),votes:null}
 ];
 /* Scrutins de contexte, non rattachés à une question */
 const MORE_QUESTIONS = [
  {id:"isf",theme:"eco",text:"Rétablir un impôt sur la fortune (ISF), supprimé en 2018.",
-  ctx:"L'ISF a été remplacé en 2018 par l'impôt sur la fortune immobilière (IFI), qui ne porte plus sur les placements financiers. Le RN propose un « impôt sur la fortune financière » ; la gauche un ISF avec un volet climatique.",
-  pour:"La suppression de l'ISF a surtout profité aux plus riches ; le rétablir rapporterait plusieurs milliards et réduirait les inégalités.",
-  contre:"L'ISF faisait partir des contribuables et des capitaux ; son rendement net était discuté.",
   prog:L([2,2,2,1,-2,-1,-2,-2,-2,1,-2]),votes:null},
  {id:"heritage",theme:"eco",text:"Augmenter les droits de succession sur les très gros héritages.",
-  ctx:"Les héritages représentent une part croissante des patrimoines. Plusieurs propositions visent les successions de plus de 2 millions d'euros, d'autres veulent au contraire alléger les droits pour les classes moyennes.",
-  pour:"L'héritage creuse les inégalités de naissance ; le taxer davantage permettrait de baisser les impôts sur le travail.",
-  contre:"Transmettre à ses enfants le fruit d'une vie de travail est légitime ; ces biens ont déjà été taxés.",
   prog:L([2,2,2,2,-1,0,-1,-2,-2,-2,-2]),votes:null},
  {id:"regle_or",theme:"eco",text:"Inscrire dans la Constitution une règle qui interdit les déficits publics excessifs (« règle d'or »).",
-  ctx:"Plusieurs pays (comme l'Allemagne) ont une telle règle. En France, Édouard Philippe et Marine Le Pen proposent de l'adopter par référendum.",
-  pour:"Elle obligerait tous les gouvernements à tenir les comptes, quelle que soit leur couleur politique.",
-  contre:"Elle empêche l'État de soutenir l'économie en cas de crise et d'investir pour l'avenir (climat, défense).",
   prog:L([-2,-2,-2,-1,1,2,2,2,2,2,2]),votes:null},
  {id:"fonctionnaires",theme:"eco",text:"Réduire le nombre de fonctionnaires.",
-  ctx:"La France compte environ 5,7 millions d'agents publics (État, hôpitaux, collectivités). Les candidats de droite et du centre proposent d'en supprimer entre 100 000 et 250 000.",
-  pour:"L'administration est trop lourde ; mieux vaut moins d'agents, mieux payés et mieux organisés.",
-  contre:"Les services publics manquent déjà de personnel (hôpital, école, justice) ; les suppressions dégradent le service rendu.",
   prog:L([-2,-2,-2,-2,1,0,2,2,2,0,2]),votes:null},
  {id:"tva_energie",theme:"eco",text:"Baisser la TVA sur l'énergie et les carburants (de 20 % à 5,5 %).",
-  ctx:"Les prix de l'énergie ont augmenté de 24 % sur un an en octobre 2026. Une baisse de TVA coûterait environ 10 à 15 milliards d'euros par an selon son périmètre.",
-  pour:"L'énergie est un bien de première nécessité ; c'est une mesure rapide pour le pouvoir d'achat.",
-  contre:"Elle coûte très cher, profite aussi aux gros consommateurs et encourage la consommation d'énergies fossiles.",
   prog:L([1,2,-1,0,-1,-1,-2,-1,2,2,1]),votes:null},
  {id:"marche_elec",theme:"env",text:"Sortir du marché européen de l'électricité pour fixer nous-mêmes nos prix.",
-  ctx:"Les prix de l'électricité en Europe dépendent en partie du prix du gaz. Un nouveau mécanisme a remplacé l'ARENH en 2026 pour tenir compte du coût du nucléaire français.",
-  pour:"La France produit une électricité bon marché ; les Français devraient en profiter directement.",
-  contre:"Les échanges européens sécurisent l'approvisionnement et rapportent de l'argent quand la France exporte.",
   prog:L([2,2,0,0,-1,-1,-1,0,2,2,1]),votes:null},
  {id:"chomage",theme:"travail",short:true,text:"Durcir les règles de l'assurance chômage (durée d'indemnisation, conditions).",
-  ctx:"Les règles ont été durcies plusieurs fois depuis 2019 (durée plus courte quand le marché du travail va bien). Le chômage remonte en 2026 (8,2 %).",
-  pour:"Des règles plus strictes poussent à reprendre un emploi plus vite, alors que des entreprises peinent à recruter.",
-  contre:"Les chômeurs ne choisissent pas leur situation ; réduire l'indemnisation augmente la pauvreté sans créer d'emplois.",
   prog:L([-2,-2,-2,-2,2,1,2,2,2,-1,1]),votes:null},
  {id:"h35",theme:"travail",text:"Supprimer la durée légale du travail de 35 heures par semaine.",
-  ctx:"Depuis 2000, au-delà de 35 heures, les heures sont payées en heures supplémentaires. Supprimer cette durée légale laisserait les entreprises et les salariés la négocier.",
-  pour:"Travailler plus permettrait de produire et de gagner davantage ; les 35 heures rigidifient l'organisation.",
-  contre:"Les heures supplémentaires ne seraient plus majorées ; les salariés risquent de travailler plus pour le même salaire.",
   prog:L([-2,-2,-2,-2,0,-1,2,2,2,-1,2]),votes:null},
  {id:"capitalisation",theme:"travail",text:"Introduire une part de retraite par capitalisation (épargne investie) à côté du système par répartition.",
-  ctx:"Aujourd'hui, les cotisations des actifs paient directement les pensions des retraités (répartition). La capitalisation consiste à placer une partie de l'argent pour sa propre retraite.",
-  pour:"Avec le vieillissement, la répartition seule ne suffira pas ; la capitalisation finance aussi les entreprises françaises.",
-  contre:"Les pensions dépendraient des marchés financiers ; la transition coûte cher, car il faut payer les pensions actuelles en plus.",
   prog:L([-2,-2,-2,-1,1,0,2,2,2,1,2]),votes:null},
  {id:"hopital",theme:"social",short:true,text:"Augmenter fortement les moyens de l'hôpital public (embauches, salaires), même si cela coûte cher.",
-  ctx:"Les dépenses d'assurance maladie dépassent 260 milliards d'euros par an. Les hôpitaux manquent de soignants et des services ferment ponctuellement faute de personnel.",
-  pour:"L'hôpital est à bout ; sans moyens, les urgences et les services continueront de fermer.",
-  contre:"La France dépense déjà beaucoup pour la santé ; le problème est surtout l'organisation et la bureaucratie.",
   prog:L([2,2,2,2,0,1,0,0,0,1,0]),votes:null},
  {id:"franchises",theme:"social",text:"Augmenter ce que les patients paient eux-mêmes (franchises médicales) pour réduire le déficit de la Sécurité sociale.",
-  ctx:"Les franchises sur les médicaments et les consultations ont doublé en 2024. Le déficit de la Sécurité sociale dépasse 20 milliards d'euros.",
-  pour:"Responsabiliser chacun limite les dépenses inutiles et préserve le système.",
-  contre:"Ces franchises pèsent surtout sur les malades chroniques et les ménages modestes, qui renoncent à se soigner.",
   prog:L([-2,-2,-2,-2,1,0,1,1,0,-2,0]),votes:null},
  {id:"ame",theme:"immig",text:"Supprimer l'aide médicale d'État (AME) et ne soigner les étrangers sans papiers qu'en cas d'urgence.",
-  ctx:"L'AME couvre les soins de base d'environ 450 000 étrangers en situation irrégulière, pour un peu plus de 1,2 milliard d'euros par an. Le Sénat a voté plusieurs fois sa transformation en aide médicale d'urgence.",
-  pour:"Ce dispositif attire l'immigration irrégulière et coûte de plus en plus cher.",
-  contre:"Soigner tôt évite des épidémies et des soins d'urgence plus coûteux ; les médecins y sont majoritairement opposés.",
   prog:L([-2,-2,-2,-2,-1,-1,1,2,2,2,2]),votes:null},
  {id:"droitsol",theme:"immig",short:true,text:"Supprimer le droit du sol (l'accès à la nationalité pour les enfants nés en France de parents étrangers).",
-  ctx:"Un enfant né en France de parents étrangers peut devenir français à sa majorité s'il y a vécu au moins cinq ans. À Mayotte, ce droit a déjà été restreint. Sa suppression exigerait une révision de la Constitution selon de nombreux juristes.",
-  pour:"La nationalité doit être demandée et méritée, pas obtenue automatiquement.",
-  contre:"Le droit du sol est une tradition républicaine depuis 1889 ; il favorise l'intégration des enfants élevés en France.",
   prog:L([-2,-2,-2,-2,-1,-2,-1,2,2,2,2]),votes:null},
  {id:"ref_immig",theme:"immig",text:"Organiser un référendum sur l'immigration.",
-  ctx:"Aujourd'hui, la Constitution ne permet pas un référendum sur tous les sujets d'immigration. Plusieurs candidats de droite proposent d'abord de la modifier.",
-  pour:"Sur un sujet aussi important, c'est au peuple de trancher directement.",
-  contre:"Un référendum simplifie à l'excès un sujet complexe et peut remettre en cause des droits fondamentaux.",
   prog:L([-2,-2,-2,-2,-1,-1,0,2,2,2,2]),votes:null},
  {id:"groupes_niveau",theme:"ecole",text:"Regrouper les élèves par niveau en français et en mathématiques au collège.",
-  ctx:"Des « groupes de besoins » ont été mis en place en 6e et 5e à partir de 2024, puis assouplis faute d'enseignants.",
-  pour:"Chaque élève progresse à son rythme ; les plus faibles reçoivent une aide ciblée.",
-  contre:"Les études montrent que séparer les élèves faibles les fait souvent décrocher davantage.",
   prog:L([-2,-2,-2,-2,2,0,1,2,2,2,2]),votes:null},
  {id:"service_national",theme:"ecole",text:"Créer un service national obligatoire pour les jeunes (civique ou militaire).",
-  ctx:"Le service militaire a été suspendu en 1997. Le service national universel (SNU), lancé en 2019, est resté volontaire. Plusieurs candidats proposent un service obligatoire de quelques mois.",
-  pour:"Il renforce la cohésion, mélange les jeunes de tous milieux et prépare la défense du pays.",
-  contre:"Il coûte cher, mobilise l'armée et impose une contrainte aux jeunes sans preuve d'efficacité.",
   prog:L([1,0,-1,1,1,1,2,2,2,1,2]),votes:null},
  {id:"reseaux15",theme:"societe",text:"Interdire les réseaux sociaux aux moins de 15 ans.",
-  ctx:"Une loi de 2023 prévoit l'accord des parents avant 15 ans, mais elle n'est pas appliquée faute de règles européennes. Le président de la République soutient une interdiction.",
-  pour:"Les réseaux sociaux nuisent au sommeil, à la concentration et à la santé mentale des enfants.",
-  contre:"Une interdiction est difficile à contrôler et oblige à vérifier l'identité de tous les utilisateurs.",
   prog:L([0,1,1,1,2,1,2,1,1,1,1]),votes:null},
  {id:"majorite_penale",theme:"secu",text:"Juger les mineurs de 16 ans et plus comme des adultes pour les crimes graves.",
-  ctx:"Aujourd'hui, les mineurs bénéficient d'une « excuse de minorité » qui réduit leur peine. Après les émeutes de 2023, plusieurs responsables ont proposé de l'écarter plus souvent.",
-  pour:"Des mineurs commettent des faits de plus en plus violents ; la sanction doit être à la hauteur.",
-  contre:"Un adolescent n'a pas la maturité d'un adulte ; l'éducation et l'accompagnement réduisent mieux la récidive.",
   prog:L([-2,-2,-2,-2,1,-1,1,2,2,2,2]),votes:null},
  {id:"voile_sorties",theme:"societe",text:"Interdire le port de signes religieux (comme le voile) aux parents qui accompagnent les sorties scolaires.",
-  ctx:"Les signes religieux sont interdits aux élèves et aux enseignants à l'école publique, mais pas aux parents accompagnateurs. Le Sénat a voté plusieurs fois cette interdiction.",
-  pour:"La neutralité doit s'appliquer à toute activité scolaire.",
-  contre:"Ces parents ne sont pas des agents publics ; l'interdiction les exclurait de la vie de l'école.",
   prog:L([-2,-1,-2,-1,0,-1,1,2,2,2,2]),votes:null},
  {id:"kerosene",theme:"env",text:"Taxer le kérosène des avions et interdire les vols intérieurs quand le train fait le trajet en moins de 4 heures.",
-  ctx:"Depuis 2023, les vols intérieurs sont interdits quand une alternative en train de moins de 2 h 30 existe. Le kérosène n'est pas taxé sur les vols internationaux.",
-  pour:"L'avion est le mode de transport le plus émetteur par passager ; il bénéficie d'avantages fiscaux injustes.",
-  contre:"Les territoires éloignés dépendent de l'avion ; les billets deviendraient plus chers pour tous.",
   prog:L([2,0,2,1,0,0,-1,-2,-2,-2,-2]),votes:null},
  {id:"prix_planchers",theme:"env",text:"Garantir aux agriculteurs des prix minimum pour leurs produits (prix planchers).",
-  ctx:"Les lois EGalim (2018-2023) ont voulu mieux protéger le revenu agricole, sans prix minimum garanti. Les crises agricoles de 2024 et 2025 portaient largement sur les revenus.",
-  pour:"Les agriculteurs vendent souvent à perte ; un prix plancher leur assurerait un revenu digne.",
-  contre:"Des prix fixés par l'État renchérissent l'alimentation et pénalisent les exportations.",
   prog:L([2,2,2,2,-1,0,-1,-1,0,1,-1]),votes:null},
  {id:"mercosur",theme:"europe",text:"Refuser l'accord de libre-échange entre l'Union européenne et le Mercosur (Amérique du Sud).",
-  ctx:"L'accord a été signé en janvier 2026. Le Parlement européen a demandé l'avis de la Cour de justice, ce qui retarde sa ratification. L'Assemblée nationale a voté une résolution pour la bloquer.",
-  pour:"Il met les agriculteurs français en concurrence avec des produits fabriqués avec des normes moins strictes.",
-  contre:"Il ouvre de nouveaux marchés aux exportateurs européens (industrie, vins, fromages).",
   prog:L([2,2,2,2,1,1,0,2,2,2,2]),votes:null},
  {id:"frexit",theme:"europe",short:true,text:"Faire sortir la France de l'Union européenne (« Frexit »).",
-  ctx:"Aucun grand parti ne le propose aujourd'hui, mais plusieurs candidats (UPR, Les Patriotes) en font leur programme. Le Royaume-Uni est sorti de l'UE en 2020.",
-  pour:"La France retrouverait sa pleine souveraineté sur ses lois, sa monnaie et ses frontières.",
-  contre:"La sortie coûterait cher (commerce, monnaie, mobilité) et affaiblirait la France face aux grandes puissances.",
   prog:L([-1,-1,-2,-2,-2,-2,-2,-2,-1,-1,-1]),votes:null},
  {id:"otan",theme:"europe",text:"Quitter le commandement militaire intégré de l'OTAN.",
-  ctx:"La France l'avait quitté en 1966 sous de Gaulle et l'a réintégré en 2009. Elle reste membre de l'Alliance dans tous les cas.",
-  pour:"La France doit garder une défense indépendante, non alignée sur les États-Unis.",
-  contre:"Face à la Russie, l'Alliance protège l'Europe ; s'en éloigner isolerait la France.",
   prog:L([2,2,-1,-2,-2,-2,-2,-1,0,1,0]),votes:null},
  {id:"israel",theme:"europe",text:"Prendre des sanctions contre le gouvernement israélien (par exemple suspendre l'accord commercial UE-Israël) en raison de la guerre à Gaza.",
-  ctx:"La France a reconnu l'État de Palestine en septembre 2025. Plusieurs pays européens demandent de suspendre l'accord d'association entre l'UE et Israël.",
-  pour:"Les violations du droit international à Gaza appellent des sanctions, comme pour d'autres pays.",
-  contre:"Les sanctions isolent un allié démocratique et ne favorisent pas la libération des otages ni la paix.",
   prog:L([2,2,2,1,0,0,-1,-2,-2,-2,-2]),votes:null},
  {id:"ric",theme:"inst",short:true,text:"Permettre aux citoyens de déclencher un référendum par pétition (référendum d'initiative citoyenne).",
-  ctx:"Le RIC était une demande forte des « gilets jaunes » (2018-2019). Le RN propose un seuil de 500 000 signatures ; LFI le veut aussi pour révoquer des élus.",
-  pour:"Les citoyens pourraient agir entre deux élections et reprendre confiance dans la démocratie.",
-  contre:"Il risque de favoriser les campagnes émotionnelles et de remettre en cause des droits fondamentaux.",
   prog:L([2,1,1,0,-1,0,-1,-1,1,2,1]),votes:null},
  {id:"suppr493",theme:"inst",text:"Supprimer l'article 49.3, qui permet au gouvernement de faire passer une loi sans vote.",
-  ctx:"Le 49.3 a été utilisé plus de 100 fois depuis 1958, dont trois fois pour le budget 2026. Depuis 2008, il est limité à un texte par session, plus les budgets.",
-  pour:"Une loi doit être votée par les représentants du peuple ; le 49.3 nourrit la défiance.",
-  contre:"Sans majorité, il permet d'adopter le budget et d'éviter la paralysie du pays.",
   prog:L([2,2,2,1,-2,0,-2,-1,0,1,0]),votes:null},
  {id:"vote_etrangers",theme:"inst",text:"Donner le droit de vote aux élections locales aux étrangers non européens qui vivent en France depuis longtemps.",
-  ctx:"Les citoyens de l'Union européenne peuvent déjà voter aux municipales. François Mitterrand l'avait promis en 1981 ; la gauche le propose régulièrement.",
-  pour:"Ils paient des impôts et participent à la vie locale ; ils devraient pouvoir choisir leur maire.",
-  contre:"Le droit de vote est lié à la nationalité ; ceux qui veulent voter peuvent demander à devenir français.",
   prog:L([2,2,2,2,-1,-1,-2,-2,-2,-2,-2]),votes:null},
  {id:"logement_social",theme:"logement",text:"Construire massivement des logements sociaux (au moins 150 000 par an).",
-  ctx:"Environ 85 000 logements sociaux ont été financés en 2024, loin des besoins. La loi SRU impose 20 à 25 % de logements sociaux dans de nombreuses communes.",
-  pour:"Des millions de ménages attendent un logement abordable ; seul l'investissement public peut y répondre.",
-  contre:"Cela coûte très cher ; mieux vaut aider l'accession à la propriété et relancer l'investissement privé.",
   prog:L([2,2,2,2,0,1,0,-1,-1,0,-1]),votes:null},
  {id:"airbnb",theme:"logement",text:"Limiter fortement les locations touristiques de courte durée (type Airbnb).",
-  ctx:"Une loi transpartisane de 2024 a déjà réduit leurs avantages fiscaux et permis aux maires d'en limiter le nombre.",
-  pour:"Ces locations retirent des logements aux habitants et font monter les loyers dans les villes touristiques.",
-  contre:"Elles apportent un revenu complémentaire à beaucoup de ménages et font vivre le tourisme.",
   prog:L([2,2,2,2,1,1,0,-1,-1,0,-1]),votes:null},
  {id:"dpe",theme:"logement",text:"Assouplir l'interdiction de louer les logements mal isolés (« passoires thermiques »).",
-  ctx:"Depuis 2025, les logements classés G ne peuvent plus être loués comme nouveaux contrats ; les F suivront en 2028. Des propriétaires retirent des logements du marché.",
-  pour:"Ces règles font disparaître des logements à louer et pénalisent les petits propriétaires.",
-  contre:"Les locataires de ces logements paient des factures énormes et vivent dans le froid ; il faut tenir le cap.",
   prog:L([-2,-1,-2,-1,0,0,1,2,2,2,2]),votes:null}
 ];
 
@@ -801,6 +626,124 @@ const SCR = {
 };
 Object.entries(SCR).forEach(([k,v])=>{v.key=k;v.groups=AN_GROUPS[k];v.syn=AN_SYN[k];});
 /* Propositions comparées aux votes : seulement quand l'objet du scrutin correspond directement à la proposition. */
+
+/* =====================================================================
+   BASE SCIENTIFIQUE DES EXPLICATIONS
+   Chaque affirmation renvoie à une référence vérifiée dans le document d'origine.
+   Niveaux de preuve : "mesure" (statistique officielle), "projection" (modèle
+   d'un organisme public, dépend d'hypothèses), "synthese" (revue de la littérature
+   scientifique), "etude" (étude empirique particulière), "avis" (avis d'une
+   instance d'expertise publique). Une proposition sans fiche n'affiche aucune
+   explication tant que celle-ci n'est pas sourcée.
+   ===================================================================== */
+const REFS = {
+ cor2026:{a:"Conseil d'orientation des retraites (COR)",t:"Évolutions et perspectives des retraites en France — Rapport annuel, synthèse",d:"juin 2026",u:"https://www.cor-retraites.fr/rapports-du-cor/rapport-annuel-cor-juin-2026-evolutions-perspectives-retraites-france"},
+ sp_retraites:{a:"Service-Public.fr (Direction de l'information légale et administrative)",t:"Suspension de la réforme des retraites : qui est concerné ?",d:"2026",u:"https://www.service-public.gouv.fr/particuliers/actualites/A18825"},
+ lfss2026:{a:"Légifrance",t:"Décret n° 2026-344 du 7 mai 2026 tirant les conséquences de la loi n° 2025-1403 du 30 décembre 2025 de financement de la sécurité sociale pour 2026",d:"mai 2026",u:"https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054047709"},
+ insee_dette:{a:"INSEE",t:"À la fin du deuxième trimestre 2026, le ratio de dette publique s'établit à 119,0 % du PIB (Informations rapides n° 239)",d:"sept. 2026",u:"https://www.insee.fr/fr/statistiques/9053525"},
+ insee_deficit:{a:"INSEE",t:"Le compte des administrations publiques en 2025 (Insee Première n° 2106)",d:"mai 2026",u:"https://www.insee.fr/fr/statistiques/8997691"},
+ ccomptes2026:{a:"Cour des comptes",t:"La situation et les perspectives des finances publiques",d:"juin 2026",u:"https://www.vie-publique.fr/rapport/303867-la-situation-et-les-perspectives-des-finances-publiques-2026"},
+ smic_dreets:{a:"DREETS Normandie (ministère du Travail)",t:"Revalorisation annuelle du SMIC au 1er décembre 2026",d:"nov. 2026",u:"https://normandie.dreets.gouv.fr/Revalorisation-annuelle-du-SMIC-au-1er-decembre-2026"},
+ smic_experts2025:{a:"Groupe d'experts sur le SMIC (président : Stéphane Carcillo)",t:"Salaire minimum interprofessionnel de croissance — Rapport annuel",d:"25 nov. 2025",u:"https://www.vie-publique.fr/files/rapport/pdf/301429_0.pdf"},
+ crepon2001:{a:"Crépon B. et Desplatz R., cités par le groupe d'experts sur le SMIC",t:"Évaluation des allégements de cotisations sur les bas salaires (Économie et Statistique, 2001)",d:"2001",u:"https://www.vie-publique.fr/files/rapport/pdf/301429_0.pdf"},
+ an881:{a:"Assemblée nationale",t:"Scrutin public n° 881",d:"20 fév. 2025",u:"https://www.assemblee-nationale.fr/dyn/17/scrutins/881"},
+ an3300:{a:"Assemblée nationale",t:"Scrutin public n° 3300",d:"31 oct. 2025",u:"https://www.assemblee-nationale.fr/dyn/17/scrutins/3300"},
+ insee_chomage:{a:"INSEE",t:"Au troisième trimestre 2026, le taux de chômage s'établit à 8,2 % (Informations rapides n° 270)",d:"nov. 2026",u:"https://www.insee.fr/fr/statistiques/9118603"},
+ insee_prix:{a:"INSEE",t:"Indice des prix à la consommation — octobre 2026",d:"nov. 2026",u:"https://insee.fr/fr/statistiques/9131332"},
+ insee_pauvrete:{a:"INSEE",t:"Niveau de vie et pauvreté en 2024 (Insee Première n° 2117)",d:"juil. 2026",u:"https://insee.fr/fr/statistiques/9019316"},
+ an9759:{a:"Assemblée nationale",t:"Scrutin public n° 9759",d:"4 nov. 2026",u:"https://www.assemblee-nationale.fr/dyn/17/scrutins/9759"},
+ an_ppl768:{a:"Assemblée nationale",t:"Proposition de loi instaurant un impôt plancher de 2 % sur le patrimoine des ultra-riches (n° 768)",d:"2025",u:"https://www.assemblee-nationale.fr/17/pdf/propositions/pion0768.pdf"},
+ senat_ipf:{a:"Sénat, commission des finances",t:"Rapport sur la proposition de loi instaurant un impôt plancher sur la fortune",d:"juin 2025",u:"https://www.senat.fr/rap/l24-689/l24-6891.pdf"},
+ cae118:{a:"Conseil d'analyse économique — L. Bach, A. Bozio, N. Grimprel, A. Guillouzouic, C. Landais, C. Malgouyres",t:"Fiscalité du capital : quels sont les effets de l'exil fiscal sur l'économie ? (Focus n° 118)",d:"juil. 2025",u:"https://www.cae-eco.fr/fiscalite-du-capital-quels-sont-les-effets-de-lexil-fiscal-sur-leconomie-communique-de-presse"},
+ drees89:{a:"DREES — D. Polton, H. Chaput, M. Portela",t:"Remédier aux pénuries de médecins dans certaines zones géographiques. Les leçons de la littérature internationale (Les Dossiers de la DREES n° 89)",d:"déc. 2021",u:"https://drees.solidarites-sante.gouv.fr/sites/default/files/2021-12/DD89.pdf"},
+ senat_mt:{a:"Sénat, réponse du ministère à une question écrite",t:"Obligation de bénéficier d'un médecin traitant et conséquences sur le parcours patient",d:"2025",u:"https://www.senat.fr/questions/base/2024/qSEQ241001390.html"},
+ ameli_obs:{a:"Assurance maladie",t:"Observatoire de l'accès aux soins",d:"données au 30 juin 2026",u:"https://data.ameli.fr/pages/acces-aux-soins/"},
+ rte2050:{a:"RTE (gestionnaire public du réseau de transport d'électricité)",t:"Futurs énergétiques 2050 — Principaux résultats",d:"oct. 2021",u:"https://assets.rte-france.com/prod/public/2021-12/Futurs-Energetiques-2050-principaux-resultats.pdf"},
+ rte2026:{a:"RTE",t:"Actualisation des Futurs énergétiques 2050 — consultation publique",d:"avril 2026",u:"https://assets.rte-france.com/prod/public/2026-04/RTE-Reactualisation-FE-2050-consultation-publique-2026-synthese.pdf"}
+};
+const LEVEL = {
+ mesure:{l:"Mesure officielle",c:"good"},
+ projection:{l:"Projection (dépend des hypothèses)",c:"blue"},
+ synthese:{l:"Synthèse de la littérature scientifique",c:"good"},
+ etude:{l:"Étude empirique",c:"blue"},
+ avis:{l:"Avis d'une instance d'expertise publique",c:"warn"}
+};
+const SCI = {
+ retraite62:{
+  facts:[
+   {t:"Les dépenses de retraite représentent 14,1 % du PIB en 2025.",r:["cor2026"],l:"mesure"},
+   {t:"En 2025, le système de retraite (régimes de base et complémentaires) est déficitaire de 5,1 milliards d'euros, soit 0,2 point de PIB.",r:["cor2026"],l:"mesure"},
+   {t:"Le rapport entre les personnes de 20 à 64 ans et celles de 65 ans et plus est passé de 3,6 en 2009 à 2,5 en 2025.",r:["cor2026"],l:"mesure"},
+   {t:"La réforme de 2023 est suspendue jusqu'au 1er janvier 2028 : l'âge légal est de 62 ans et 9 mois pour la génération 1964, avec 170 trimestres requis.",r:["sp_retraites","lfss2026"],l:"mesure"}],
+  evidence:[
+   {t:"Dans son scénario de référence, le COR projette un déficit de 0,9 point de PIB en 2045 et de 2,4 points en 2070, avec une fécondité de 1,45 enfant par femme et un solde migratoire de +150 000 personnes par an. Ces résultats « demeurent étroitement dépendants des hypothèses retenues ».",r:["cor2026"],l:"projection"},
+   {t:"Selon le COR, les réformes qui augmentent le taux d'emploi des seniors et reculent l'âge de départ atténuent les effets du vieillissement sur les dépenses ; l'autre levier observé est une moindre progression du niveau de vie des retraités par rapport aux actifs.",r:["cor2026"],l:"projection"}],
+  open:"Le choix de l'âge de départ relève d'un arbitrage politique entre trois leviers : l'âge, le niveau des pensions et le niveau des cotisations. La science peut chiffrer les effets de chaque levier ; elle ne tranche pas entre eux."},
+ depenses:{
+  facts:[
+   {t:"La dette publique atteint 3 595,5 milliards d'euros fin juin 2026, soit 119,0 % du PIB.",r:["insee_dette"],l:"mesure"},
+   {t:"Le déficit public est de 152,5 milliards d'euros en 2025, soit 5,1 % du PIB (5,8 % en 2024).",r:["insee_deficit","ccomptes2026"],l:"mesure"},
+   {t:"La charge de la dette augmenterait de 11,7 milliards d'euros en 2026 pour atteindre 77,4 milliards, soit 2,5 points de PIB.",r:["ccomptes2026"],l:"projection"}],
+  evidence:[
+   {t:"La Cour des comptes estime que les efforts prévus de maîtrise de la dépense sont insuffisants pour compenser la hausse de la charge de la dette, qui représente plus du quart de la progression des dépenses, et que la charge d'intérêts est déjà supérieure à l'investissement national dans l'éducation ou la défense.",r:["ccomptes2026"],l:"avis"}],
+  open:"Le rythme de réduction du déficit et le partage entre baisse des dépenses et hausse des recettes sont des choix politiques ; leurs effets sur la croissance à court terme font l'objet de débats entre économistes."},
+ smic:{
+  facts:[
+   {t:"Au 1er décembre 2026, le SMIC est de 12,51 € brut de l'heure, soit 1 897,35 € brut par mois (environ 1 502 € net) pour un temps plein.",r:["smic_dreets"],l:"mesure"}],
+  evidence:[
+   {t:"Le groupe d'experts sur le SMIC estime, fin 2025, que « les conditions ne sont pas réunies pour recommander une revalorisation du Smic au-delà de la double indexation légale ». Il recommande de recentrer les allègements de cotisations sur les salaires proches du SMIC.",r:["smic_experts2025"],l:"avis"},
+   {t:"Les évaluations empiriques des allègements de cotisations sur les bas salaires trouvent des effets positifs sur l'emploi : 460 000 emplois créés ou sauvegardés entre 1994 et 1997 selon Crépon et Desplatz (2001), cités par le groupe d'experts.",r:["crepon2001","smic_experts2025"],l:"etude"}],
+  open:"L'effet d'une forte hausse du SMIC sur l'emploi en France n'a pas été mesuré directement à cette échelle ; il fait l'objet de débats entre économistes. Le choix entre hausse du salaire minimum, baisse des cotisations ou aides sociales est politique."},
+ zucman:{
+  facts:[
+   {t:"La proposition crée un impôt plancher de 2 % sur les patrimoines supérieurs à 100 millions d'euros.",r:["an_ppl768"],l:"mesure"},
+   {t:"Adoptée en première lecture à l'Assemblée le 20 février 2025, elle a été rejetée le 31 octobre 2025 lors de l'examen du budget 2026.",r:["an881","an3300"],l:"mesure"}],
+  evidence:[
+   {t:"Gabriel Zucman, cité par le rapport du Sénat, estime le rendement à environ 20 milliards d'euros par an, avec une marge d'incertitude de 5 milliards.",r:["senat_ipf"],l:"etude"},
+   {t:"Le Conseil d'analyse économique estime qu'une hausse d'un point du taux effectif d'imposition des plus hauts patrimoines entraînerait à long terme le départ supplémentaire de 0,02 % à 0,23 % des contribuables concernés, avec des effets macroéconomiques faibles. Les auteurs précisent que leurs résultats ne couvrent pas l'ensemble des effets d'une réforme de l'imposition du patrimoine.",r:["cae118"],l:"etude"}],
+  open:"Le rendement réel dépendrait de l'évaluation des patrimoines professionnels et des comportements d'optimisation, qui restent incertains. Le niveau souhaitable de taxation des plus riches relève d'un choix de société."},
+ medecins:{
+  facts:[
+   {t:"En 2021, 5,9 millions de patients n'avaient pas de médecin traitant, soit 11 % de la population.",r:["senat_mt"],l:"mesure"},
+   {t:"Au 30 juin 2026, 4,1 % des patients en affection de longue durée (ALD) de 17 ans et plus n'ont pas de médecin traitant déclaré.",r:["ameli_obs"],l:"mesure"}],
+  evidence:[
+   {t:"La revue de la littérature internationale de la DREES conclut que les incitations financières, largement utilisées, ont « plutôt des résultats décevants ».",r:["drees89"],l:"synthese"},
+   {t:"La même revue indique que la régulation de l'installation produit une « distribution plus équilibrée qui n'évite cependant pas les pénuries locales », et que le choix d'installation dépend d'abord de facteurs personnels (attaches, formation, conditions d'exercice).",r:["drees89"],l:"synthese"},
+   {t:"La DREES souligne que le niveau de preuve sur l'efficacité de ces politiques est modeste, faute d'évaluations robustes, et qu'il faut se garder de transpositions hâtives (80 % des études portent sur les États-Unis, l'Australie et le Canada).",r:["drees89"],l:"synthese"}],
+  open:"Aucune mesure isolée n'a fait la preuve de son efficacité ; la littérature plaide pour des combinaisons de leviers. Le degré de contrainte acceptable pour les médecins est un choix politique."},
+ nucleaire:{
+  facts:[
+   {t:"RTE a comparé six scénarios pour 2050, d'un système 100 % renouvelable à un scénario avec 14 nouveaux réacteurs.",r:["rte2050"],l:"projection"}],
+  evidence:[
+   {t:"Selon RTE, les coûts complets du système électrique vers 2060 vont d'environ 59 à 80 milliards d'euros par an selon les scénarios ; une fois intégrés les besoins de flexibilité et de réseau, « les scénarios comprenant de nouveaux réacteurs nucléaires apparaissent plus compétitifs ». Cet avantage serait « nettement réduit, mais toujours existant » si le coût des nouveaux réacteurs restait proche de celui de l'EPR de Flamanville.",r:["rte2050"],l:"projection"},
+   {t:"RTE conclut qu'« atteindre la neutralité carbone en 2050 est impossible sans un développement significatif des énergies renouvelables », y compris en cas de relance du nucléaire, et que les incertitudes sur les coûts à cette échéance sont « majeures ».",r:["rte2050"],l:"projection"},
+   {t:"RTE a engagé en 2026 une actualisation de cette étude, dont les résultats pourront modifier ces chiffres.",r:["rte2026"],l:"mesure"}],
+  open:"RTE précise que son étude « ne se prononce pas sur la désirabilité » des scénarios : le choix entre eux dépend aussi de critères non économiques (risques, déchets, paysages, souveraineté)."}
+};
+/* Vues d'ensemble sourcées (les autres sont masquées tant qu'elles ne sont pas sourcées) */
+const TOPIC_SCI = {
+ pouvoir:{t:"Les prix ont augmenté de 3,4 % sur un an en octobre 2026, ceux de l'énergie de 24,1 %. Le SMIC a été relevé de 1,6 % au 1er décembre 2026.",r:["insee_prix","smic_dreets"]},
+ dette:{t:"La dette publique atteint 119,0 % du PIB fin juin 2026 ; le déficit était de 5,1 % du PIB en 2025.",r:["insee_dette","insee_deficit"]},
+ emploi:{t:"Le taux de chômage est de 8,2 % au 3e trimestre 2026, en hausse de 0,4 point sur un an ; il atteint 21 % chez les 15-24 ans.",r:["insee_chomage"]},
+ retraites:{t:"Les dépenses de retraite représentent 14,1 % du PIB ; le système est déficitaire de 5,1 milliards d'euros en 2025. La réforme de 2023 est suspendue jusqu'au 1er janvier 2028.",r:["cor2026","sp_retraites"]},
+ sante:{t:"En 2021, 5,9 millions de patients n'avaient pas de médecin traitant, soit 11 % de la population.",r:["senat_mt"]},
+ inegalites:{t:"Le taux de pauvreté est de 15,4 % en 2024, son plus haut niveau depuis 1996 : 9,8 millions de personnes, dont 22,4 % des moins de 18 ans.",r:["insee_pauvrete"]},
+ democratie:{t:"Le 4 novembre 2026, aucun député n'a voté la partie recettes du budget 2027 (0 pour, 458 contre).",r:["an9759"]}
+};
+const HZ_SCI = {
+ retraites:[["Dans les 5 ans","La réforme de 2023 est suspendue jusqu'au 1er janvier 2028 ; le système est déficitaire de 5,1 milliards d'euros en 2025.",["sp_retraites","cor2026"]],["À plus long terme","Déficit projeté de 0,9 point de PIB en 2045 et de 2,4 points en 2070 dans le scénario de référence du COR.",["cor2026"]]],
+ dette:[["Dans les 5 ans","Dette de 119 % du PIB fin juin 2026 ; charge de la dette de 77,4 milliards d'euros prévue en 2026.",["insee_dette","ccomptes2026"]],["À plus long terme","Selon la Cour des comptes, la charge d'intérêts « consomme » les marges de manœuvre budgétaires.",["ccomptes2026"]]]
+};
+function refLinks(ids){return ids.map(id=>{const r=REFS[id];return r?`<a href="${r.u}" target="_blank" rel="noopener" title="${esc(r.a+' — '+r.t+' ('+r.d+')')}">[${esc(r.a.split(" (")[0].split(" —")[0])}, ${esc(r.d)}]</a>`:"";}).join(" ");}
+function sciHTML(qid){
+  const s=SCI[qid];
+  if(!s)return `<p class="notice small">L'explication de cette proposition est en cours de vérification scientifique. Elle sera affichée dès qu'elle reposera sur des sources vérifiées.</p>`;
+  const item=x=>`<li><span class="chip ${LEVEL[x.l].c}" style="font-size:.7rem">${LEVEL[x.l].l}</span> ${linkTerms(x.t)} <span class="src">${refLinks(x.r)}</span></li>`;
+  return `<div style="display:grid;gap:10px"><div><b>Les faits</b><ul class="small sci-list">${s.facts.map(item).join("")}</ul></div>
+  <div><b>Ce que disent les études et les expertises publiques</b><ul class="small sci-list">${s.evidence.map(item).join("")}</ul></div>
+  <div class="small"><b>Ce que la science ne tranche pas :</b> ${esc(s.open)}</div></div>`;
+}
+
 const QSCR = {
  retraite62:{score:[],show:["17-217","17-3684","17-4642"],note:"Aucun de ces votes ne porte exactement sur un retour à 62 ans : ils ne sont pas utilisés pour le calcul."},
  zucman:{score:["17-881","17-3300"],show:["17-881","17-3300"]},
@@ -824,48 +767,20 @@ QUESTIONS.forEach(q=>{const d=QSCR[q.id];q.votes=null;delete q.scrutins;delete q
 
 
 const PRIORITIES = [
- {id:"pouvoir",label:"Pouvoir d'achat",d:"Salaires, prix, factures",qs:["smic","tva_energie","marche_elec","loyers","impotsprod","prix_planchers"],
-  data:"L'inflation est repartie : 3,4 % sur un an en octobre 2026, tirée par l'énergie (+24 %) et les carburants. Le SMIC a été relevé de 1,6 % au 1er décembre 2026.",
-  approaches:[["Augmenter les salaires et bloquer certains prix","LFI, PCF, Écologistes, PS"],["Baisser les charges pour augmenter le salaire net","Renaissance, Horizons, LR, MoDem"],["Baisser les taxes sur l'énergie et le carburant","RN, UDR, Reconquête"]]},
- {id:"dette",label:"Dette et déficits",d:"Finances publiques",qs:["depenses","zucman","isf","heritage","regle_or","fonctionnaires","retraite62"],
-  data:"La dette atteint 119 % du PIB fin juin 2026, un record. Le déficit a reculé à 5,1 % en 2025, mais le budget 2027 a été rejeté à l'unanimité en première lecture à l'Assemblée.",
-  approaches:[["Réduire nettement la dépense publique","Horizons, LR, MoDem, Renaissance, UDR, Reconquête"],["Augmenter les recettes en taxant les plus riches et les grandes entreprises","LFI, PCF, Écologistes, PS"],["Économiser sur l'immigration, la fraude et la contribution à l'UE","RN, UDR, Reconquête"]]},
- {id:"emploi",label:"Emploi et travail",d:"Chômage, conditions de travail",qs:["rsa","smic","impotsprod","chomage","h35"],
-  data:"Le chômage remonte : 8,2 % au 3e trimestre 2026, contre 7,3 % en 2022, mais loin des 10,5 % de 2015. Il atteint 21 % chez les 15-24 ans.",
-  approaches:[["Baisser le coût du travail et inciter à la reprise d'emploi","Renaissance, Horizons, LR"],["Partager le travail, mieux payer et protéger","LFI, PCF, Écologistes, PS"],["Protéger l'industrie française (patriotisme économique)","RN, PCF, UDR"]]},
- {id:"retraites",label:"Retraites",d:"Âge de départ, montant des pensions",qs:["retraite62","capitalisation","depenses","immig"],
-  data:"Il y a environ 1,7 cotisant pour un retraité, contre 4 dans les années 1960. La réforme de 2023 est suspendue jusqu'au 1er janvier 2028 (âge légal : 62 ans et 9 mois) ; la suite se décidera après la présidentielle.",
-  approaches:[["Repousser ou maintenir l'âge de départ","Horizons, Renaissance, LR, MoDem"],["Revenir à 62 ans ou 60 ans et financer par de nouvelles recettes","LFI, PCF, Écologistes, PS"],["Départ anticipé pour les carrières longues","RN, UDR"]]},
- {id:"sante",label:"Santé et hôpital",d:"Médecins, urgences, déserts médicaux",qs:["medecins","hopital","franchises","ame","findevie"],
-  data:"Environ 6 millions de personnes n'ont pas de médecin traitant ; des services d'urgence ferment ponctuellement faute de personnel.",
-  approaches:[["Réguler l'installation des médecins","LFI, PCF, PS, Écologistes, RN (en partie)"],["Inciter financièrement et former davantage","Renaissance, Horizons, LR, MoDem"],["Réduire la bureaucratie hospitalière","LR, RN, Horizons"]]},
- {id:"ecole",label:"Éducation",d:"Niveau scolaire, enseignants",qs:["uniforme","groupes_niveau","service_national","reseaux15"],
-  data:"Les résultats des élèves en mathématiques ont fortement baissé (PISA 2022) et le métier d'enseignant peine à recruter.",
-  approaches:[["Autorité, uniforme, groupes de niveau","LR, RN, UDR, Reconquête, Horizons"],["Plus de moyens, classes moins chargées, mixité sociale","LFI, PCF, Écologistes, PS"],["Revaloriser et réformer la formation des enseignants","Renaissance, MoDem, PS"]]},
- {id:"securite",label:"Sécurité",d:"Délinquance, narcotrafic, justice",qs:["peines","vsa","majorite_penale","cannabis"],
-  data:"Les violences physiques enregistrées augmentent depuis plusieurs années ; le narcotrafic s'étend aux villes moyennes. Les prisons sont surpeuplées (taux d'occupation d'environ 135 %).",
-  approaches:[["Sanctions plus sévères et plus de places de prison","RN, LR, UDR, Reconquête, Horizons"],["Police de proximité, prévention, justice plus rapide","LFI, PCF, Écologistes, PS"],["Moyens technologiques et loi contre le narcotrafic","Renaissance, Horizons, LR, MoDem"]]},
- {id:"immigration",label:"Immigration",d:"Accueil, intégration, frontières",qs:["immig","regul","priorite","droitsol","ref_immig","ame"],
-  data:"Environ 7,3 millions d'immigrés vivent en France (11 % de la population). Les demandes d'asile et l'exécution des obligations de quitter le territoire (OQTF) sont au cœur du débat.",
-  approaches:[["Forte réduction et priorité nationale","RN, UDR, Reconquête"],["Durcir les règles et mieux expulser","LR, Horizons, Renaissance (en partie)"],["Mieux accueillir et intégrer, régulariser les travailleurs","LFI, PCF, Écologistes, PS"]]},
- {id:"climat",label:"Climat et environnement",d:"Réchauffement, énergie, biodiversité",qs:["thermique2035","zfe","nucleaire","eolien","kerosene","duplomb"],
-  data:"Les émissions de gaz à effet de serre ont baissé d'environ 30 % depuis 1990, mais le rythme a ralenti en 2024-2025. La France se prépare à un réchauffement de +4 °C d'ici 2100.",
-  approaches:[["Transition rapide et énergies renouvelables","Écologistes, LFI, PS"],["Nucléaire et renouvelables ensemble","Renaissance, MoDem, PS, PCF"],["Nucléaire, moins de normes, pause sur l'éolien","RN, LR, UDR, Reconquête"]]},
- {id:"logement",label:"Logement",d:"Loyers, achat, logement social",qs:["loyers","logement_social","airbnb","dpe"],
-  data:"La construction de logements est au plus bas depuis des décennies et plus de 2,7 millions de ménages attendent un logement social.",
-  approaches:[["Encadrer les loyers et construire du logement social","LFI, PCF, Écologistes, PS"],["Libérer les terrains et alléger les normes pour construire","Renaissance, Horizons, LR"],["Priorité nationale dans le logement social","RN, UDR, Reconquête"]]},
- {id:"agriculture",label:"Agriculture",d:"Revenus des agriculteurs, alimentation",qs:["duplomb","prix_planchers","mercosur"],
-  data:"Le nombre d'exploitations a été divisé par quatre depuis 1970, et un agriculteur sur deux partira à la retraite d'ici 10 ans. La colère agricole de 2024 portait sur les normes et les revenus.",
-  approaches:[["Alléger les normes et protéger de la concurrence","RN, LR, UDR, Reconquête"],["Prix garantis et transition agroécologique","LFI, Écologistes, PCF, PS"],["Simplifier et soutenir l'investissement","Renaissance, Horizons, MoDem"]]},
- {id:"democratie",label:"Démocratie et institutions",d:"Confiance, pouvoir, représentation",qs:["proportionnelle","sixieme","ric","suppr493","vote_etrangers"],
-  data:"Depuis la dissolution de 2024, aucune majorité ne se dégage à l'Assemblée. Le budget 2026 n'est passé que par le 49.3, et le budget 2027 a été rejeté en première lecture.",
-  approaches:[["Nouvelle Constitution (VIe République)","LFI, PCF, Écologistes"],["Proportionnelle et référendums","RN, MoDem, Reconquête, UDR"],["Garder la Ve République et sa stabilité","Renaissance, Horizons, LR"]]},
- {id:"europe",label:"Europe et monde",d:"UE, défense, guerre en Ukraine",qs:["ue","droitfr","frexit","otan","ukraine","defense","israel","mercosur"],
-  data:"La guerre en Ukraine et la relation avec les États-Unis relancent le débat sur la défense et l'autonomie européennes. Le budget militaire augmente de 36 milliards d'euros d'ici 2030.",
-  approaches:[["Europe plus intégrée, défense commune","Renaissance, MoDem, Horizons, Écologistes, PS"],["Europe des nations, primauté du droit français","RN, UDR, Reconquête, LR (en partie)"],["Rompre avec l'Europe libérale, non-alignement","LFI, PCF"]]},
- {id:"inegalites",label:"Inégalités",d:"Pauvreté, richesse, territoires",qs:["zucman","isf","heritage","smic","priorite"],
-  data:"Le taux de pauvreté reste à 15,4 % en 2024, son plus haut niveau depuis 1996 (9,8 millions de personnes, dont 22,4 % des enfants). Selon l'INSEE, la pauvreté devient de plus en plus durable.",
-  approaches:[["Taxer davantage les plus riches et redistribuer","LFI, PCF, Écologistes, PS"],["Favoriser l'emploi et l'activité pour réduire la pauvreté","Renaissance, Horizons, LR, MoDem"],["Réserver la solidarité aux Français","RN, UDR, Reconquête"]]}
+ {id:"pouvoir",label:"Pouvoir d'achat",d:"Salaires, prix, factures",qs:["smic","tva_energie","marche_elec","loyers","impotsprod","prix_planchers"] },
+ {id:"dette",label:"Dette et déficits",d:"Finances publiques",qs:["depenses","zucman","isf","heritage","regle_or","fonctionnaires","retraite62"] },
+ {id:"emploi",label:"Emploi et travail",d:"Chômage, conditions de travail",qs:["rsa","smic","impotsprod","chomage","h35"] },
+ {id:"retraites",label:"Retraites",d:"Âge de départ, montant des pensions",qs:["retraite62","capitalisation","depenses","immig"] },
+ {id:"sante",label:"Santé et hôpital",d:"Médecins, urgences, déserts médicaux",qs:["medecins","hopital","franchises","ame","findevie"] },
+ {id:"ecole",label:"Éducation",d:"Niveau scolaire, enseignants",qs:["uniforme","groupes_niveau","service_national","reseaux15"] },
+ {id:"securite",label:"Sécurité",d:"Délinquance, narcotrafic, justice",qs:["peines","vsa","majorite_penale","cannabis"] },
+ {id:"immigration",label:"Immigration",d:"Accueil, intégration, frontières",qs:["immig","regul","priorite","droitsol","ref_immig","ame"] },
+ {id:"climat",label:"Climat et environnement",d:"Réchauffement, énergie, biodiversité",qs:["thermique2035","zfe","nucleaire","eolien","kerosene","duplomb"] },
+ {id:"logement",label:"Logement",d:"Loyers, achat, logement social",qs:["loyers","logement_social","airbnb","dpe"] },
+ {id:"agriculture",label:"Agriculture",d:"Revenus des agriculteurs, alimentation",qs:["duplomb","prix_planchers","mercosur"] },
+ {id:"democratie",label:"Démocratie et institutions",d:"Confiance, pouvoir, représentation",qs:["proportionnelle","sixieme","ric","suppr493","vote_etrangers"] },
+ {id:"europe",label:"Europe et monde",d:"UE, défense, guerre en Ukraine",qs:["ue","droitfr","frexit","otan","ukraine","defense","israel","mercosur"] },
+ {id:"inegalites",label:"Inégalités",d:"Pauvreté, richesse, territoires",qs:["zucman","isf","heritage","smic","priorite"] }
 ];
 const PR = Object.fromEntries(PRIORITIES.map(p=>[p.id,p]));
 
@@ -981,22 +896,7 @@ const INTEGRITY = {
    Statuts : tenue, partielle, maintenue (promesse défendue mais non obtenue), non tenue. */
 /* Évolutions de position : rapportées avec la raison avancée, sans jugement. */
 /* Chaque préoccupation sous quatre angles : 5 ans, long terme, territoires, monde. */
-const HORIZONS = {
- pouvoir:["L'inflation est repartie à 3,4 % (octobre 2026), tirée par l'énergie ; les salaires suivent avec retard.","Le pouvoir d'achat dépend à long terme de la productivité et du prix de l'énergie, donc de la transition énergétique.","Les ménages ruraux et périurbains, plus dépendants de la voiture, sont les plus exposés au prix des carburants.","Les prix de l'énergie dépendent des marchés mondiaux du pétrole et du gaz, et du marché européen de l'électricité."],
- dette:["Dette à 119 % du PIB fin juin 2026 ; le budget 2027 n'est pas adopté.","Selon des projections publiques, la charge d'intérêts pourrait dépasser 100 milliards d'euros par an vers 2030, réduisant les marges pour investir.","Les collectivités réalisent la majorité de l'investissement public : les économies qui leur sont demandées touchent les services locaux.","Le coût d'emprunt de la France dépend de la confiance des investisseurs et des règles budgétaires européennes."],
- emploi:["Chômage à 8,2 %, et 21 % chez les 15-24 ans (3e trimestre 2026).","Le vieillissement réduira la population active ; l'intelligence artificielle transforme de nombreux métiers.","Le chômage est nettement plus élevé dans certaines régions (Hauts-de-France, pourtour méditerranéen) et dans les outre-mer.","La concurrence industrielle avec la Chine et les États-Unis pèse sur l'emploi industriel."],
- retraites:["La réforme de 2023 est suspendue jusqu'au 1er janvier 2028 : la suite se décidera après la présidentielle.","Environ 1,7 cotisant par retraité aujourd'hui ; selon le Conseil d'orientation des retraites, le système reste en déficit sans nouvelle mesure.","Les départements les plus âgés dépendent davantage des pensions pour leur économie locale.","La plupart des grands pays européens ont relevé l'âge de départ (67 ans en Allemagne et en Italie)."],
- sante:["Environ 6 millions de personnes sans médecin traitant ; des urgences ferment ponctuellement.","Le nombre de médecins formés augmente depuis la fin du numerus clausus (2021), avec des effets attendus vers 2030-2035 ; le vieillissement augmente les maladies chroniques.","Les déserts médicaux touchent surtout des zones rurales et certains quartiers populaires.","Des pénuries de médicaments sont liées à la production concentrée en Asie."],
- ecole:["Niveau en baisse (PISA 2022) et difficultés de recrutement des enseignants.","La baisse des naissances réduit le nombre d'élèves : fermetures de classes ou occasion d'alléger les effectifs.","Les écarts entre établissements selon le milieu social restent parmi les plus forts de l'OCDE.","Les comparaisons internationales placent la France autour de la moyenne de l'OCDE en mathématiques, en recul."],
- securite:["Hausse des violences enregistrées, extension du narcotrafic, prisons occupées à environ 135 %.","Le crime organisé s'internationalise ; un parquet national dédié a été créé par la loi contre le narcotrafic de 2025.","Le trafic de drogue touche désormais des villes moyennes et des zones rurales.","Les routes de la drogue passent par les grands ports et les outre-mer."],
- immigration:["Débats sur l'asile, les expulsions et l'intégration ; application du Pacte européen sur la migration et l'asile en 2026.","Depuis 2025, la France compte plus de décès que de naissances : l'évolution de la population dépend davantage de l'immigration.","Des secteurs présents partout (agriculture, BTP, soins, aide à domicile) emploient beaucoup de travailleurs étrangers.","Conflits et dérèglement climatique pèsent sur les migrations mondiales."],
- climat:["Émissions en baisse (environ −30 % depuis 1990) mais à un rythme ralenti ; objectif européen de −55 % en 2030.","La France se prépare à un réchauffement de +4 °C en 2100 (plan national d'adaptation).","Littoral (recul du trait de côte), montagne (enneigement) et agriculture (sécheresses) sont les plus exposés.","La France émet environ 1 % des émissions mondiales ; son action passe aussi par l'Europe et par ses importations."],
- logement:["Construction au plus bas et plus de 2,7 millions de ménages en attente d'un logement social.","Ce qui n'est pas construit aujourd'hui manquera pendant des décennies ; des millions de logements doivent être rénovés.","Pénurie dans les métropoles et les zones touristiques, logements vacants dans certaines zones rurales.","Les taux d'intérêt, fixés par la Banque centrale européenne, conditionnent l'achat immobilier."],
- agriculture:["Revenus fragiles, normes, accord avec le Mercosur bloqué en attendant la Cour de justice de l'UE.","Un agriculteur sur deux partira à la retraite d'ici dix ans ; il faut s'adapter aux sécheresses.","L'agriculture façonne la vie rurale, les paysages et l'aménagement du territoire.","La politique agricole commune européenne finance une large part des revenus agricoles ; les accords commerciaux fixent la concurrence."],
- democratie:["Assemblée sans majorité : budgets adoptés par 49.3 ou rejetés.","La défiance envers les institutions et l'abstention progressent depuis des années.","Les maires restent les élus qui inspirent le plus confiance selon les baromètres d'opinion.","Les autorités françaises signalent des ingérences étrangères et des campagnes de désinformation lors des élections."],
- europe:["Guerre en Ukraine et hausse du budget de la défense jusqu'en 2030.","Place de l'Europe face aux États-Unis et à la Chine ; possible élargissement de l'UE.","Les fonds européens financent de nombreux projets locaux (agriculture, régions, rénovation).","Relations commerciales avec les États-Unis et la Chine ; guerre en Ukraine."],
- inegalites:["Taux de pauvreté à 15,4 % en 2024, au plus haut depuis 1996.","Selon l'INSEE, la pauvreté devient plus durable ; le patrimoine hérité pèse de plus en plus dans les écarts de richesse.","La pauvreté est plus forte en Seine-Saint-Denis, dans le Nord et dans les outre-mer.","Après redistribution, les inégalités de revenus en France restent inférieures à la moyenne de l'OCDE."]
-};
+
 const HZ_LABELS=["Dans les 5 ans","À plus long terme","Dans les territoires","Dans le monde"];
 
 /* Nouveaux axes de valeurs (les positions des partis sur ces axes sont des repères d'interprétation). */
@@ -1021,13 +921,13 @@ const FRANCE={
   ["Retour de l'inflation","3,4 %","de hausse des prix sur un an en octobre 2026. Les prix de l'énergie ont augmenté de 24,1 % sur un an, ceux des produits pétroliers de 38,5 %.","INSEE, nov. 2026"],
   ["Pauvreté","15,4 %","Taux de pauvreté en 2024, stable mais à son plus haut depuis 1996 : 9,8 millions de personnes sous le seuil de 1 337 € par mois. 22,4 % des enfants sont concernés.","INSEE, juil. 2026"],
   ["Instabilité politique","0 voix","pour la partie « recettes » du budget 2027 à l'Assemblée (458 contre), le 4 novembre 2026. Le budget 2026 n'était passé que par trois 49.3.","Assemblée nationale"],
-  ["Accès aux soins","≈ 6 millions","de personnes sans médecin traitant. Les urgences de nombreux hôpitaux ferment ponctuellement.","Assurance maladie"],
+  ["Accès aux soins","5,9 millions","de patients sans médecin traitant en 2021, soit 11 % de la population (dernier chiffre national publié).","Ministère de la Santé, réponse au Sénat (2025)"],
   ["Niveau scolaire","−21 points","Baisse du score des élèves de 15 ans en mathématiques entre 2018 et 2022, la plus forte jamais mesurée.","OCDE, PISA 2022"],
   ["Natalité","1,56 enfant","par femme en 2025, le plus bas depuis la fin de la Première Guerre mondiale. Pour la première fois depuis 1945, les décès (651 000) ont dépassé les naissances (645 000).","INSEE, bilan démographique 2025"]],
  next:[
   ["Présidentielle","18 avril 2027","Premier tour le 18 avril, second tour le 2 mai. Emmanuel Macron ne peut pas se représenter (article 6 de la Constitution). La liste officielle des candidats sera publiée par le Conseil constitutionnel après la collecte des parrainages.","Constitution ; Conseil constitutionnel"],
   ["Budget 2027","Au Sénat","Rejeté à l'Assemblée en 1re lecture, le budget est examiné au Sénat. Sans accord avant la fin de l'année, une « loi spéciale » assurerait le minimum (impôts, dépenses courantes) en attendant.","Vie publique, nov. 2026"],
-  ["Retraites","1er janv. 2028","La suspension de la réforme prend fin : sans nouvelle loi, l'âge légal reprendra sa hausse vers 64 ans. Le sujet sera au cœur de la présidentielle.","LFSS 2026"],
+  ["Retraites","1er janv. 2028","La suspension de la réforme prend fin : sans nouvelle loi, l'âge légal reprendra sa hausse vers 64 ans.","Service-Public.fr ; loi de financement de la sécurité sociale pour 2026"],
   ["Vieillissement","1 sur 4","Français aura plus de 65 ans vers 2040 : plus de besoins en santé et dépendance, moins d'actifs pour financer les retraites.","INSEE, projections"],
   ["Défense","+36 Md€","supplémentaires pour les armées sur 2024-2030 avec l'actualisation de la loi de programmation militaire, adoptée en juillet 2026.","Assemblée nationale ; Vie publique"],
   ["Climat","+4 °C","Scénario de réchauffement en France en 2100 sur lequel l'État demande de préparer le pays (canicules, sécheresses, inondations).","Plan national d'adaptation"]]
@@ -1142,8 +1042,8 @@ function promisesHTML(pid){
 function promiseCounts(pid){return PROMISES.filter(x=>x.follow[pid]).length;}
 function evolHTML(pid){const I=INTEGRITY[pid];if(!I||!I.evol.length)return `<p class="small muted">Aucune évolution relevée sur les scrutins que nous suivons.</p>`;
   return `<ul class="small" style="margin:4px 0 0;padding-left:1.1em;display:grid;gap:6px">${I.evol.map(e=>`<li>${esc(e.t)} <span class="muted">Source : ${esc(e.why)}</span></li>`).join("")}</ul>`;}
-function hzHTML(id){const h=HORIZONS[id];if(!h)return "";
-  return `<div class="hz">${h.map((t,i)=>`<div><span class="kicker" style="color:var(--ink-3)">${HZ_LABELS[i]}</span><p class="small">${linkTerms(t)}</p></div>`).join("")}</div>`;}
+function hzHTML(id){const h=HZ_SCI[id];if(!h)return "";
+  return `<div class="hz">${h.map(([lab,t,rf])=>`<div><span class="kicker" style="color:var(--ink-3)">${lab}</span><p class="small">${linkTerms(t)} <span class="src">${refLinks(rf)}</span></p></div>`).join("")}</div>`;}
 
 /* Arbitrages : on ne juge pas, on signale */
 function coherence(){
@@ -1151,33 +1051,33 @@ function coherence(){
   const yes=id=>a(id)!=null&&a(id)>0,no=id=>a(id)!=null&&a(id)<0;
   const pr=id=>level(id)>=2,val=id=>typeof S.values[id]==="number"?S.values[id]:null;
   const out=[];const T=(k,t,x)=>out.push({k,t,x});
-  if(yes("retraite62")&&(yes("depenses")||yes("regle_or")||pr("dette")))T("tension","Retraite plus tôt et désendettement","Vous souhaitez revenir à 62 ans et réduire la dette. Revenir à 62 ans coûterait plus d'une dizaine de milliards d'euros par an à terme. Pour que les deux tiennent ensemble, il faut de nouvelles recettes (cotisations, impôts) ou des économies ailleurs.");
+  if(yes("retraite62")&&(yes("depenses")||yes("regle_or")||pr("dette")))T("tension","Retraite plus tôt et désendettement","Vous souhaitez revenir à 62 ans et réduire la dette. Le système de retraite est déjà déficitaire (5,1 milliards d'euros en 2025, selon le COR) : abaisser l'âge de départ augmenterait les dépenses. Pour tenir les deux objectifs, il faudrait de nouvelles recettes ou des économies ailleurs.");
   const spend=[yes("defense")?"l'armée":null,yes("hopital")?"l'hôpital":null,yes("logement_social")?"le logement social":null].filter(Boolean);
   if(yes("depenses")&&spend.length)T("tension","Moins de dépenses, mais plus de moyens pour certaines priorités","Vous voulez réduire fortement la dépense publique tout en renforçant "+spend.join(", ")+". C'est possible, à condition de dire où l'on coupe : retraites, aides aux entreprises, collectivités, aides sociales représentent l'essentiel de la dépense.");
-  if(yes("fonctionnaires")&&(yes("hopital")||pr("sante")||pr("ecole")))T("tension","Moins de fonctionnaires, plus de services publics ?","Vous souhaitez réduire le nombre de fonctionnaires et vous accordez beaucoup d'importance à la santé ou à l'école, qui emploient la majorité des agents publics (soignants, enseignants). Il faudrait préciser dans quelles administrations réduire les effectifs.");
-  if((no("zucman")||no("isf"))&&no("depenses")&&pr("dette"))T("tension","Ni impôts nouveaux, ni baisse des dépenses, mais la dette en priorité","Vous placez la dette parmi vos sujets les plus importants, mais vous refusez à la fois de taxer davantage les plus riches et de baisser fortement les dépenses. Il reste le pari de la croissance, qui n'a jamais suffi seul à réduire la dette française depuis 1974.");
-  if(yes("tva_energie")&&(pr("dette")||yes("regle_or")))T("tension","Baisser la TVA sur l'énergie et tenir les comptes","Une baisse de la TVA sur l'énergie coûterait 10 à 15 milliards d'euros par an, alors que vous souhaitez réduire la dette. Il faudrait la compenser ailleurs.");
-  if((pr("climat")||yes("thermique2035")||(val("D")!=null&&val("D")<0))&&no("nucleaire")&&yes("eolien"))T("tension","Le climat, sans nucléaire ni éoliennes ?","Vous voulez agir pour le climat mais refusez à la fois de nouveaux réacteurs et de nouvelles éoliennes. Or il faudra davantage d'électricité bas carbone pour remplacer le pétrole et le gaz. Il resterait le solaire, l'hydraulique (déjà très exploité) et la sobriété.");
+  if(yes("fonctionnaires")&&(yes("hopital")||pr("sante")||pr("ecole")))T("tension","Moins de fonctionnaires, plus de services publics ?","Vous souhaitez réduire le nombre de fonctionnaires et vous accordez beaucoup d'importance à la santé ou à l'école, deux services qui reposent sur des agents publics. Il faudrait préciser dans quelles administrations réduire les effectifs.");
+  if((no("zucman")||no("isf"))&&no("depenses")&&pr("dette"))T("tension","Ni impôts nouveaux, ni baisse des dépenses, mais la dette en priorité","Vous placez la dette parmi vos sujets les plus importants, mais vous refusez à la fois de taxer davantage les plus riches et de baisser fortement les dépenses. Il resterait d'autres impôts, d'autres économies ou le pari de la croissance : à préciser.");
+  if(yes("tva_energie")&&(pr("dette")||yes("regle_or")))T("tension","Baisser la TVA sur l'énergie et tenir les comptes","Une baisse de la TVA sur l'énergie réduirait les recettes de l'État, alors que vous souhaitez réduire la dette. Il faudrait la compenser ailleurs.");
+  if((pr("climat")||yes("thermique2035")||(val("D")!=null&&val("D")<0))&&no("nucleaire")&&yes("eolien"))T("tension","Le climat, sans nucléaire ni éoliennes ?","Vous voulez agir pour le climat mais refusez à la fois de nouveaux réacteurs et de nouvelles éoliennes. Selon RTE, la consommation d'électricité doit augmenter pour remplacer les énergies fossiles, et aucun de ses scénarios n'atteint la neutralité carbone sans développement important des renouvelables. Il resterait surtout le solaire et la sobriété.");
   if(val("D")!=null&&val("D")<=-1&&(no("thermique2035")||yes("duplomb")||yes("zfe")||yes("tva_energie")))T("tension","Valeurs écologiques, choix concrets moins contraignants","Vous placez l'écologie avant la croissance, mais certaines de vos réponses allègent les contraintes environnementales. Ce n'est pas incohérent si vous craignez le coût social, mais il faudra d'autres leviers pour baisser les émissions.");
-  if(yes("zfe")&&pr("climat"))T("info","ZFE et qualité de l'air","Les ZFE visent surtout la pollution de l'air en ville. Les supprimer reste cohérent si vous jugez qu'elles pénalisent les ménages modestes, mais il faudrait d'autres moyens : aides au changement de véhicule, transports en commun.");
+  if(yes("zfe")&&pr("climat"))T("info","ZFE et qualité de l'air","Les ZFE visent à réduire la pollution de l'air en ville. Les supprimer reste cohérent si vous jugez qu'elles pénalisent les ménages modestes, mais il faudrait d'autres moyens d'atteindre cet objectif.");
   if(yes("ue")&&(yes("droitfr")||yes("frexit")))T("tension","Plus d'Europe, mais moins d'Europe ?","Vous voulez donner plus de pouvoirs à l'Union européenne tout en faisant primer le droit français"+(yes("frexit")?" ou en sortant de l'UE":"")+". Ces choix vont en partie dans des directions opposées.");
   if(yes("priorite")||yes("droitsol"))T(yes("ue")?"tension":"info","Constitution et droit européen","La priorité nationale ou la suppression du droit du sol exigeraient une révision de la Constitution, et la priorité nationale entrerait en conflit avec le droit européen."+(yes("ue")?" Vous souhaitez aussi renforcer l'UE : ces choix tirent dans des directions opposées.":" C'est pourquoi les candidats qui les proposent prévoient un référendum."));
   if(yes("droitsol")&&yes("vote_etrangers"))T("tension","Nationalité et droit de vote","Vous voulez rendre la nationalité plus difficile à obtenir, tout en donnant le droit de vote local aux étrangers. Les deux logiques s'opposent : l'une lie la citoyenneté à la nationalité, l'autre à la résidence.");
-  if(yes("immig")&&(pr("emploi")||pr("retraites")||pr("sante")))T("info","Immigration et besoins de main-d'œuvre","Vous souhaitez réduire fortement l'immigration et vous accordez beaucoup d'importance à l'emploi, aux retraites ou à la santé. Hôpitaux, EHPAD, BTP et agriculture emploient beaucoup de travailleurs étrangers, et le vieillissement augmente les besoins. Il faudrait former et attirer davantage de travailleurs dans ces métiers.");
+  if(yes("immig")&&(pr("emploi")||pr("retraites")||pr("sante")))T("info","Immigration et besoins de main-d'œuvre","Vous souhaitez réduire fortement l'immigration et vous accordez beaucoup d'importance à l'emploi, aux retraites ou à la santé. Les projections du COR supposent un solde migratoire de +150 000 personnes par an : un solde plus faible pèserait sur le financement des retraites, toutes choses égales par ailleurs. Il faudrait compenser par d'autres leviers (emploi, âge de départ, cotisations).");
   if(yes("immig")&&yes("regul"))T("ok","Une position nuancée sur l'immigration","Vous souhaitez réduire l'immigration tout en régularisant les travailleurs déjà présents dans les métiers en tension. Cette combinaison existe dans le débat : elle distingue les arrivées futures de la situation des personnes déjà installées.");
   if(yes("vsa")&&val("B")!=null&&val("B")>=1)T("tension","Libertés et surveillance","Vous accordez une grande importance aux libertés individuelles, mais vous soutenez les caméras intelligentes. Quelles garanties jugeriez-vous indispensables ?");
-  if(yes("ric")&&val("F")!=null&&val("F")>=1)T("tension","Référendum citoyen et démocratie représentative","Vous préférez que les élus gouvernent, mais vous soutenez le référendum d'initiative citoyenne, qui permet aux citoyens de passer outre. Les deux peuvent coexister (comme en Suisse), mais l'équilibre est à définir.");
-  if(yes("peines")&&(pr("securite")||yes("majorite_penale")))T("info","Prisons et sanctions","Des peines plus lourdes augmenteraient le nombre de détenus alors que les prisons sont occupées à environ 135 %. Construire une place de prison prend 5 à 10 ans et coûte environ 200 000 €.");
-  if(yes("nationalisation")&&yes("depenses"))T("tension","Nationaliser tout en réduisant la dépense","Reprendre le contrôle d'entreprises coûterait plusieurs dizaines de milliards d'euros à court terme, ce qui va à l'encontre d'une forte baisse des dépenses.");
-  if(pr("sante")&&no("medecins"))T("info","Déserts médicaux sans régulation","Vous refusez de contraindre l'installation des médecins. Les autres leviers : former davantage (effet dans 10 ans), incitations financières, délégation de tâches aux infirmiers et pharmaciens, centres de santé.");
-  if(pr("logement")&&yes("loyers")&&!yes("logement_social"))T("info","Encadrer les loyers ne suffit pas seul","L'encadrement protège les locataires en place, mais le manque de logements vient surtout d'une construction trop faible.");
-  if(yes("smic")&&pr("emploi"))T("info","Salaire minimum et emploi","Une hausse du SMIC améliore le revenu des salariés, mais son effet sur l'embauche des moins qualifiés est débattu. Les candidats qui la proposent prévoient souvent des aides aux petites entreprises.");
+  if(yes("ric")&&val("F")!=null&&val("F")>=1)T("tension","Référendum citoyen et démocratie représentative","Vous préférez que les élus gouvernent, mais vous soutenez le référendum d'initiative citoyenne, qui permet aux citoyens de passer outre. Les deux peuvent coexister, mais l'équilibre est à définir.");
+  if(yes("peines")&&(pr("securite")||yes("majorite_penale")))T("info","Prisons et sanctions","Des peines plus lourdes augmenteraient le nombre de détenus, ce qui suppose des places de prison supplémentaires et un financement correspondant.");
+  if(yes("nationalisation")&&yes("depenses"))T("tension","Nationaliser tout en réduisant la dépense","Reprendre le contrôle d'entreprises suppose de les racheter ou de les indemniser, ce qui va à l'encontre d'une forte baisse des dépenses.");
+  if(pr("sante")&&no("medecins"))T("info","Déserts médicaux sans régulation","Vous refusez de contraindre l'installation des médecins. Selon la revue de la littérature de la DREES, les incitations financières ont « plutôt des résultats décevants » ; la formation et les conditions d'exercice comptent davantage dans le choix d'installation.");
+  if(pr("logement")&&yes("loyers")&&!yes("logement_social"))T("info","Encadrer les loyers ne suffit pas seul","L'encadrement agit sur le prix des loyers ; l'offre de logements dépend aussi du niveau de construction. Les deux leviers sont distincts.");
+  if(yes("smic")&&pr("emploi"))T("info","Salaire minimum et emploi","Une hausse du SMIC améliore le revenu des salariés concernés ; son effet sur l'emploi des moins qualifiés est débattu. Le groupe d'experts sur le SMIC ne recommande pas de hausse au-delà de l'indexation légale.");
   if(val("A")!=null&&val("A")<=-1&&no("zucman")&&no("smic")&&no("heritage"))T("tension","Réduire les inégalités, mais par quels moyens ?","Vous voulez que l'État réduise les inégalités, mais vous êtes réservé·e sur la taxation des grandes fortunes, des héritages et la hausse du SMIC. D'autres leviers existent (école, logement, impôt sur le revenu), à préciser.");
-  if(yes("otan")&&yes("ukraine"))T("info","Indépendance militaire et soutien à l'Ukraine","Vous voulez quitter le commandement intégré de l'OTAN tout en soutenant l'Ukraine. C'est la ligne d'une défense européenne autonome ; elle suppose un effort militaire européen plus important.");
+  if(yes("otan")&&yes("ukraine"))T("info","Indépendance militaire et soutien à l'Ukraine","Vous voulez quitter le commandement intégré de l'OTAN tout en soutenant l'Ukraine. Ces deux choix peuvent se combiner, mais supposent de définir comment la sécurité européenne serait organisée.");
   if(val("I")!=null&&val("I")>=1&&(yes("tva_energie")||yes("retraite62"))&&(no("depenses")||no("regle_or")))T("tension","Préparer l'avenir, mais dépenser aujourd'hui","Vous donnez la priorité au long terme, tout en soutenant des mesures coûteuses à court terme sans réduire d'autres dépenses. Elles seraient financées par la dette, donc par les générations futures.");
   if(val("I")!=null&&val("I")<=-1&&(yes("regle_or")||yes("fonctionnaires")))T("info","Urgence d'aujourd'hui et rigueur budgétaire","Vous voulez d'abord soulager les difficultés présentes, et vous soutenez aussi une rigueur budgétaire forte. Les deux sont compatibles si les économies épargnent les aides aux plus fragiles ; c'est un choix à préciser.");
   if(val("G")!=null&&val("G")>=1&&(yes("medecins")||yes("loyers")))T("info","Libertés locales et règles nationales","Vous souhaitez que les territoires décident davantage, et vous soutenez des règles nationales (installation des médecins, encadrement des loyers). Ces mesures peuvent aussi être confiées aux collectivités : à vous de voir à quel échelon.");
-  if(val("H")!=null&&val("H")>=1&&yes("mercosur"))T("info","Commerce ouvert et refus du Mercosur","Vous êtes favorable au commerce ouvert mais refusez l'accord avec le Mercosur. C'est une position défendue par ceux qui veulent des accords conditionnés à des normes sociales et environnementales équivalentes.");
+  if(val("H")!=null&&val("H")>=1&&yes("mercosur"))T("info","Commerce ouvert et refus du Mercosur","Vous êtes favorable au commerce ouvert mais refusez l'accord avec le Mercosur. Ces choix peuvent se combiner si l'on conditionne les accords commerciaux à certaines normes.");
   if(answered().length>=8&&!out.some(o=>o.k==="tension"))out.unshift({k:"ok",t:"Vos réponses sont cohérentes entre elles",x:"Nos règles n'ont détecté aucune contradiction marquée. Restez attentif·ve au financement des mesures que vous soutenez : c'est souvent là que se jouent les arbitrages."});
   return out;
 }
@@ -1324,13 +1224,12 @@ function renderTest(){
         <p class="qtext">${linkTerms(q.text)}</p>
         <button class="explain-cta ${pulse&&!open?"pulse":""}" id="explain-btn" aria-expanded="${open}" aria-controls="explain">
           <span class="qi" aria-hidden="true">?</span>
-          <span><b>Expliquez-moi</b><small>Le contexte, les arguments de chaque camp, les effets à 5 ans, à long terme, dans les territoires et dans le monde${q.scrutins?", les votes à l'Assemblée":""}${cands.length?", ce que disent "+cands.length+" candidat"+(cands.length>1?"s":""):""}.</small></span>
+          <span><b>Expliquez-moi</b><small>${SCI[q.id]?"Les faits et ce que disent les études, avec leurs sources":"Explication en cours de vérification scientifique"}${q.scrutins?", les votes à l'Assemblée":""}${cands.length?", ce que disent "+cands.length+" candidat"+(cands.length>1?"s":""):""}.</small></span>
           <span class="arr" aria-hidden="true">▾</span></button>
         <div class="explain" id="explain" ${open?"":"hidden"}>
-          <p>${linkTerms(q.ctx)}</p>
-          <div class="pc"><div><b style="color:var(--good)">Arguments pour</b>${esc(q.pour)}</div><div><b style="color:var(--bad)">Arguments contre</b>${esc(q.contre)}</div></div>
+          ${sciHTML(q.id)}
           ${q.scrutins?`<div style="display:grid;gap:10px"><b>Ce qui s'est passé à l'Assemblée</b>${q.scrutins.map(scrutinCard).join("")}</div>`:""}
-          ${topic?`<div style="display:grid;gap:8px"><b>Vue d'ensemble : ${esc(topic.label.toLowerCase())}</b>${hzHTML(topic.id)}</div>`:""}
+          ${topic&&HZ_SCI[topic.id]?`<div style="display:grid;gap:8px"><b>Vue d'ensemble : ${esc(topic.label.toLowerCase())}</b>${hzHTML(topic.id)}</div>`:""}
           ${cands.length?`<div style="display:grid;gap:8px"><b>Ce que disent les candidats</b><ul class="small" style="margin:0;padding-left:1.1em">${cands.map(c=>`<li><b>${esc(c.name)}</b> : « ${esc(c.o[q.id][1])} » <span class="muted">(${c.o[q.id][2]==="programme"?"programme":"prise de parole"}, ${esc(c.src)})</span></li>`).join("")}</ul></div>`:""}
         </div>
         <div class="answers" role="group" aria-label="Votre réponse">
@@ -1391,10 +1290,10 @@ function renderResultats(){
   const topicCard=p=>{const sub=PARTIES.map(x=>{const s=scoreParty(x.id,p.qs);return {x,s:S.strict?s.votes:s.prog};}).filter(y=>y.s!=null).sort((a,b)=>b.s-a.s).slice(0,3);
     
     return `<div class="topic l${level(p.id)}"><div class="row" style="justify-content:space-between"><h3>${esc(p.label)}</h3><span class="chip ${level(p.id)===3?"bad":level(p.id)===2?"blue":""}">${LEVELS[level(p.id)].l}</span></div>
-    <p class="small">${linkTerms(p.data)}</p>
+    ${TOPIC_SCI[p.id]?`<p class="small">${linkTerms(TOPIC_SCI[p.id].t)} <span class="src">${refLinks(TOPIC_SCI[p.id].r)}</span></p>`:`<p class="small muted">Données de contexte en cours de vérification.</p>`}
     ${sub.length?`<div><p class="small" style="font-weight:700;margin-bottom:6px">Partis les plus proches de vous sur ce sujet${S.strict?" (votes vérifiés)":""}</p><div class="mini-rank">${sub.map(y=>`<div><span class="pname"><span class="dot" style="background:${y.x.c}"></span>${esc(y.x.short)}</span><span class="bar"><span style="width:${y.s*100}%;background:${y.x.c}"></span></span><span class="mono" style="text-align:right">${pct(y.s)}</span></div>`).join("")}</div></div>`:`<p class="small muted">Répondez aux propositions de ce thème pour voir qui est proche de vous.</p>`}
     ${hzHTML(p.id)}
-    <div>${p.approaches.map(ap=>`<div class="approach"><b>${esc(ap[0])}</b><span class="muted small">${esc(ap[1])}</span></div>`).join("")}</div></div>`;};
+    </div>`;};
   v.innerHTML=`
   ${S.example?`<p class="notice"><b>Exemple :</b> ces résultats correspondent à des réponses fictives. <a href="#test" id="ex-real">Faire mon propre test</a></p>`:""}
   ${pageHead("Accueil › Mes résultats","Qui défend des idées proches des vôtres ?",`Calculé sur ${n} réponse${n>1?"s":""}. Le pourcentage indique la proximité (100 % = positions identiques). Ouvrez une ligne pour voir le détail.`)}
@@ -1479,7 +1378,7 @@ function renderCandidats(){
   const pc={"officiel":"good","partiel":"blue","déclarations":"blue","non vérifié":"warn","non publié":""};
   const sorted=[...CANDIDATES].sort((a,b)=>Object.keys(b.o).length-Object.keys(a.o).length);
   v.innerHTML=`${pageHead("Accueil › Candidats 2027","Les candidats à la présidentielle 2027","Candidats déclarés à fin novembre 2026, y compris ceux dont le mouvement n'a pas de député. La liste officielle ne sera connue qu'après la collecte des 500 parrainages, en mars 2027.")}
-  <div class="notice"><b>Notre règle :</b> la comparaison utilise les mesures de leur programme et leurs prises de parole publiques, quand elles sont rapportées par une source autorisée (LCP, Public Sénat, documents publiés par les candidats). Nous ne déduisons rien de l'étiquette d'un candidat. Une position n'est comptée que si elle correspond directement à une proposition du test ; les autres annonces sont affichées pour information.
+  <div class="notice"><b>Notre règle :</b> la comparaison utilise les mesures de leur programme et leurs prises de parole publiques, rapportées par LCP, Public Sénat, les documents publiés par les candidats, ou par au moins deux grands médias nationaux dont les comptes rendus concordent. Nous ne déduisons rien de l'étiquette d'un candidat. Une position n'est comptée que si elle correspond directement à une proposition du test ; les autres annonces sont affichées pour information.
   <div class="row" style="margin-top:8px;gap:6px"><span class="chip good">officiel</span> programme publié <span class="chip blue">partiel</span> une partie publiée <span class="chip blue">déclarations</span> prises de parole publiques <span class="chip warn">non vérifié</span> <span class="chip">non publié</span></div></div>
   <div class="cards">${sorted.map(c=>{const n=Object.keys(c.o).length;
     return `<article class="card"><div class="card-head"><span class="sig" style="background:${c.color}">${esc(c.name.split(" ").map(w=>w[0]).join("").slice(0,3))}</span><div style="min-width:0"><h3>${esc(c.name)}</h3><span class="small muted">${esc(c.mv)}</span></div></div>
@@ -1552,6 +1451,7 @@ function renderVotes(){
 }
 
 /* ---------------- France ---------------- */
+const FR_VERIFIED=["Déficit en baisse","Dette publique","Chômage en hausse","Retour de l'inflation","Pauvreté","Instabilité politique","Accès aux soins","Natalité","Présidentielle","Budget 2027","Retraites","Défense"];
 function lineChart(data,{yMin,yMax,yStep,lastLabel,color}){
   const W=520,H=220,ml=40,mr=16,mt=16,mb=28;const x0=data[0][0],x1=data[data.length-1][0];
   const X=x=>ml+(x-x0)/(x1-x0)*(W-ml-mr),Y=y=>mt+(1-(y-yMin)/(yMax-yMin))*(H-mt-mb);let g="";
@@ -1564,15 +1464,12 @@ let frTab="bad";
 function renderFrance(){
   const v=$("#v-france");const tabs=[["good","Ce qui va bien"],["bad","Ce qui ne va pas"],["next","Ce qui nous attend"]];
   v.innerHTML=`${pageHead("Accueil › La France","Où en est le pays ?","Des forces réelles, des difficultés sérieuses et des défis qui arrivent. Données disponibles fin novembre 2026 ; chaque chiffre indique sa source.")}
-  <div class="charts">
-    <div class="chart"><h3>Dette publique, en % du PIB</h3><p class="small muted">Elle a bondi lors des crises de 2008 et du Covid, et continue de monter depuis 2023.</p>${lineChart(DEBT,{yMin:60,yMax:120,yStep:20,lastLabel:"119 % (fin juin 2026)",color:"#c42127"})}<p class="src">Source : INSEE (au sens de Maastricht) ; dernier point : 2e trimestre 2026.</p></div>
-    <div class="chart"><h3>Taux de chômage, en %</h3><p class="small muted">Nette baisse de 2015 à 2022, puis remontée depuis 2023.</p>${lineChart(UNEMP,{yMin:6,yMax:11,yStep:1,lastLabel:"8,2 % (3e trim. 2026)",color:"#1e3a8a"})}<p class="src">Source : INSEE, moyennes annuelles arrondies ; dernier point : 3e trimestre 2026.</p></div>
-  </div>
+  <p class="small muted">Les graphiques de séries longues (dette, chômage) seront rétablis à partir des séries officielles de l'INSEE.</p>
   <div class="fr-tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${frTab===k}" data-tab="${k}">${l}</button>`).join("")}</div>
-  <div class="ind-grid" role="tabpanel">${FRANCE[frTab].map(([t,big,txt,src])=>`<div class="ind ${frTab}"><h3>${esc(t)}</h3><span class="big">${esc(big)}</span><p>${linkTerms(txt)}</p><span class="src">Source : ${esc(src)}</span></div>`).join("")}</div>
+  <div class="ind-grid" role="tabpanel">${FRANCE[frTab].filter(([t])=>FR_VERIFIED.includes(t)).map(([t,big,txt,src])=>`<div class="ind ${frTab}"><h3>${esc(t)}</h3><span class="big">${esc(big)}</span><p>${linkTerms(txt)}</p><span class="src">Source : ${esc(src)}</span></div>`).join("")}</div>
   <section class="box" style="display:grid;gap:16px"><h2>Les dates qui ont façonné la situation</h2><div class="timeline">
     <div><b>2017</b>Élection d'Emmanuel Macron et de sa majorité absolue.</div>
-    <div><b>2020-2021</b>Crise du Covid : l'État protège l'économie, la dette bondit de 17 points.</div>
+    <div><b>2020-2021</b>Crise du Covid.</div>
     <div><b>2022</b>Réélection d'E. Macron sans majorité absolue. Invasion de l'Ukraine et poussée d'inflation.</div>
     <div><b>2023</b>Réforme des retraites (64 ans) adoptée avec le 49.3 ; loi immigration.</div>
     <div><b>Juin 2024</b>Dissolution. Les législatives donnent trois blocs sans majorité.</div>
@@ -1602,9 +1499,14 @@ function renderMethode(){
     <h2>Deux modes de comparaison</h2>
     <p><b>Faits vérifiés (par défaut).</b> Les partis sont comparés uniquement sur les votes de leurs députés lors de scrutins publics que nous avons vérifiés. Les candidats sont comparés uniquement sur les mesures écrites dans leur programme officiel publié. Rien n'est déduit.</p>
     <p><b>Mode élargi (au choix).</b> Il ajoute nos synthèses des programmes des partis et leurs repères de valeurs historiques. Plus complet, il repose en partie sur notre lecture : il est signalé comme tel.</p>
-    <h2>Nos sources</h2>
-    <p>Nous n'utilisons que des sources officielles ou publiques : textes et données de l'État et des institutions (Assemblée nationale, Sénat, Conseil constitutionnel, juridictions, Légifrance, INSEE, Vie publique, ministères), les chaînes parlementaires LCP et Public Sénat, et, pour leurs propres positions, les programmes publiés par les candidats et les partis. Une information qui n'est pas vérifiée sur l'une de ces sources n'est pas publiée.</p>
-    <p>Les textes d'explication (contexte, arguments pour et contre, vue d'ensemble de chaque sujet) sont rédigés par nous pour aider à comprendre ; ils sont progressivement rattachés à ces sources.</p>
+    <h2>Notre exigence scientifique</h2>
+    <p><b>Chaque affirmation affichée renvoie à une source vérifiée dans le document d'origine</b>, avec un lien. Une explication qui ne repose pas encore sur des sources vérifiées n'est pas affichée : la mention « en cours de vérification scientifique » apparaît à la place.</p>
+    <p><b>Nous indiquons le niveau de preuve de chaque affirmation</b> : mesure officielle (statistique publique), projection (modèle d'un organisme public, qui dépend de ses hypothèses), synthèse de la littérature scientifique, étude empirique particulière, ou avis d'une instance d'expertise publique.</p>
+    <p><b>Nous séparons les faits des choix.</b> Pour chaque sujet, une rubrique « Ce que la science ne tranche pas » rappelle ce qui relève d'un choix politique ou de valeurs.</p>
+    <p><b>Nos sources scientifiques</b> sont des organismes publics d'expertise et de statistique (INSEE, Conseil d'orientation des retraites, Cour des comptes, Conseil d'analyse économique, DREES, RTE, Haut Conseil pour le climat, OCDE…) et des travaux de recherche publiés.</p>
+    <p><b>Reproductibilité.</b> Le code, les données et le mode de calcul sont publics sur le dépôt GitHub du projet. Chaque correction y est datée et décrite.</p>
+    <h2>Nos sources pour la vie politique</h2>
+    <p>Votes : pages officielles des scrutins de l'Assemblée nationale. Décisions de justice : juridictions, LCP et Public Sénat. Positions des candidats : leurs programmes et documents publiés, et leurs prises de parole publiques rapportées par LCP, Public Sénat, ou par au moins deux grands médias nationaux d'information générale dont les comptes rendus concordent.</p>
     <h2>Les votes</h2>
     <p>Les votes sont relevés, groupe par groupe, sur les pages officielles des scrutins publics de l'Assemblée nationale. Ils servent au calcul pour ${QUESTIONS.filter(q=>q.votes).length} propositions, uniquement quand l'objet du scrutin correspond directement à la proposition. La position d'un groupe est calculée à partir de ses votes pour, contre et abstentions ; un groupe qui n'a pas voté n'est pas compté. Voir <a href="#votes">Votes</a>.</p>
     <h2>Le calcul</h2>
