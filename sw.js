@@ -1,6 +1,6 @@
 // Boussole Citoyenne : la page est toujours rechargée depuis le réseau quand c'est possible
 // (pour recevoir les mises à jour hebdomadaires), et servie depuis le cache hors connexion.
-const CACHE = "boussole-v13";
+const CACHE = "boussole-v14";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "fonts/fonts.css"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
