@@ -599,7 +599,15 @@ const MORE_QUESTIONS = [
  {id:"airbnb",theme:"logement",text:"Limiter fortement les locations touristiques de courte durée (type Airbnb).",
   prog:L([2,2,2,2,1,1,0,-1,-1,0,-1]),votes:null},
  {id:"dpe",theme:"logement",text:"Assouplir l'interdiction de louer les logements mal isolés (« passoires thermiques »).",
-  prog:L([-2,-1,-2,-1,0,0,1,2,2,2,2]),votes:null}
+  prog:L([-2,-1,-2,-1,0,0,1,2,2,2,2]),votes:null},
+ /* Ajoutées le 11 déc. 2026 pour couvrir des grands sujets absents. Positions des partis et des candidats : à sourcer (aucune n'est affichée ni comptée avant vérification). */
+ {id:"pensions_inflation",theme:"travail",text:"Revaloriser chaque année toutes les pensions de retraite au niveau de l'inflation, sans gel ni sous-indexation.",prog:{},votes:null},
+ {id:"autonomie",theme:"social",text:"Créer une seconde « journée de solidarité » (7 heures de travail non payées par an) pour financer la prise en charge des personnes âgées dépendantes et des personnes handicapées.",prog:{},votes:null},
+ {id:"vie_chere_om",theme:"eco",text:"Encadrer les prix des produits de première nécessité dans les outre-mer pour lutter contre la vie chère.",prog:{},votes:null},
+ {id:"services_ruraux",theme:"social",text:"Suspendre les fermetures de services publics de proximité (écoles, bureaux de poste, trésoreries) dans les zones rurales.",prog:{},votes:null},
+ {id:"alloc_universelles",theme:"social",text:"Verser les allocations familiales au même montant à toutes les familles, quels que soient leurs revenus (fin de la baisse pour les revenus élevés décidée en 2015).",prog:{},votes:null},
+ {id:"cantines_fr",theme:"env",text:"Imposer une part minimale de produits agricoles français dans les cantines et la restauration collective publiques.",prog:{},votes:null},
+ {id:"clauses_miroirs",theme:"env",text:"Interdire l'importation de produits agricoles cultivés avec des pesticides ou des méthodes interdits en France (« clauses miroirs »).",prog:{},votes:null}
 ];
 
 QUESTIONS.push(...MORE_QUESTIONS);
@@ -990,20 +998,20 @@ QUESTIONS.forEach(q=>{const d=QSCR[q.id];q.votes=null;delete q.scrutins;delete q
 
 
 const PRIORITIES = [
- {id:"pouvoir",label:"Pouvoir d'achat",d:"Salaires, prix, factures",qs:["smic","tva_energie","marche_elec","loyers","impotsprod","prix_planchers"] },
- {id:"dette",label:"Dette et déficits",d:"Finances publiques",qs:["depenses","zucman","isf","heritage","regle_or","fonctionnaires","retraite62"] },
- {id:"emploi",label:"Emploi et travail",d:"Chômage, conditions de travail",qs:["rsa","smic","impotsprod","chomage","h35"] },
- {id:"retraites",label:"Retraites",d:"Âge de départ, montant des pensions",qs:["retraite62","capitalisation","depenses","immig"] },
- {id:"sante",label:"Santé et hôpital",d:"Médecins, urgences, déserts médicaux",qs:["medecins","hopital","franchises","ame","findevie"] },
- {id:"ecole",label:"Éducation",d:"Niveau scolaire, enseignants",qs:["uniforme","groupes_niveau","service_national","reseaux15"] },
- {id:"securite",label:"Sécurité",d:"Délinquance, narcotrafic, justice",qs:["peines","vsa","majorite_penale","cannabis"] },
- {id:"immigration",label:"Immigration",d:"Accueil, intégration, frontières",qs:["immig","regul","priorite","droitsol","ref_immig","ame"] },
- {id:"climat",label:"Climat et environnement",d:"Réchauffement, énergie, biodiversité",qs:["thermique2035","zfe","nucleaire","eolien","kerosene","duplomb"] },
- {id:"logement",label:"Logement",d:"Loyers, achat, logement social",qs:["loyers","logement_social","airbnb","dpe"] },
- {id:"agriculture",label:"Agriculture",d:"Revenus des agriculteurs, alimentation",qs:["duplomb","prix_planchers","mercosur"] },
+ {id:"pouvoir",label:"Pouvoir d'achat",d:"Salaires, prix, loyers, factures, vie chère outre-mer",qs:["smic","tva_energie","marche_elec","vie_chere_om","loyers"] },
+ {id:"dette",label:"Dette et déficits",d:"Finances publiques : impôts, dépenses, rôle de l'État",qs:["depenses","regle_or","fonctionnaires","nationalisation","zucman"] },
+ {id:"emploi",label:"Emploi et travail",d:"Chômage, temps de travail, métiers en tension",qs:["rsa","chomage","h35","impotsprod","regul"] },
+ {id:"retraites",label:"Retraites et grand âge",d:"Âge de départ, pensions, dépendance et handicap",qs:["retraite62","capitalisation","pensions_inflation","autonomie","depenses"] },
+ {id:"sante",label:"Santé et hôpital",d:"Médecins, hôpital, addictions, fin de vie",qs:["medecins","hopital","franchises","findevie","cannabis"] },
+ {id:"ecole",label:"Éducation et jeunesse",d:"Niveau scolaire, laïcité à l'école, écrans",qs:["uniforme","groupes_niveau","service_national","reseaux15","voile_sorties"] },
+ {id:"securite",label:"Sécurité et défense",d:"Délinquance, justice des mineurs, armées",qs:["peines","vsa","majorite_penale","defense","otan"] },
+ {id:"immigration",label:"Immigration",d:"Accueil, intégration, frontières, nationalité",qs:["immig","priorite","droitsol","ref_immig","ame"] },
+ {id:"climat",label:"Climat et environnement",d:"Réchauffement, énergie, transports",qs:["thermique2035","zfe","nucleaire","eolien","kerosene"] },
+ {id:"logement",label:"Logement",d:"Loyers, logement social, rénovation",qs:["loyers","logement_social","airbnb","dpe","priorite"] },
+ {id:"agriculture",label:"Agriculture et alimentation",d:"Revenus des agriculteurs, normes, importations",qs:["duplomb","prix_planchers","mercosur","cantines_fr","clauses_miroirs"] },
  {id:"democratie",label:"Démocratie et institutions",d:"Confiance, pouvoir, représentation",qs:["proportionnelle","sixieme","ric","suppr493","vote_etrangers"] },
- {id:"europe",label:"Europe et monde",d:"UE, défense, guerre en Ukraine",qs:["ue","droitfr","frexit","otan","ukraine","defense","israel","mercosur"] },
- {id:"inegalites",label:"Inégalités",d:"Pauvreté, richesse, territoires",qs:["zucman","isf","heritage","smic","priorite"] }
+ {id:"europe",label:"Europe et monde",d:"Union européenne, guerre en Ukraine, Proche-Orient",qs:["ue","droitfr","frexit","ukraine","israel"] },
+ {id:"inegalites",label:"Inégalités et territoires",d:"Pauvreté, patrimoine, familles, services publics locaux",qs:["zucman","isf","heritage","services_ruraux","alloc_universelles"] }
 ];
 const PR = Object.fromEntries(PRIORITIES.map(p=>[p.id,p]));
 
@@ -1083,7 +1091,8 @@ const CHANGELOG=[
   "Le bouton « très importante pour moi » est placé au-dessus des réponses.",
   "Fiches candidats : trois statuts distincts (programme complet, programme partiel, prises de parole seulement), rubrique des contradictions, et votre accord avec chaque position après le test complet.",
   "Deux valeurs précisées : « Place de la France dans l'Union européenne » et « Fonctionnement des territoires nationaux ».",
-  "L'application peut être installée depuis l'accueil."]},
+  "L'application peut être installée depuis l'accueil.",
+  "Les 14 préoccupations comptent désormais chacune 5 propositions, et 7 propositions nouvelles couvrent des sujets absents : pensions, grand âge et handicap, vie chère outre-mer, services publics ruraux, allocations familiales, alimentation et importations agricoles. Leurs explications et les positions des partis sont en cours de vérification."]},
  {d:"10 décembre 2026",items:["Nouvelles explications sourcées : chômage, hôpital, Union européenne, sortie de l'UE, soutien à l'Ukraine.","Trois nouveaux scrutins sur l'assurance chômage."]}
 ];
 const OTHER_CANDIDATES = "LCP recense d'autres candidatures annoncées, dont celles de Jean Lassalle, Francis Lalanne, Selma Labib et Mira Markovic. Seule la liste officielle du Conseil constitutionnel, publiée après la collecte des 500 parrainages (mars 2027), fera foi.";
@@ -1233,7 +1242,7 @@ function scoreParty(pid,qids){
   for(const [qid,a] of answered()){
     if(qids&&!qids.includes(qid))continue;
     const q=Q[qid],w=qWeight(qid,a);
-    ps+=w*match(a.v,q.prog[pid]);pw+=w;n++;
+    if(q.prog&&q.prog[pid]!=null){ps+=w*match(a.v,q.prog[pid]);pw+=w;n++;}
     if(q.votes&&q.votes[pid]!=null){vs+=w*match(a.v,q.votes[pid]);vw+=w;nv++;}
   }
   let al=0,an=0;
@@ -1428,7 +1437,7 @@ function renderTest(){
     v.innerHTML=`<div class="test-wrap">${pageHead("Accueil › Le test","Choisissez votre parcours","Vous pouvez passer une question, revenir en arrière et changer d'avis à tout moment. Vos réponses restent sur cet appareil.")}
       <div class="modes">
         <button class="mode" data-mode="short"><span class="kicker">Environ 8 minutes</span><b>Version rapide</b><span class="muted small">20 propositions essentielles, sur tous les grands sujets.</span></button>
-        <button class="mode" data-mode="full"><span class="kicker">Environ 25 minutes</span><b>Version complète</b><span class="muted small">${QUESTIONS.length} propositions pour un résultat plus fin, y compris face aux petits candidats.</span></button>
+        <button class="mode" data-mode="full"><span class="kicker">Environ 30 minutes</span><b>Version complète</b><span class="muted small">${QUESTIONS.length} propositions pour un résultat plus fin, y compris face aux petits candidats.</span></button>
         <button class="mode" data-mode="themes"><span class="kicker">À la carte</span><b>Par thèmes</b><span class="muted small">Choisissez les thèmes qui vous intéressent.</span></button>
       </div>
       <div id="theme-box" hidden class="box alt" style="display:grid;gap:12px"><b>Quels thèmes ?</b><div class="theme-pick">${Object.entries(THEMES).map(([k,l])=>`<button data-th="${k}" aria-pressed="${S.themes.includes(k)}">${esc(l)} <span class="mono small">(${QUESTIONS.filter(q=>q.theme===k).length})</span></button>`).join("")}</div><div><button class="btn primary" id="go-themes">Commencer avec ces thèmes</button></div></div>
