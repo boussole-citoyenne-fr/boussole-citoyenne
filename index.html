@@ -332,6 +332,29 @@ table.gvote th:first-child,table.gvote td:first-child{text-align:left}
 .site-foot{border-top:1px solid var(--line);background:var(--bg-alt)}
 .site-foot .wrap{padding-block:28px 40px;display:grid;gap:10px;font-size:.86rem;color:var(--ink-2)}
 .site-foot b{color:var(--ink)}
+
+.beta{background:var(--warn-soft);border-bottom:1px solid #e9cf9f;color:var(--ink);font-size:.88rem}
+.beta .wrap{padding-block:8px;display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap}
+.beta b{color:var(--warn)}
+.impbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 16px;border:2px solid #e9cf9f;background:var(--warn-soft);border-radius:var(--r);cursor:pointer;font:inherit;font-weight:700;color:var(--ink);min-height:52px}
+.impbtn .star{font-size:1.5rem;line-height:1;color:var(--warn);flex:none}
+.impbtn small{display:block;font-weight:400;color:var(--ink-2)}
+.impbtn[aria-pressed="true"]{border-color:var(--warn);background:#fbe3b8}
+.qtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qlist{display:grid;gap:2px;max-height:55vh;overflow:auto;border:1px solid var(--line);border-radius:var(--r);padding:4px;background:var(--bg)}
+.qlist button{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;text-align:left;padding:8px 10px;border:0;border-radius:6px;background:transparent;cursor:pointer;font:inherit;font-size:.9rem;color:var(--ink)}
+.qlist button:hover{background:var(--bg-alt)}
+.qlist button.cur{background:var(--blue-soft)}
+.qlist .st{font-family:var(--f-mono);text-align:center;font-weight:700}
+.qlist small{display:block;color:var(--ink-3)}
+.qfilter{display:flex;gap:6px;flex-wrap:wrap}
+.qfilter button{border:1px solid var(--line-2);background:var(--bg);border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer;color:var(--ink)}
+.qfilter button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.levers .concern b{font-size:1.02rem}
+.status-legend{display:grid;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.status-legend li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline}
+@media (max-width:600px){.status-legend li{grid-template-columns:1fr}}
+.status-legend .chip{justify-self:start}
 </style>
 
 </head>
@@ -347,6 +370,7 @@ table.gvote th:first-child,table.gvote td:first-child{text-align:left}
     <button class="menu-btn" id="menu-btn" aria-haspopup="true">Menu</button>
   </div>
 </header>
+<div class="beta" role="note"><div class="wrap"><b>Version de test</b><span>Application en phase de test et de rigorisation scientifique : des informations sont encore en cours de vérification. Le partage public n'est pas encore ouvert.</span></div></div>
 <nav class="mainnav" aria-label="Navigation principale"><div class="wrap"><ul id="navlist"></ul></div></nav>
 <nav class="tabbar" aria-label="Navigation rapide">
   <a href="#accueil" data-route="accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Accueil</a>
@@ -371,7 +395,7 @@ table.gvote th:first-child,table.gvote td:first-child{text-align:left}
 </main>
 <footer class="site-foot"><div class="wrap">
   <p><b>Boussole Citoyenne</b> est un outil pédagogique indépendant. Il n'est pas un site officiel et n'a aucun lien avec un parti, un candidat ou une administration.</p>
-  <p>Les positions sont des synthèses simplifiées des programmes, des déclarations publiques, des scrutins de l'Assemblée nationale et de l'histoire des partis, arrêtées fin novembre 2026. Elles peuvent contenir des erreurs : vérifiez toujours auprès des sources (assemblee-nationale.fr, conseil-constitutionnel.fr, insee.fr, sites des candidats). <a href="#methode">Notre méthode</a>.</p>
+  <p>Les positions sont des synthèses simplifiées des programmes, des déclarations publiques, des scrutins de l'Assemblée nationale et de l'histoire des partis, mises à jour deux fois par semaine (dernière mise à jour : <span class="data-date"></span>). Elles peuvent contenir des erreurs : vérifiez toujours auprès des sources (assemblee-nationale.fr, conseil-constitutionnel.fr, insee.fr, sites des candidats). <a href="#methode">Notre méthode</a>.</p>
   <p>Vos réponses restent dans votre navigateur. Elles ne sont envoyées nulle part. Une erreur ? <a href="https://github.com/boussole-citoyenne-fr/boussole-citoyenne/issues" target="_blank" rel="noopener">Signalez-la</a> · <a href="#methode">Mentions légales</a></p>
 </div></footer>
 <div id="tip" role="tooltip" hidden></div>
@@ -443,7 +467,7 @@ const L = arr => Object.fromEntries(ORDER.map((id,i)=>[id,arr[i]]));
 const VALUES = [
  {id:"A",title:"Économie",left:"Réduire les inégalités",leftD:"L'État doit redistribuer et protéger.",right:"Liberté d'entreprendre",rightD:"Moins d'impôts et de règles, plus d'initiative."},
  {id:"B",title:"Ordre et libertés",left:"Ordre et autorité",leftD:"La sécurité passe avant tout, avec fermeté.",right:"Libertés individuelles",rightD:"Protéger la vie privée et les droits de chacun."},
- {id:"C",title:"Place de la France",left:"Souveraineté nationale",leftD:"La France décide seule de ses lois.",right:"Europe unie",rightD:"Peser ensemble face aux grandes puissances."},
+ {id:"C",title:"Place de la France dans l'Union européenne",left:"Souveraineté nationale",leftD:"La France décide seule de ses lois.",right:"Europe unie",rightD:"Peser ensemble face aux grandes puissances."},
  {id:"D",title:"Environnement",left:"Écologie d'abord",leftD:"Changer nos modes de vie pour le climat.",right:"Croissance d'abord",rightD:"Pas de contraintes qui freinent l'économie."},
  {id:"E",title:"Société",left:"Ouverture et diversité",leftD:"Une France qui accueille et évolue.",right:"Identité et traditions",rightD:"Préserver la culture et les modes de vie."},
  {id:"F",title:"Démocratie",left:"Le peuple décide directement",leftD:"Référendums, participation citoyenne.",right:"Des élus qui gouvernent",rightD:"Stabilité et décisions par les représentants."}
@@ -1050,7 +1074,18 @@ const CANDIDATES = [
  {id:"asselineau",name:"François Asselineau",mv:"Union populaire républicaine",color:"#5f6679",prog:"non publié",progDoc:"Programme non trouvé",status:"Déclaré.",o:{},ann:[],src:"LCP (nov. 2026)"},
  {id:"riner",name:"Teddy Riner",mv:"Sans étiquette",color:"#5f6679",prog:"non publié",progDoc:"Pas de programme publié",status:"A annoncé sa candidature le 9 novembre 2026.",o:{},ann:["Une réforme des retraites qui préserve le système par répartition","Ukraine : « Je ne comprends pas qu'on envoie des troupes en Ukraine, alors que ce n'est pas notre guerre » (25 nov.) ; « Oui, la France, on aide, mais au détriment de quoi ? » (26 nov. 2026)"],src:"LCP (nov. 2026)"}
 ];
-const DATA_DATE="10 décembre 2026";
+const DATA_DATE="11 décembre 2026";
+/* Nouveautés affichées aux visiteurs qui reviennent (la plus récente en premier). */
+const CHANGELOG=[
+ {d:"11 décembre 2026",items:[
+  "Le test présente désormais les trois leviers qui vous rapprochent d'un candidat ou d'un parti : engagements officiels, votes des députés, historique.",
+  "Vous pouvez passer une proposition et y revenir plus tard, retrouver toutes les propositions dans une liste, et finir le test quand vous le souhaitez.",
+  "Le bouton « très importante pour moi » est placé au-dessus des réponses.",
+  "Fiches candidats : trois statuts distincts (programme complet, programme partiel, prises de parole seulement), rubrique des contradictions, et votre accord avec chaque position après le test complet.",
+  "Deux valeurs précisées : « Place de la France dans l'Union européenne » et « Fonctionnement des territoires nationaux ».",
+  "L'application peut être installée depuis l'accueil."]},
+ {d:"10 décembre 2026",items:["Nouvelles explications sourcées : chômage, hôpital, Union européenne, sortie de l'UE, soutien à l'Ukraine.","Trois nouveaux scrutins sur l'assurance chômage."]}
+];
 const OTHER_CANDIDATES = "LCP recense d'autres candidatures annoncées, dont celles de Jean Lassalle, Francis Lalanne, Selma Labib et Mira Markovic. Seule la liste officielle du Conseil constitutionnel, publiée après la collecte des 500 parrainages (mars 2027), fera foi.";
 
 /* Promesses écrites (attestées par une source autorisée) et votes officiels qui ont suivi. */
@@ -1101,7 +1136,7 @@ const HZ_LABELS=["Dans les 5 ans","À plus long terme","Dans les territoires","D
 
 /* Nouveaux axes de valeurs (les positions des partis sur ces axes sont des repères d'interprétation). */
 const MORE_VALUES = [
- {id:"G",title:"Territoires",left:"L'État fixe les mêmes règles partout",leftD:"L'égalité passe par des règles nationales.",right:"Les territoires décident davantage",rightD:"Régions et communes adaptent les politiques.",v:{LFI:-1,PCF:-1,ECO:1,PS:1,REN:0,MDM:1,HOR:1,LR:1.5,UDR:0,RN:-1,REC:-0.5}},
+ {id:"G",title:"Fonctionnement des territoires nationaux",left:"L'État fixe les mêmes règles partout",leftD:"L'égalité passe par des règles nationales.",right:"Les territoires décident davantage",rightD:"Régions et communes adaptent les politiques.",v:{LFI:-1,PCF:-1,ECO:1,PS:1,REN:0,MDM:1,HOR:1,LR:1.5,UDR:0,RN:-1,REC:-0.5}},
  {id:"H",title:"Commerce et monde",left:"Protéger nos productions",leftD:"Droits de douane, préférence pour le local.",right:"Commerce ouvert et coopération",rightD:"Échanger et coopérer pour prospérer.",v:{LFI:-1.5,PCF:-1.5,ECO:-0.5,PS:0.5,REN:1.5,MDM:1,HOR:1.5,LR:0,UDR:-1,RN:-1.5,REC:-0.5}},
  {id:"J",title:"Travail",left:"Travailler moins, mieux partager",leftD:"Temps libre, partage du travail.",right:"Travailler plus pour produire plus",rightD:"Plus d'heures, plus de richesse.",v:{LFI:-2,PCF:-1.5,ECO:-1.5,PS:-1,REN:1,MDM:0.5,HOR:2,LR:2,UDR:1.5,RN:0,REC:1.5}},
  {id:"K",title:"Science et technologie",left:"Principe de précaution",leftD:"Mesurer les risques avant d'innover.",right:"Innovation d'abord",rightD:"Ne pas freiner le progrès technique.",v:{LFI:-1,PCF:0.5,ECO:-1.5,PS:0,REN:1.5,MDM:0.5,HOR:1.5,LR:1,UDR:1,RN:0.5,REC:1}},
@@ -1125,7 +1160,7 @@ const FRANCE={
   ["Niveau scolaire","−21 points","Baisse du score des élèves de 15 ans en mathématiques entre 2018 et 2022, la plus forte jamais mesurée.","OCDE, PISA 2022"],
   ["Natalité","1,56 enfant","par femme en 2025, le plus bas depuis la fin de la Première Guerre mondiale. Pour la première fois depuis 1945, les décès (651 000) ont dépassé les naissances (645 000).","INSEE, bilan démographique 2025"]],
  next:[
-  ["Présidentielle","18 avril 2027","Premier tour le 18 avril, second tour le 2 mai. Emmanuel Macron ne peut pas se représenter (article 6 de la Constitution). La liste officielle des candidats sera publiée par le Conseil constitutionnel après la collecte des parrainages.","Constitution ; Conseil constitutionnel"],
+  ["Présidentielle","Avril 2027","L'élection a lieu entre 20 et 35 jours avant la fin du mandat en cours (article 7 de la Constitution) ; les dates exactes sont fixées par le décret de convocation des électeurs. Emmanuel Macron ne peut pas se représenter (article 6 de la Constitution). La liste officielle des candidats sera publiée par le Conseil constitutionnel après la collecte des parrainages.","Constitution ; Conseil constitutionnel"],
   ["Budget 2027","Au Sénat","Rejeté à l'Assemblée en 1re lecture, le budget est examiné au Sénat. Sans accord avant la fin de l'année, une « loi spéciale » assurerait le minimum (impôts, dépenses courantes) en attendant.","Vie publique, nov. 2026"],
   ["Retraites","1er janv. 2028","La suspension de la réforme prend fin : sans nouvelle loi, l'âge légal reprendra sa hausse vers 64 ans.","Service-Public.fr ; loi de financement de la sécurité sociale pour 2026"],
   ["Vieillissement","1 sur 4","Français aura plus de 65 ans vers 2040 : plus de besoins en santé et dépendance, moins d'actifs pour financer les retraites.","INSEE, projections"],
@@ -1144,7 +1179,7 @@ const ANS=[{v:2,label:"Tout à fait d'accord"},{v:1,label:"Plutôt d'accord"},{v
 const ROUTES=[["accueil","Accueil"],["test","Le test"],["resultats","Mes résultats"],["candidats","Candidats 2027"],["partis","Les partis"],["integrite","Intégrité"],["votes","Votes"],["france","La France"],["lexique","Lexique"],["methode","Méthode"]];
 
 /* ---------------- état ---------------- */
-const DEFAULT=()=>({mode:null,themes:[],step:"start",qi:0,concerns:{},values:{},answers:{},weights:{prog:40,votes:40,vals:20},strict:true,showJustice:true,alwaysExplain:false,seenExplain:false,example:false,resTab:"partis"});
+const DEFAULT=()=>({mode:null,themes:[],step:"start",qi:0,concerns:{},values:{},answers:{},weights:{prog:30,votes:30,vals:30},strict:true,showJustice:true,alwaysExplain:false,seenExplain:false,example:false,resTab:"partis"});
 let S=DEFAULT();
 const KEY="boussole-citoyenne-v3";
 try{const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(DEFAULT(),JSON.parse(raw));}catch(e){}
@@ -1207,25 +1242,29 @@ function scoreParty(pid,qids){
 }
 function partyTotals(){
   const W=S.weights;
-  return PARTIES.map(p=>{const s=scoreParty(p.id);let total=null;
-    if(S.strict){total=s.votes;}
-    else{let num=0,den=0;
-      if(s.prog!=null){num+=W.prog*s.prog;den+=W.prog;}
-      if(s.votes!=null){num+=W.votes*s.votes;den+=W.votes;}
-      if(s.vals!=null){num+=W.vals*s.vals;den+=W.vals;}
-      total=den?num/den:null;}
+  return PARTIES.map(p=>{const s=scoreParty(p.id);
+    const total=S.strict?combine({prog:null,votes:s.votes,vals:null}):combine(s);
     return {p,...s,total};}).sort((a,b)=>(b.total??-1)-(a.total??-1));
 }
-function candPos(c,qid){return c.o&&c.o[qid]?c.o[qid][0]:null;}
-function candVals(c){return null;}
+/* Parti du candidat à l'Assemblée (levier 2 : votes des députés de son parti). Seulement quand le rattachement est un fait établi. */
+const CAND_PARTY={melenchon:"LFI",philippe:"HOR",retailleau:"LR",lepen:"RN",tondelier:"ECO",attal:"REN",roussel:"PCF",zemmour:"REC"};
+const hasDeputies=pid=>!!pid&&QUESTIONS.some(q=>q.votes&&q.votes[pid]!=null);
+const contraFor=(c,qid)=>(c.contra||[]).find(x=>x.q===qid)||null;
+function candPos(c,qid){if(contraFor(c,qid))return null;return c.o&&c.o[qid]?c.o[qid][0]:null;}
+function combine(s){const W=S.weights;let num=0,den=0,m=0,k=0;
+  [["prog",s.prog],["votes",s.votes],["vals",s.vals]].forEach(([key,x])=>{if(x==null)return;m+=x;k++;if(W[key]>0){num+=W[key]*x;den+=W[key];}});
+  return den?num/den:k?m/k:null;}
 function scoreCand(c,qids){
-  let pw=0,ps=0,n=0;
-  for(const [qid,a] of answered()){if(qids&&!qids.includes(qid))continue;const pos=candPos(c,qid);if(pos==null)continue;
-    const w=qWeight(qid,a);ps+=w*match(a.v,pos);pw+=w;n++;}
-  return {prog:pw?ps/pw:null,n};
+  let pw=0,ps=0,n=0,vw=0,vs=0,nv=0;const pid=CAND_PARTY[c.id];
+  for(const [qid,a] of answered()){if(qids&&!qids.includes(qid))continue;const w=qWeight(qid,a);
+    const pos=candPos(c,qid);if(pos!=null){ps+=w*match(a.v,pos);pw+=w;n++;}
+    const q=Q[qid];if(pid&&q.votes&&q.votes[pid]!=null){vs+=w*match(a.v,q.votes[pid]);vw+=w;nv++;}}
+  let al=0,an=0;
+  if(!qids&&pid&&!S.strict){for(const ax of CMP_VALUES){const u=S.values[ax.id];if(typeof u==="number"&&P[pid].vals[ax.id]!=null){al+=match(u,P[pid].vals[ax.id]);an++;}}}
+  return {prog:pw?ps/pw:null,votes:vw&&nv>=2?vs/vw:null,vals:an?al/an:null,n,nv,pid};
 }
 function candTotals(){
-  return CANDIDATES.map(c=>{const s=scoreCand(c);return {c,...s,total:s.prog,ok:s.n>=3};})
+  return CANDIDATES.map(c=>{const s=scoreCand(c);const total=combine(s);return {c,...s,total,ok:total!=null&&(s.n+(s.votes!=null?s.nv:0))>=3};})
     .sort((a,b)=>(b.ok-a.ok)||((b.total??-1)-(a.total??-1))||(Object.keys(b.c.o).length-Object.keys(a.c.o).length));
 }
 function agreements(getPos){
@@ -1295,6 +1334,7 @@ function route(){
   document.querySelectorAll("[data-view]").forEach(v=>v.hidden=v.dataset.view!==r);
   document.querySelectorAll("[data-route]").forEach(a=>{if(a.dataset.route===r)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   RENDER[r]();tip.hidden=true;window.scrollTo(0,0);
+  document.querySelectorAll(".data-date").forEach(e=>e.textContent=DATA_DATE);
 }
 window.addEventListener("hashchange",route);
 function go(r){if(location.hash==="#"+r)route();else location.hash=r;}
@@ -1304,9 +1344,11 @@ const pageHead=(crumb,title,lead)=>`<div class="page-head"><p class="crumb">${cr
 function renderAccueil(){
   const resume=S.mode&&!hasResults()?`<a class="btn" href="#test">Reprendre mon test</a>`:hasResults()?`<a class="btn" href="#resultats">Voir mes résultats</a>`:"";
   $("#v-accueil").innerHTML=`
+  <div class="notice red"><b>Application en phase de test.</b> La Boussole Citoyenne est en cours de rigorisation scientifique : chaque information est vérifiée une à une dans son document d'origine, et ce qui n'est pas encore vérifié n'est pas affiché. Notre rôle est celui d'un dépositaire de la vie politique française : rapporter des faits sourcés, croisés et neutres, sans commentaire ni consigne de vote. <a href="#methode">Notre charte</a></div>
+  ${newsHTML()}
   <div class="hero">
     <div>
-      <p class="kicker">Présidentielle des 18 avril et 2 mai 2027</p>
+      <p class="kicker">Élection présidentielle 2027</p>
       <h1>Vos idées pour la France, face à celles des partis et des candidats.</h1>
       <p class="lead">Nous avons construit ce site pour aider chacun à y voir clair, sans jargon et sans dire pour qui voter. Vous dites ce qui vous préoccupe et ce que vous pensez ; nous vous montrons qui défend des idées proches des vôtres, ce qu'ils ont réellement voté, et les choix difficiles qui se cachent derrière chaque promesse.</p>
       <div class="row"><a class="btn primary" href="#test">Commencer le test</a>${resume}<a class="btn ghost" href="#methode">Comment ça marche ?</a></div>
@@ -1316,29 +1358,58 @@ function renderAccueil(){
       <p class="kicker" style="color:var(--ink-3)">Le test, en quatre étapes</p>
       <ol class="steps-list">
         <li><span class="n">1</span><span><b>Ce qui vous préoccupe</b><span class="muted small">Tous les sujets comptent. Vous indiquez seulement le degré d'importance de chacun.</span></span></li>
-        <li><span class="n">2</span><span><b>Vos valeurs</b><span class="muted small">Douze repères : économie, libertés, monde, territoires, travail, méthode, horizon de temps.</span></span></li>
-        <li><span class="n">3</span><span><b>Vos critères de confiance</b><span class="muted small">Faits vérifiés seulement, ou mode élargi ? Promesses, votes, histoire : que voulez-vous juger ?</span></span></li>
+        <li><span class="n">2</span><span><b>Vos valeurs</b><span class="muted small">Douze repères : économie, libertés, place de la France dans l'Union européenne, fonctionnement des territoires, travail, méthode, horizon de temps…</span></span></li>
+        <li><span class="n">3</span><span><b>Les trois leviers</b><span class="muted small">Engagements officiels, votes des députés, historique : l'intérêt que vous portez à chacun règle son poids.</span></span></li>
         <li><span class="n">4</span><span><b>Des propositions concrètes</b><span class="muted small">20 en version rapide, ${QUESTIONS.length} en version complète, chacune expliquée.</span></span></li>
       </ol>
     </div>
   </div>
   <div class="entries">
     <a class="entry" href="#candidats"><span class="kicker">${CANDIDATES.length} candidats</span><h3>Les candidats 2027</h3><p class="muted">Leurs programmes officiels quand ils existent, y compris ceux des candidats sans député.</p><span class="go">Consulter →</span></a>
-    <a class="entry" href="#integrite"><span class="kicker">Confiance</span><h3>Intégrité des partis</h3><p class="muted">Ce qu'ils ont promis, ce qu'ils ont voté ensuite, leurs évolutions et les décisions de justice.</p><span class="go">Consulter →</span></a>
+    <a class="entry" href="#integrite"><span class="kicker">Historique</span><h3>Intégrité des partis</h3><p class="muted">Ce qu'ils ont promis, ce qu'ils ont voté ensuite, leurs évolutions et les décisions de justice.</p><span class="go">Consulter →</span></a>
     <a class="entry" href="#votes"><span class="kicker">${QUESTIONS.filter(q=>q.scrutins).reduce((n,q)=>n+q.scrutins.length,0)+EXTRA_SCRUTINS.length} scrutins</span><h3>Votes à l'Assemblée</h3><p class="muted">Ce que chaque groupe a voté, scrutin par scrutin, d'après les pages officielles.</p><span class="go">Comprendre →</span></a>
     <a class="entry" href="#france"><span class="kicker">Les chiffres</span><h3>Où en est la France ?</h3><p class="muted">Ce qui va, ce qui ne va pas, ce qui nous attend.</p><span class="go">Explorer →</span></a>
   </div>
   <div class="box alt grid3">
     <div style="display:grid;gap:6px"><h3>Ce que nous comparons</h3><p class="muted small">Par défaut, uniquement des faits : votes vérifiés à l'Assemblée et programmes officiels publiés. Un mode élargi ajoute nos synthèses, signalées comme telles.</p></div>
     <div style="display:grid;gap:6px"><h3>Ce que nous ne faisons pas</h3><p class="muted small">Nous ne donnons aucune consigne de vote et ne collectons aucune donnée. Nos synthèses sont simplifiées : lisez aussi les programmes.</p></div>
-    <div style="display:grid;gap:6px"><h3>D'où viennent les données</h3><p class="muted small">Assemblée nationale, INSEE, Conseil constitutionnel, presse nationale. Chaque information indique sa source. <a href="#methode">Notre méthode</a></p></div>
+    <div style="display:grid;gap:6px"><h3>D'où viennent les données</h3><p class="muted small">Textes officiels (Assemblée nationale, Sénat, INSEE, Conseil constitutionnel…), LCP, Public Sénat, et au moins deux grands médias nationaux concordants pour les prises de parole. Chaque information indique sa source. <a href="#methode">Notre méthode</a></p></div>
+  </div>
+  <div class="box alt" id="app-box" style="display:grid;gap:10px">
+    <div id="install-part" style="display:grid;gap:8px"><h3>Installer l'application</h3><p class="small muted">Ajoutez la Boussole à l'écran d'accueil de votre téléphone ou de votre ordinateur : elle s'ouvre comme une application, sans inscription ni magasin d'applications.</p></div>
+    <div class="row"><button class="btn primary small" id="install-btn">Installer l'application</button><button class="btn ghost small" id="share-btn" disabled aria-describedby="share-note">Partager</button></div>
+    <p class="small" id="install-help" hidden></p>
+    <p class="small muted" id="share-note"><b>Partage pas encore disponible :</b> l'application est en phase de test et en cours de rigorisation scientifique.</p>
   </div>`;
-  bindRestart($("#v-accueil"));
+  bindRestart($("#v-accueil"));bindInstall($("#v-accueil"));bindNews($("#v-accueil"));
 }
+/* installation, nouveautés */
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;});
+const isStandalone=()=>{try{return window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;}catch(e){return false;}};
+function bindInstall(root){
+  const b=$("#install-btn",root);if(!b)return;const help=$("#install-help",root);
+  if(!document.querySelector('link[rel="manifest"]')){b.hidden=true;$("#install-part",root).hidden=true;return;}
+  if(isStandalone()){b.disabled=true;b.textContent="Application déjà installée";return;}
+  b.onclick=async()=>{
+    if(deferredInstall){deferredInstall.prompt();try{await deferredInstall.userChoice;}catch(e){}deferredInstall=null;return;}
+    const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+    help.innerHTML=ios?"Sur iPhone ou iPad : ouvrez ce site dans <b>Safari</b>, touchez le bouton <b>Partager</b> (carré avec une flèche vers le haut), puis <b>Sur l'écran d'accueil</b>.":"Sur Android : dans <b>Chrome</b>, ouvrez le menu <b>⋮</b> puis <b>Installer l'application</b> (ou <b>Ajouter à l'écran d'accueil</b>). Sur ordinateur : cliquez sur l'icône d'installation à droite de la barre d'adresse.";
+    help.hidden=false;};
+}
+const SEEN_KEY="boussole-citoyenne-vu";
+function newsHTML(){
+  let seen=null;try{seen=localStorage.getItem(SEEN_KEY);}catch(e){}
+  if(seen==null){try{localStorage.setItem(SEEN_KEY,DATA_DATE);}catch(e){}return "";}
+  if(seen===DATA_DATE||!CHANGELOG.length)return "";
+  const c=CHANGELOG[0];
+  return `<div class="notice" id="news"><b>Nouveautés depuis votre dernière visite</b> <span class="small muted">(mise à jour du ${esc(c.d)})</span><ul class="small" style="margin:6px 0 8px;padding-left:1.1em">${c.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button class="btn ghost small" id="news-ok" style="min-height:32px;padding:4px 12px">J'ai vu</button></div>`;
+}
+function bindNews(root){const b=$("#news-ok",root);if(b)b.onclick=()=>{try{localStorage.setItem(SEEN_KEY,DATA_DATE);}catch(e){}$("#news",root).hidden=true;};}
 
 /* ---------------- test ---------------- */
 function stepper(cur){
-  const st=[["concerns","Préoccupations"],["values","Valeurs"],["trust","Confiance"],["q","Propositions"]];const i=st.findIndex(s=>s[0]===cur);
+  const st=[["concerns","Préoccupations"],["values","Valeurs"],["trust","Leviers"],["q","Propositions"]];const i=st.findIndex(s=>s[0]===cur);
   return `<div class="stepper" aria-label="Étape ${i+1} sur 4">${st.map((s,k)=>`<div class="${k===i?"on":k<i?"done":""}">${k+1}. ${s[1]}</div>`).join("")}</div>`;
 }
 function restartBox(id){
@@ -1403,16 +1474,19 @@ function renderTest(){
     const W=S.weights;const lvl=x=>x>=45?3:x>=25?2:1;
     const tri=(k,lab,desc)=>`<div class="concern"><div><b>${lab}</b><div class="muted small">${desc}</div></div><div class="seg s3">${[[1,"Peu"],[2,"Moyennement"],[3,"Beaucoup"]].map(([n,l])=>`<button data-w="${k}" data-n="${n}" aria-pressed="${lvl(W[k])===n}">${l}</button>`).join("")}</div></div>`;
     v.innerHTML=`<div class="test-wrap">${stepper("trust")}
-      <div style="display:grid;gap:8px"><h2>Vos critères de confiance</h2><p class="muted">Un parti peut promettre une chose et en voter une autre. Dites-nous sur quoi vous voulez le juger (ces poids servent en mode élargi). L'intégrité de chaque parti, promesses et votes à l'appui, s'affiche toujours dans vos résultats.</p></div>
-      <div class="box" style="padding-block:4px">
-        ${tri("prog","Ce qu'il promet","Programmes, déclarations, propositions des candidats.")}
-        ${tri("votes","Ce qu'il vote","Les votes de ses députés à l'Assemblée nationale.")}
-        ${tri("vals","Ce qu'il a toujours défendu","Les grandes orientations historiques du parti.")}
-        <div class="concern"><div><b>Ne comparer que sur des faits vérifiés</b><div class="muted small">Oui : votes vérifiés des partis et programmes officiels des candidats uniquement. Non : ajoute nos synthèses des programmes et des valeurs (mode élargi).</div></div>
-          <div class="seg s3" style="grid-template-columns:repeat(2,auto)">${[[true,"Oui (recommandé)"],[false,"Non, mode élargi"]].map(([n,l])=>`<button data-st="${n}" aria-pressed="${S.strict===n}">${l}</button>`).join("")}</div></div>
-        <div class="concern"><div><b>Afficher les décisions de justice dans mes résultats</b><div class="muted small">Condamnations et enquêtes visant un parti ou ses dirigeants. Elles ne modifient jamais le calcul.</div></div>
-          <div class="seg s3" style="grid-template-columns:repeat(2,auto)">${[[true,"Oui"],[false,"Non"]].map(([n,l])=>`<button data-j="${n}" aria-pressed="${S.showJustice===n}">${l}</button>`).join("")}</div></div>
+      <div style="display:grid;gap:8px"><h2>Ce qui vous rapproche d'un candidat ou d'un parti</h2><p class="muted">Trois leviers permettent de vous rapprocher d'un candidat ou d'un parti. Indiquez l'intérêt que vous portez à chacun : plus votre intérêt est grand, plus ce levier pèse dans vos résultats. Vous pourrez le modifier ensuite.</p></div>
+      <div class="box levers" style="padding-block:4px">
+        ${tri("prog","1. Ses engagements officiels","Ce qu'il propose : programme complet, volets de programme publiés, engagements et mesures annoncés publiquement.")}
+        ${tri("votes","2. Les votes de ses députés","Ce que les députés de son parti ont voté à l'Assemblée nationale. Certains partis et candidats n'ont aucun député : pour eux, ce levier n'existe pas et le calcul repose sur les deux autres, sans bonus ni pénalité.")}
+        ${tri("vals","3. Son historique","Ce que le parti a défendu dans la durée : ses grandes orientations, ses promesses passées et les votes qui ont suivi (page Intégrité).")}
       </div>
+      <details class="box alt"><summary><b>Options</b> <span class="small muted">— informations utilisées, décisions de justice</span></summary>
+      <div style="display:grid;gap:4px;margin-top:8px">
+        <div class="concern"><div><b>Quelles informations utiliser ?</b><div class="muted small">« Vérifiées une à une » : votes officiels, engagements et déclarations sourcés des candidats. « Ajouter nos synthèses » : ajoute nos lectures simplifiées des programmes des partis et de leurs valeurs historiques, signalées comme telles.</div></div>
+          <div class="seg s3" style="grid-template-columns:repeat(2,auto)">${[[true,"Vérifiées une à une (recommandé)"],[false,"Ajouter nos synthèses"]].map(([n,l])=>`<button data-st="${n}" aria-pressed="${S.strict===n}">${l}</button>`).join("")}</div></div>
+        <div class="concern"><div><b>Afficher les décisions de justice dans mes résultats</b><div class="muted small">Condamnations et enquêtes visant un parti ou ses dirigeants, avec leur statut exact. Elles ne modifient jamais le calcul.</div></div>
+          <div class="seg s3" style="grid-template-columns:repeat(2,auto)">${[[true,"Oui"],[false,"Non"]].map(([n,l])=>`<button data-j="${n}" aria-pressed="${S.showJustice===n}">${l}</button>`).join("")}</div></div>
+      </div></details>
       <div class="qnav"><button class="btn ghost" id="back">← Valeurs</button><button class="btn primary" id="next">Passer aux propositions</button></div>${restartBox("st")}</div>`;
     bindRestart(v);
     const map={1:15,2:30,3:50};
@@ -1426,17 +1500,27 @@ function renderTest(){
   const list=qList();if(!list.length){S.step="start";save();return renderTest();}
   if(S.qi>=list.length)S.qi=list.length-1;if(S.qi<0)S.qi=0;
   const q=list[S.qi],a=S.answers[q.id]||{};
-  const done=list.filter(x=>S.answers[x.id]&&("v" in S.answers[x.id])).length;
+  const stOf=x=>{const r=S.answers[x.id];return !r?"todo":typeof r.v==="number"?"ok":r.v==="skip"?"skip":r.later?"later":"todo";};
+  const done=list.filter(x=>{const t=stOf(x);return t==="ok"||t==="skip";}).length;
+  const nLater=list.filter(x=>stOf(x)==="later").length;
   const open=S.alwaysExplain;
   const cands=CANDIDATES.filter(c=>c.o&&c.o[q.id]);const topic=PRIORITIES.find(p=>p.qs.includes(q.id));
   const pulse=!S.seenExplain;
   v.innerHTML=`<div class="test-wrap">${stepper("q")}
-    <div style="display:grid;gap:8px"><div class="row" style="justify-content:space-between"><span class="small muted">Proposition <b class="mono">${S.qi+1}</b> sur <span class="mono">${list.length}</span></span><span class="small muted"><span class="mono">${done}</span> réponse${done>1?"s":""}</span></div>
-      <div class="progress-bar" aria-hidden="true"><span style="width:${(S.qi+1)/list.length*100}%"></span></div></div>
+    <div style="display:grid;gap:8px"><div class="row" style="justify-content:space-between"><span class="small muted">Proposition <b class="mono">${S.qi+1}</b> sur <span class="mono">${list.length}</span></span><span class="small muted"><span class="mono">${done}</span> réponse${done>1?"s":""}${nLater?` · <span class="mono">${nLater}</span> à revoir`:""}</span></div>
+      <div class="progress-bar" aria-hidden="true"><span style="width:${done/list.length*100}%"></span></div>
+      <div class="qtools"><button class="btn small" id="list-btn" aria-expanded="${!!S.showList}" aria-controls="qlist-box" style="min-height:38px;padding:6px 14px">☰ Toutes les propositions</button>${hasResults()?`<button class="btn ghost small" id="finish" style="min-height:38px;padding:6px 14px">Finir le test et voir mes résultats</button>`:""}</div>
+      <div id="qlist-box" class="box alt" style="display:grid;gap:10px" ${S.showList?"":"hidden"}>
+        <label class="small muted" for="ql-q">Retrouver une proposition</label><input id="ql-q" class="lex-search" type="search" placeholder="Ex. : retraite, SMIC, nucléaire…">
+        <div class="qfilter" role="group" aria-label="Filtrer">${[["all","Toutes"],["later","À revoir"],["todo","Sans réponse"],["ok","Répondues"]].map(([k,l])=>`<button data-qf="${k}" aria-pressed="${qlFilter===k}">${l}</button>`).join("")}</div>
+        <div class="qlist" id="qlist"></div>
+        <p class="small muted">✓ répondue · ? je ne sais pas · ⏸ à revoir plus tard · ○ pas encore répondue</p>
+      </div></div>
     <article class="qcard">
       <div class="qhead"><span class="chip blue">${esc(THEMES[q.theme])}</span><label class="imp small" style="font-weight:400"><input type="checkbox" id="always" ${open?"checked":""}> Toujours ouvrir les explications</label></div>
       <div class="qbody">
         <p class="qtext">${linkTerms(q.text)}</p>
+        <button type="button" class="impbtn" id="imp" aria-pressed="${!!a.imp}"><span class="star" aria-hidden="true">${a.imp?"★":"☆"}</span><span>Cette proposition est très importante pour moi<small>Elle comptera double dans vos résultats.</small></span></button>
         <button class="explain-cta ${pulse&&!open?"pulse":""}" id="explain-btn" aria-expanded="${open}" aria-controls="explain">
           <span class="qi" aria-hidden="true">?</span>
           <span><b>Expliquez-moi</b><small>${SCI[q.id]?"Les faits et ce que disent les études, avec leurs sources":"Explication en cours de vérification scientifique"}${q.scrutins?", les votes à l'Assemblée":""}${cands.length?", ce que disent "+cands.length+" candidat"+(cands.length>1?"s":""):""}.</small></span>
@@ -1445,32 +1529,58 @@ function renderTest(){
           ${sciHTML(q.id)}
           ${q.scrutins?`<div style="display:grid;gap:10px"><b>Ce qui s'est passé à l'Assemblée</b>${q.scrutins.map(scrutinCard).join("")}</div>`:""}
           ${topic&&HZ_SCI[topic.id]?`<div style="display:grid;gap:8px"><b>Vue d'ensemble : ${esc(topic.label.toLowerCase())}</b>${hzHTML(topic.id)}</div>`:""}
-          ${cands.length?`<div style="display:grid;gap:8px"><b>Ce que disent les candidats</b><ul class="small" style="margin:0;padding-left:1.1em">${cands.map(c=>`<li><b>${esc(c.name)}</b> : « ${esc(c.o[q.id][1])} » <span class="muted">(${c.o[q.id][2]==="programme"?"programme":"prise de parole"}, ${esc(c.src)})</span></li>`).join("")}</ul></div>`:""}
+          ${cands.length?`<div style="display:grid;gap:8px"><b>Ce que disent les candidats</b><ul class="small" style="margin:0;padding-left:1.1em">${cands.map(c=>`<li><b>${esc(c.name)}</b> : « ${esc(c.o[q.id][1])} » <span class="muted">(${c.o[q.id][2]==="programme"?"programme":"prise de parole"}, ${esc(c.src)})</span>${contraFor(c,q.id)?` <span class="chip warn" style="font-size:.7rem">contradiction relevée</span>`:""}</li>`).join("")}</ul></div>`:""}
         </div>
         <div class="answers" role="group" aria-label="Votre réponse">
           ${ANS.map((o,i)=>`<button class="ans" data-v="${o.v}" aria-pressed="${a.v===o.v}"><span class="sw"></span>${o.label}<span class="k" aria-hidden="true">${i+1}</span></button>`).join("")}
-          <button class="ans skip" data-v="skip" aria-pressed="${a.v==="skip"}">Je ne sais pas, passer</button>
+          <button class="ans skip" data-v="skip" aria-pressed="${a.v==="skip"}">Je ne sais pas</button>
+          <button class="ans skip" data-v="later" aria-pressed="${!!a.later&&a.v==null}">⏸ Passer, j'y reviendrai plus tard</button>
         </div>
-        <label class="imp"><input type="checkbox" id="imp" ${a.imp?"checked":""}> Cette proposition est très importante pour moi</label>
       </div>
     </article>
+    <div class="notice" id="end-box" hidden></div>
     <div class="qnav"><button class="btn ghost" id="prev">← Précédent</button>
-      <div class="row">${done>=3?`<button class="btn" id="finish">Voir mes résultats</button>`:""}<button class="btn primary" id="next">${S.qi===list.length-1?"Terminer":"Suivant →"}</button></div></div>
+      <button class="btn primary" id="next">${S.qi===list.length-1?"Terminer":"Suivant →"}</button></div>
     ${restartBox("q")}
   </div>`;
   bindRestart(v);
   const eb=$("#explain-btn"),ex=$("#explain");
   eb.onclick=()=>{ex.hidden=!ex.hidden;eb.setAttribute("aria-expanded",!ex.hidden);eb.classList.remove("pulse");if(!S.seenExplain){S.seenExplain=true;save();}};
   $("#always").onchange=e=>{S.alwaysExplain=e.target.checked;S.seenExplain=true;save();ex.hidden=!S.alwaysExplain;eb.setAttribute("aria-expanded",S.alwaysExplain);};
-  const next=()=>{if(S.qi<list.length-1){S.qi++;save();renderTest();window.scrollTo({top:0,behavior:"smooth"});}else{save();go("resultats");}};
-  v.querySelectorAll(".ans").forEach(b=>b.onclick=()=>{const val=b.dataset.v==="skip"?"skip":+b.dataset.v;
-    S.answers[q.id]={...(S.answers[q.id]||{}),v:val};S.example=false;save();
+  const finish=()=>{S.done=true;save();go("resultats");};
+  const endCheck=()=>{const rest=list.map((x,i)=>[x,i]).filter(([x])=>{const t=stOf(x);return t==="later"||t==="todo";});
+    if(!rest.length)return finish();
+    const box=$("#end-box");const nl=rest.filter(([x])=>stOf(x)==="later").length;
+    box.innerHTML=`<p><b>Il vous reste ${rest.length} proposition${rest.length>1?"s":""} sans réponse</b>${nl?` (dont ${nl} mise${nl>1?"s":""} de côté)`:""}. Vous pouvez y revenir maintenant ou voir vos résultats tels quels.</p><div class="row" style="margin-top:8px"><button class="btn primary small" id="end-go">Y revenir</button>${hasResults()?`<button class="btn ghost small" id="end-res">Voir mes résultats</button>`:""}</div>`;
+    box.hidden=false;box.scrollIntoView({behavior:"smooth",block:"center"});
+    $("#end-go").onclick=()=>{S.qi=rest[0][1];save();renderTest();window.scrollTo(0,0);};
+    const er=$("#end-res");if(er)er.onclick=finish;};
+  const next=()=>{if(S.qi<list.length-1){S.qi++;save();renderTest();window.scrollTo({top:0,behavior:"smooth"});}else{save();endCheck();}};
+  v.querySelectorAll(".ans").forEach(b=>b.onclick=()=>{const d=b.dataset.v;const cur={...(S.answers[q.id]||{})};
+    if(d==="later"){delete cur.v;cur.later=true;}else{cur.v=d==="skip"?"skip":+d;delete cur.later;}
+    S.answers[q.id]=cur;S.example=false;save();
     v.querySelectorAll(".ans").forEach(x=>x.setAttribute("aria-pressed",x===b));setTimeout(next,220);});
-  $("#imp").onchange=e=>{S.answers[q.id]={...(S.answers[q.id]||{}),imp:e.target.checked};save();};
+  $("#imp").onclick=()=>{const cur={...(S.answers[q.id]||{})};cur.imp=!cur.imp;S.answers[q.id]=cur;save();
+    const b=$("#imp");b.setAttribute("aria-pressed",cur.imp);b.querySelector(".star").textContent=cur.imp?"★":"☆";};
   $("#prev").onclick=()=>{if(S.qi>0){S.qi--;save();renderTest();}else{S.step="trust";save();renderTest();}};
   $("#next").onclick=next;
-  const f=$("#finish");if(f)f.onclick=()=>go("resultats");
+  const f=$("#finish");if(f)f.onclick=finish;
+  const lb=$("#list-btn"),box=$("#qlist-box");
+  lb.onclick=()=>{S.showList=!S.showList;save();box.hidden=!S.showList;lb.setAttribute("aria-expanded",S.showList);if(S.showList)drawQList();};
+  const norm=x=>x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const drawQList=()=>{const term=norm($("#ql-q").value||"");
+    const sym={ok:"✓",skip:"?",later:"⏸",todo:"○"};
+    $("#qlist").innerHTML=list.map((x,i)=>[x,i]).filter(([x])=>{const t=stOf(x);
+      if(qlFilter==="later"&&t!=="later")return false;if(qlFilter==="todo"&&t!=="todo"&&t!=="later")return false;if(qlFilter==="ok"&&t!=="ok"&&t!=="skip")return false;
+      return !term||norm(x.text+" "+THEMES[x.theme]).includes(term);})
+      .map(([x,i])=>{const t=stOf(x),r=S.answers[x.id]||{};const al=t==="ok"?ANS.find(o=>o.v===r.v).label:t==="skip"?"Je ne sais pas":t==="later"?"À revoir plus tard":"Pas encore répondue";
+        return `<button type="button" data-go="${i}" class="${i===S.qi?"cur":""}"><span class="st" aria-hidden="true">${sym[t]}</span><span>${i+1}. ${esc(x.text)}<small>${esc(THEMES[x.theme])} · ${al}${r.imp?" · ★ très importante":""}</small></span></button>`;}).join("")||`<p class="small muted" style="padding:8px">Aucune proposition ne correspond.</p>`;
+    $("#qlist").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{S.qi=+b.dataset.go;save();renderTest();window.scrollTo(0,0);});};
+  $("#ql-q").oninput=drawQList;
+  v.querySelectorAll("[data-qf]").forEach(b=>b.onclick=()=>{qlFilter=b.dataset.qf;v.querySelectorAll("[data-qf]").forEach(x=>x.setAttribute("aria-pressed",x===b));drawQList();});
+  if(S.showList)drawQList();
 }
+let qlFilter="all";
 document.addEventListener("keydown",e=>{
   if($("#v-test").hidden||S.step!=="q"||e.target.matches("input,textarea"))return;
   if(e.key>="1"&&e.key<="5"){const b=$("#v-test").querySelectorAll(".ans")[+e.key-1];if(b)b.click();}
@@ -1514,9 +1624,9 @@ function renderResultats(){
   v.innerHTML=`
   ${S.example?`<p class="notice"><b>Exemple :</b> ces résultats correspondent à des réponses fictives. <a href="#test" id="ex-real">Faire mon propre test</a></p>`:""}
   ${pageHead("Accueil › Mes résultats","Qui défend des idées proches des vôtres ?",`Calculé sur ${n} réponse${n>1?"s":""}. Le pourcentage indique la proximité (100 % = positions identiques). Ouvrez une ligne pour voir le détail.`)}
-  <details class="box alt" ${S.strict?"hidden":""}>
-    <summary class="row" style="justify-content:space-between"><b>Régler l'importance des sources (mode élargi)</b><span class="small muted">Promesses <span class="mono">${W.prog}</span> · Votes <span class="mono">${W.votes}</span> · Valeurs <span class="mono">${W.vals}</span></span></summary><p class="muted small" style="margin:12px 0">Le programme et les valeurs sont nos synthèses ; les votes sont vérifiés.</p>
-    <div class="weights" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[["prog","Promesses"],["votes","Votes à l'Assemblée"],["vals","Valeurs historiques"]].map(([k,l])=>`<label for="w-${k}">${l} <span class="w-val" id="wv-${k}">${W[k]}</span><input type="range" id="w-${k}" min="0" max="100" step="5" value="${W[k]}" data-w="${k}"></label>`).join("")}</div>
+  <details class="box alt">
+    <summary class="row" style="justify-content:space-between"><b>Régler l'intérêt porté aux trois leviers</b><span class="small muted">Engagements <span class="mono">${W.prog}</span> · Votes <span class="mono">${W.votes}</span> · Historique <span class="mono">${W.vals}</span></span></summary><p class="muted small" style="margin:12px 0">${S.strict?"Informations vérifiées une à une : les partis sont comparés sur les votes de leurs députés ; les candidats sur leurs engagements officiels et sur les votes des députés de leur parti. Un levier sans information n'est pas compté.":"Avec nos synthèses : les engagements des partis et leur historique reposent en partie sur notre lecture ; les votes et les engagements des candidats sont vérifiés."}</p>
+    <div class="weights" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[["prog","1. Engagements officiels"],["votes","2. Votes des députés"],["vals","3. Historique"]].map(([k,l])=>`<label for="w-${k}">${l} <span class="w-val" id="wv-${k}">${W[k]}</span><input type="range" id="w-${k}" min="5" max="100" step="5" value="${W[k]}" data-w="${k}"></label>`).join("")}</div>
   </details>
   <div class="tabs" role="tablist"><button role="tab" data-tab="partis" aria-selected="${S.resTab==="partis"}">Partis</button><button role="tab" data-tab="candidats" aria-selected="${S.resTab==="candidats"}">Candidats 2027</button></div>
   <div class="ranking" id="ranking"></div>
@@ -1559,26 +1669,30 @@ function drawRanking(){
   const open=new Set([...document.querySelectorAll(".prow[open]")].map(d=>d.dataset.id));
   if(S.resTab==="candidats"){
     const T=candTotals();const ranked=T.filter(r=>r.ok),others=T.filter(r=>!r.ok);
-    box.innerHTML=`<p class="notice small">Sont comptées les mesures de leur <b>programme</b> et leurs <b>prises de parole publiques</b> rapportées par LCP ou Public Sénat, sans rien déduire. Le classement s'étoffera au fil de la campagne (vérification chaque semaine).</p>`+
+    box.innerHTML=`<p class="notice small">Trois leviers : <b>1. engagements officiels</b> (programme, volets, prises de parole publiques vérifiées), <b>2. votes des députés de son parti</b> à l'Assemblée, quand il en a, <b>3. historique du parti</b> (seulement si vous ajoutez nos synthèses). Une position visée par une contradiction ou un démenti n'est pas comptée. Mise à jour deux fois par semaine.</p>`+
     (ranked.length?ranked.map((r,i)=>{const c=r.c,ag=agreements(qid=>candPos(c,qid));
       return `<details class="prow" data-id="${c.id}" ${open.has(c.id)?"open":""}><summary><span class="rank">${i+1}</span><span class="pname"><span class="dot" style="background:${c.color}"></span><span style="min-width:0"><b>${esc(c.name)}</b><small>${esc(c.mv)}</small></span></span>
         <span class="bar" aria-hidden="true"><span style="width:${(r.total||0)*100}%;background:${c.color}"></span></span><span class="pct">${pct(r.total)}</span><span class="chev" aria-hidden="true">›</span></summary>
-        <div class="pdetail"><p class="small" style="padding-top:12px">Comparé sur <b>${r.n}</b> de vos réponses, à partir de : ${esc(c.progDoc)}.</p>
+        <div class="pdetail"><div class="subscores" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          <div><span class="small muted">1. Engagements officiels</span><span class="mono">${pct(r.prog)}</span><span class="small muted">${r.n?r.n+" position"+(r.n>1?"s":"")+" comparée"+(r.n>1?"s":""):"aucune position vérifiée parmi vos réponses"}</span></div>
+          <div><span class="small muted">2. Votes des députés${r.pid?" ("+esc(P[r.pid].short)+")":""}</span><span class="mono">${pct(r.votes)}</span><span class="small muted">${!hasDeputies(r.pid)?"pas de député : levier absent":r.votes==null?"pas assez de scrutins parmi vos réponses":r.nv+" scrutins"}</span></div>
+          <div><span class="small muted">3. Historique du parti</span><span class="mono">${pct(r.vals)}</span><span class="small muted">${S.strict?"non compté (informations vérifiées seulement)":!r.pid?"pas de parti rattaché":"repères d'interprétation"}</span></div></div>
+        <p class="small" style="padding-top:12px">Engagements : ${esc(c.progDoc)}. <span class="chip ${progLabel(c.prog)[1]}">${progLabel(c.prog)[0]}</span></p>
         <ul class="small" style="margin:0;padding-left:1.1em">${Object.entries(c.o).filter(([k])=>S.answers[k]&&typeof S.answers[k].v==="number").map(([k,[val,txt]])=>`<li><b>${esc(txt)}</b> — votre réponse à « ${esc(Q[k].text)} » : ${posLabel(S.answers[k].v).toLowerCase()}</li>`).join("")}</ul>
-        ${agreeHTML(ag)}<p class="small"><a href="#candidats">Voir sa fiche →</a></p></div></details>`;}).join(""):`<p class="muted">Aucun candidat ne peut encore être comparé à vos réponses sur la base d'un programme officiel. Répondez à davantage de propositions, ou revenez quand de nouveaux programmes seront publiés.</p>`)+
-    `<div class="box alt" style="display:grid;gap:8px"><b>Pas encore comparables (${others.length})</b><p class="small muted">${others.map(r=>`${esc(r.c.name)} <span class="chip">${esc(r.c.prog)}</span>`).join(" · ")}</p><p class="small muted">Leurs annonces sont présentées dans la page <a href="#candidats">Candidats 2027</a>, sans être comptées.</p></div>`;
+        ${agreeHTML(ag)}<p class="small"><a href="#candidats">Voir sa fiche →</a></p></div></details>`;}).join(""):`<p class="muted">Aucun candidat ne peut encore être comparé à vos réponses. Répondez à davantage de propositions, ou revenez quand de nouveaux programmes seront publiés.</p>`)+
+    `<div class="box alt" style="display:grid;gap:8px"><b>Pas encore comparables (${others.length})</b><p class="small muted">${others.map(r=>`${esc(r.c.name)} <span class="chip ${progLabel(r.c.prog)[1]}">${progLabel(r.c.prog)[0]}</span>`).join(" · ")}</p><p class="small muted">Leurs annonces sont présentées dans la page <a href="#candidats">Candidats 2027</a>, sans être comptées.</p></div>`;
     return;
   }
   const T=partyTotals();
-  box.innerHTML=(S.strict?`<p class="notice small"><b>Mode « faits vérifiés » :</b> les partis sont comparés uniquement sur les votes de leurs députés lors des scrutins que nous avons vérifiés (${QUESTIONS.filter(q=>q.votes).length} propositions). Reconquête n'a pas de députés. <button class="btn ghost small" id="to-wide" style="min-height:32px;padding:4px 10px">Passer au mode élargi</button></p>`:`<p class="notice small"><b>Mode élargi :</b> inclut nos synthèses des programmes et des valeurs, qui ne sont pas sourcées position par position. <button class="btn ghost small" id="to-strict" style="min-height:32px;padding:4px 10px">Revenir aux faits vérifiés</button></p>`)+
+  box.innerHTML=(S.strict?`<p class="notice small"><b>Informations vérifiées une à une :</b> pour les partis, seul le levier « votes des députés » dispose aujourd'hui d'informations vérifiées (${QUESTIONS.filter(q=>q.votes).length} propositions). Un parti sans député, comme Reconquête, ne peut pas encore être classé : il ne l'est pas par défaut, sans pénalité. <button class="btn ghost small" id="to-wide" style="min-height:32px;padding:4px 10px">Ajouter nos synthèses</button></p>`:`<p class="notice small"><b>Avec nos synthèses :</b> inclut nos lectures des programmes des partis (levier 1) et de leur historique (levier 3), qui ne sont pas sourcées position par position. <button class="btn ghost small" id="to-strict" style="min-height:32px;padding:4px 10px">Revenir aux informations vérifiées</button></p>`)+
   T.map((r,i)=>{const ag=agreements(qid=>S.strict?(Q[qid].votes?Q[qid].votes[r.p.id]:null):Q[qid].prog[r.p.id]);const pc=promiseCounts(r.p.id);
     const pcTxt=pc?pc+" promesse"+(pc>1?"s":"")+" écrite"+(pc>1?"s":"")+" suivie"+(pc>1?"s":"")+" dans ses votes":"";
     return `<details class="prow" data-id="${r.p.id}" ${open.has(r.p.id)?"open":""}><summary><span class="rank">${r.total==null?"—":i+1}</span><span class="pname"><span class="dot" style="background:${r.p.c}"></span><span style="min-width:0"><b>${esc(r.p.name)}</b><small>${pcTxt||esc(r.p.family)}</small></span></span>
       <span class="bar" aria-hidden="true"><span style="width:${(r.total||0)*100}%;background:${r.p.c}"></span></span><span class="pct">${pct(r.total)}</span><span class="chev" aria-hidden="true">›</span></summary>
       <div class="pdetail"><div class="subscores">
-        <div><span class="small muted">Votes vérifiés</span><span class="mono">${pct(r.votes)}</span><span class="small muted">${r.votes==null?(r.p.id==="REC"?"pas de députés":"pas assez de scrutins parmi vos réponses"):r.nv+" scrutins"}</span></div>
-        <div><span class="small muted">Programme (synthèse)</span><span class="mono">${pct(r.prog)}</span><span class="small muted">${S.strict?"non compté en mode faits":"sur "+r.n+" propositions"}</span></div>
-        <div><span class="small muted">Valeurs (repères)</span><span class="mono">${pct(r.vals)}</span><span class="small muted">${S.strict?"non comptées en mode faits":"interprétation"}</span></div>
+        <div><span class="small muted">2. Votes des députés</span><span class="mono">${pct(r.votes)}</span><span class="small muted">${r.votes==null?(r.p.id==="REC"?"pas de députés":"pas assez de scrutins parmi vos réponses"):r.nv+" scrutins"}</span></div>
+        <div><span class="small muted">1. Engagements (synthèse)</span><span class="mono">${S.strict?"—":pct(r.prog)}</span><span class="small muted">${S.strict?"pas encore vérifiés une à une":"sur "+r.n+" propositions"}</span></div>
+        <div><span class="small muted">3. Historique (repères)</span><span class="mono">${S.strict?"—":pct(r.vals)}</span><span class="small muted">${S.strict?"non compté (informations vérifiées seulement)":"interprétation"}</span></div>
         <div><span class="small muted">Promesses vérifiées</span><span class="mono">${pc}</span><span class="small muted">reliées à ses votes</span></div></div>
       ${!S.strict&&r.prog!=null&&r.votes!=null&&Math.abs(r.prog-r.votes)>=0.12?`<p class="notice small">Écart entre programme (${pct(r.prog)}) et votes (${pct(r.votes)}) : ${r.votes>r.prog?"ce parti vote plus souvent comme vous qu'il ne le promet":"ce parti promet des choses proches de vos idées, mais vote moins souvent comme vous"}.</p>`:""}
       ${agreeHTML(ag)}
@@ -1590,19 +1704,31 @@ function drawRanking(){
   const ts=$("#to-strict");if(ts)ts.onclick=()=>{S.strict=true;save();renderResultats();};
 }
 /* ---------------- candidats ---------------- */
+const PROG_LABELS={"officiel":["Programme complet officiel","good"],"partiel":["Programme partiel (volets)","blue"],"déclarations":["Prises de parole seulement","warn"],"non vérifié":["Document non encore vérifié",""],"non publié":["Aucun programme publié",""]};
+const progLabel=p=>PROG_LABELS[p]||[p,""];
+function agr(u,p){const d=Math.abs(u-p);return d===0?["++","c2","Même avis que vous"]:d<=1?["+","c1","Avis proche du vôtre"]:d<3?["−","cm1","Avis éloigné du vôtre"]:["−−","cm2","Avis opposé au vôtre"];}
 function renderCandidats(){
   const v=$("#v-candidats");
-  const pc={"officiel":"good","partiel":"blue","déclarations":"blue","non vérifié":"warn","non publié":""};
+  const fullDone=S.mode==="full"&&!!S.done&&!S.example;
   const sorted=[...CANDIDATES].sort((a,b)=>Object.keys(b.o).length-Object.keys(a.o).length);
-  v.innerHTML=`${pageHead("Accueil › Candidats 2027","Les candidats à la présidentielle 2027","Candidats déclarés à fin novembre 2026, y compris ceux dont le mouvement n'a pas de député. La liste officielle ne sera connue qu'après la collecte des 500 parrainages, en mars 2027.")}
-  <div class="notice red"><b>Programme complet ou partiel ?</b> Beaucoup de candidats publient leur programme par morceaux (« volets »). Pour chacun, la rubrique « Ce qui a été publié » indique exactement ce qui existe à ce jour, avec la date et la source. Un candidat n'est comparé que sur ce qu'il a réellement publié ou déclaré.</div>
+  v.innerHTML=`${pageHead("Accueil › Candidats 2027","Les candidats à la présidentielle 2027","Candidats déclarés au "+DATA_DATE+", y compris ceux dont le mouvement n'a pas de député. La liste officielle ne sera connue qu'après la collecte des 500 parrainages, en mars 2027.")}
+  <div class="notice red"><b>Trois statuts bien distincts.</b> Un candidat n'est comparé que sur ce qu'il a réellement publié ou déclaré ; la rubrique « Ce qui a été publié » indique la date et la source de chaque document.
+    <ul class="status-legend small">
+      <li><span class="chip good">Programme complet officiel</span><span>Le candidat ou son mouvement a publié un programme présenté comme complet.</span></li>
+      <li><span class="chip blue">Programme partiel (volets)</span><span>Seules certaines parties sont publiées (un thème, un livret, un premier volume) ; le reste est annoncé ou attendu.</span></li>
+      <li><span class="chip warn">Prises de parole seulement</span><span>Aucun programme écrit : uniquement des propositions ou positions exprimées dans les médias par le candidat ou les cadres de son mouvement.</span></li>
+    </ul>
+    <p class="small" style="margin-top:8px"><b>Contradictions, démentis, discordances :</b> quand une même mesure est annoncée puis contredite, démentie ou nettement modifiée à court terme, les deux versions sont rapportées dans la fiche, et la position n'est plus comptée dans vos résultats tant qu'elle n'est pas clarifiée.</p></div>
   <div class="notice"><b>Notre règle :</b> la comparaison utilise les mesures de leur programme et leurs prises de parole publiques, rapportées par LCP, Public Sénat, les documents publiés par les candidats, ou par au moins deux grands médias nationaux dont les comptes rendus concordent. Nous ne déduisons rien de l'étiquette d'un candidat. Une position n'est comptée que si elle correspond directement à une proposition du test ; les autres annonces sont affichées pour information.
-  <div class="row" style="margin-top:8px;gap:6px"><span class="chip good">officiel</span> programme publié <span class="chip blue">partiel</span> une partie publiée <span class="chip blue">déclarations</span> prises de parole publiques <span class="chip warn">non vérifié</span> <span class="chip">non publié</span></div></div>
+</div>
+  ${fullDone?`<p class="notice small"><b>Votre accord avec chaque position</b>, d'après vos réponses au test complet : <span class="cell c2">++</span> même avis · <span class="cell c1">+</span> avis proche · <span class="cell cm1">−</span> avis éloigné · <span class="cell cm2">−−</span> avis opposé. Aucun signe : vous n'avez pas répondu à cette proposition.</p>`:`<p class="notice small">Faites le <a href="#test">test en version complète</a> pour voir, à côté de chaque position, si elle correspond à vos réponses (de ++ à −−).</p>`}
   <div class="cards">${sorted.map(c=>{const n=Object.keys(c.o).length;
     return `<article class="card"><div class="card-head"><span class="sig" style="background:${c.color}">${esc(c.name.split(" ").map(w=>w[0]).join("").slice(0,3))}</span><div style="min-width:0"><h3>${esc(c.name)}</h3><span class="small muted">${esc(c.mv)}</span></div></div>
-    <div class="card-body"><dl class="kv"><dt>Statut</dt><dd>${esc(c.status)}</dd><dt>Programme</dt><dd><span class="chip ${pc[c.prog]}">${esc(c.prog)}</span> ${esc(c.progDoc)}</dd></dl>
+    <div class="card-body"><dl class="kv"><dt>Statut</dt><dd>${esc(c.status)}</dd><dt>Programme</dt><dd><span class="chip ${progLabel(c.prog)[1]}">${progLabel(c.prog)[0]}</span> ${esc(c.progDoc)}</dd><dt>Députés</dt><dd>${CAND_PARTY[c.id]?(hasDeputies(CAND_PARTY[c.id])?"Votes des députés "+esc(P[CAND_PARTY[c.id]].name)+" (levier 2)":esc(P[CAND_PARTY[c.id]].name)+" : pas de député"):"Pas de groupe de son parti à l'Assemblée"}</dd></dl>
       <div><b class="small">Ce qui a été publié</b>${c.volets&&c.volets.length?`<ul class="small">${c.volets.map(x=>`<li>${esc(x.t)} <span class="muted">— ${esc(x.d)} (${esc(x.s)})</span></li>`).join("")}</ul>`:`<p class="small muted">Aucun programme ni volet de programme publié, à notre connaissance au ${DATA_DATE}.</p>`}</div>
-      ${n?`<div><b class="small">Positions prises en compte (${n})</b><div class="pos-list">${Object.entries(c.o).map(([k,[val,txt,kind]])=>`<div><span><b>${esc(txt)}</b> <span class="chip ${kind==="programme"?"good":"blue"}" style="font-size:.7rem">${kind==="programme"?"programme":"prise de parole"}</span><br><span class="muted">Proposition : ${esc(Q[k].text)}</span></span><span class="cell ${cellClass(val)}" title="${posLabel(val)}">${cellSym(val)}</span></div>`).join("")}</div></div>`:`<p class="small muted">Aucune mesure de programme officiel prise en compte pour l'instant.</p>`}
+      ${n?`<div><b class="small">Positions prises en compte (${n})</b><div class="pos-list">${Object.entries(c.o).map(([k,[val,txt,kind]])=>{const ua=S.answers[k];const uv=ua&&typeof ua.v==="number"?ua.v:null;const g=fullDone&&uv!=null&&!contraFor(c,k)?agr(uv,val):null;
+        return `<div><span><b>${esc(txt)}</b> <span class="chip ${kind==="programme"?"good":"blue"}" style="font-size:.7rem">${kind==="programme"?"programme":"prise de parole"}</span>${contraFor(c,k)?` <span class="chip warn" style="font-size:.7rem">contradiction relevée : non comptée</span>`:""}<br><span class="muted">Proposition : ${esc(Q[k].text)} — position : ${posLabel(val).toLowerCase()}</span></span>${g?`<span class="cell ${g[1]}" title="${g[2]}" aria-label="${g[2]}">${g[0]}</span>`:"<span></span>"}</div>`;}).join("")}</div></div>`:`<p class="small muted">Aucune mesure de programme officiel prise en compte pour l'instant.</p>`}
+      <div><b class="small">Contradictions, démentis, discordances</b>${(c.contra||[]).length?`<ul class="small">${c.contra.map(x=>`<li>${esc(x.t)} <span class="muted">— ${esc(x.d)} (${esc(x.s)})</span>${x.q?` <span class="chip warn" style="font-size:.7rem">non comptée</span>`:""}</li>`).join("")}</ul>`:`<p class="small muted">Aucune relevée à ce jour.</p>`}</div>
       ${c.ann.length?`<div><b class="small">Annonces publiques (non comptées)</b><ul class="small">${c.ann.map(k=>`<li>${esc(k)}</li>`).join("")}</ul></div>`:""}
       <p class="src">Sources : ${esc(c.src)}</p></div></article>`;}).join("")}</div>
   <div class="box alt"><h3>Autres candidatures</h3><p class="muted small" style="margin-top:6px">${esc(OTHER_CANDIDATES)}</p></div>`;
@@ -1698,7 +1824,7 @@ function renderFrance(){
     <div><b>Mars 2026</b>Élections municipales.</div>
     <div><b>Juil. 2026</b>Marine Le Pen condamnée en appel mais éligible. Lois sur l'aide à mourir et sur la hausse du budget militaire.</div>
     <div><b>Sept.-nov. 2026</b>Forte hausse des prix de l'énergie (INSEE). Primaire de la gauche sociale-démocrate (11 octobre). Rejet de la partie recettes du budget 2027, sans aucune voix pour (4 novembre). Condamnation en appel de Nicolas Sarkozy (30 novembre). Accord entre Les Écologistes et LFI pour soutenir Jean-Luc Mélenchon (30 novembre).</div>
-    <div><b>18 avril 2027</b>Premier tour de l'élection présidentielle (second tour le 2 mai).</div>
+    <div><b>Avril 2027</b>Élection présidentielle (dates fixées par décret).</div>
   </div></section>`;
   v.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{frTab=b.dataset.tab;renderFrance();});
 }
@@ -1715,9 +1841,24 @@ function renderLexique(){
 function renderMethode(){
   $("#v-methode").innerHTML=`${pageHead("Accueil › Méthode","Comment fonctionne la Boussole","Nous préférons expliquer nos choix plutôt que de demander une confiance aveugle.")}
   <div class="prose">
-    <h2>Deux modes de comparaison</h2>
-    <p><b>Faits vérifiés (par défaut).</b> Les partis sont comparés uniquement sur les votes de leurs députés lors de scrutins publics que nous avons vérifiés. Les candidats sont comparés uniquement sur les mesures écrites dans leur programme officiel publié. Rien n'est déduit.</p>
-    <p><b>Mode élargi (au choix).</b> Il ajoute nos synthèses des programmes des partis et leurs repères de valeurs historiques. Plus complet, il repose en partie sur notre lecture : il est signalé comme tel.</p>
+    <h2>Une application en phase de test</h2>
+    <p>La Boussole Citoyenne est en phase de test et de rigorisation scientifique. Les explications des propositions sont vérifiées une à une et seront réécrites pour être comprises de tous, y compris des personnes peu habituées aux chiffres et au vocabulaire politique. Le partage public sera ouvert à la fin de cette phase.</p>
+    <h2>Notre rôle : dépositaire, pas commentateur</h2>
+    <p>La Boussole se veut le simple dépositaire de la vie politique française : elle rassemble et rapporte, elle ne commente pas et ne donne aucune consigne de vote. Chaque information affichée doit être :</p>
+    <ul>
+      <li><b>sourcée officiellement</b> : textes de l'État et des institutions publiques (Assemblée nationale, Sénat, Conseil constitutionnel, juridictions, INSEE, Cour des comptes…), chaînes parlementaires LCP et Public Sénat, et documents publiés par les candidats eux-mêmes pour leurs propres positions ;</li>
+      <li><b>vérifiable</b> : chaque information renvoie au document d'origine ;</li>
+      <li><b>croisée</b> : une prise de parole à la télévision, à la radio ou dans la presse n'est retenue que si elle est rapportée par LCP, Public Sénat, ou par au moins deux grands médias nationaux dont les comptes rendus concordent ; si les sources se contredisent, rien n'est publié ;</li>
+      <li><b>factuelle et neutre</b> : nous rapportons ce qui a été écrit, dit ou voté, sans raccourci d'interprétation ni qualificatif, avec les mêmes règles pour tous ;</li>
+      <li><b>crédible</b> : les effets possibles d'une mesure ne sont cités que s'ils sont établis par des études publiques ou scientifiques vérifiées dans leur texte original, avec leur niveau de preuve.</li>
+    </ul>
+    <p>Ce qui ne respecte pas encore ces règles n'est pas affiché, ou est clairement signalé comme une synthèse en attendant d'être remplacé par des informations vérifiées une à une.</p>
+    <h2>Les trois leviers qui vous rapprochent d'un candidat ou d'un parti</h2>
+    <p><b>1. Ses engagements officiels</b> : programme complet, volets publiés, engagements et déclarations publiques vérifiés. <b>2. Les votes de ses députés</b> à l'Assemblée nationale, relevés scrutin par scrutin. <b>3. Son historique</b> : orientations défendues dans la durée, promesses passées et votes qui ont suivi.</p>
+    <p>Vous indiquez l'intérêt que vous portez à chacun : il fixe son poids dans le calcul. Un levier pour lequel aucune information n'existe, par exemple les votes d'un parti sans député, n'est pas compté : il ne pénalise ni n'avantage. Pour un candidat, le levier « votes » porte sur les députés de son parti, lorsque ce rattachement est établi et que ce parti a des députés.</p>
+    <p><b>Informations vérifiées une à une (par défaut).</b> Les partis sont comparés sur les votes de leurs députés ; les candidats sur leurs engagements officiels et sur les votes des députés de leur parti. <b>Avec nos synthèses (au choix).</b> Ajoute nos lectures simplifiées des programmes des partis et de leurs valeurs historiques, signalées comme telles.</p>
+    <h2>Contradictions, démentis et discordances</h2>
+    <p>Notre veille couvre les prises de position des candidats de janvier 2026 jusqu'au premier tour (le relevé rétrospectif est en cours). Quand un candidat ou son mouvement annonce une mesure puis la contredit, la dément ou la modifie nettement à court terme, les deux versions sont rapportées dans sa fiche avec leurs sources, et la position n'est plus comptée dans vos résultats tant qu'un document officiel ne l'a pas clarifiée.</p>
     <h2>Notre exigence scientifique</h2>
     <p><b>Chaque affirmation affichée renvoie à une source vérifiée dans le document d'origine</b>, avec un lien. Une explication qui ne repose pas encore sur des sources vérifiées n'est pas affichée : la mention « en cours de vérification scientifique » apparaît à la place.</p>
     <p><b>Nous indiquons le niveau de preuve de chaque affirmation</b> : mesure officielle (statistique publique), projection (modèle d'un organisme public, qui dépend de ses hypothèses), synthèse de la littérature scientifique, étude empirique particulière, ou avis d'une instance d'expertise publique.</p>
@@ -1729,13 +1870,13 @@ function renderMethode(){
     <h2>Les votes</h2>
     <p>Les votes sont relevés, groupe par groupe, sur les pages officielles des scrutins publics de l'Assemblée nationale. Ils servent au calcul pour ${QUESTIONS.filter(q=>q.votes).length} propositions, uniquement quand l'objet du scrutin correspond directement à la proposition. La position d'un groupe est calculée à partir de ses votes pour, contre et abstentions ; un groupe qui n'a pas voté n'est pas compté. Voir <a href="#votes">Votes</a>.</p>
     <h2>Le calcul</h2>
-    <p>Pour chaque réponse, la proximité vaut 100 % si vous avez la même position, 0 % si vous êtes à l'opposé. Une proposition pèse plus si vous l'avez marquée comme très importante, et selon le niveau de préoccupation donné à son thème (de ×0,5 pour « secondaire » à ×2 pour « urgent »).</p>
+    <p>Pour chaque réponse, la proximité vaut 100 % si vous avez la même position, 0 % si vous êtes à l'opposé. Une proposition compte double si vous l'avez marquée comme très importante, et pèse selon le niveau de préoccupation donné à son thème (de ×0,5 pour « secondaire » à ×2 pour « urgent »). Les leviers sont ensuite combinés selon l'intérêt que vous leur portez.</p>
     <h2>Une vision d'ensemble</h2>
     <p>Chaque sujet est présenté sous quatre angles : les cinq prochaines années, le long terme, les territoires et le contexte mondial. Les arbitrages signalent les combinaisons de réponses qui posent un problème de financement ou de cohérence, sans juger.</p>
     <h2>L'intégrité</h2>
     <p>Elle repose d'abord sur les promesses écrites et les votes qui ont suivi. Les évolutions de position sont rapportées avec la raison avancée, sans être comptées comme négatives. Les décisions de justice sont affichées avec leur statut exact et ne modifient jamais le calcul.</p>
     <h2>Mise à jour</h2>
-    <p>Une vérification est programmée chaque semaine : nouveaux programmes officiels, nouveaux scrutins, chiffres de l'INSEE, décisions de justice. Les données affichées sont arrêtées à la date indiquée en bas de page.</p>
+    <p>Une vérification est programmée deux fois par semaine, le lundi et le jeudi : programmes et volets des candidats, contradictions, nouveaux scrutins, explications scientifiques des propositions, chiffres de l'INSEE, décisions de justice. Dernière mise à jour : <span class="data-date"></span>.</p>
     <h2>Nos limites</h2>
     <p>Toute simplification est discutable. Si vous repérez une erreur, la source indiquée fait foi.</p>
     <h2>Mentions légales</h2>
@@ -1749,6 +1890,7 @@ function renderMethode(){
 }
 const RENDER={accueil:renderAccueil,test:renderTest,resultats:renderResultats,candidats:renderCandidats,partis:renderPartis,integrite:renderIntegrite,votes:renderVotes,france:renderFrance,lexique:renderLexique,methode:renderMethode};
 buildNav();route();
+document.querySelectorAll(".data-date").forEach(e=>e.textContent=DATA_DATE);
 </script>
 <script>
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
