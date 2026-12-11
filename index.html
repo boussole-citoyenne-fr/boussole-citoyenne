@@ -403,17 +403,17 @@ table.gvote th:first-child,table.gvote td:first-child{text-align:left}
 "use strict";
 const PARTIES = [
  {id:"LFI",name:"La France insoumise",short:"LFI",c:"#cc2f52",family:"Gauche radicale",founded:"2016",leader:"Jean-Luc Mélenchon (fondateur), Manuel Bompard (coordinateur)",seats:"70 députés (nov. 2026)",
-  cand:"Pas de candidature confirmée dans nos sources ; Jean-Luc Mélenchon est testé dans les sondages.",
+  cand:"Jean-Luc Mélenchon (déclaré). Le 30 novembre 2026, Les Écologistes ont annoncé un accord pour soutenir sa candidature, soumis au vote de leurs adhérents (10-13 décembre).",
   hist:"Créée en 2016 autour de Jean-Luc Mélenchon, ancien ministre socialiste, après le Parti de gauche (2009). Elle se veut une force de rupture avec le libéralisme économique et la Ve République. Pilier du Nouveau Front populaire en 2024, elle n'a pas participé à la primaire de la gauche sociale-démocrate de 2026.",
   ideas:["Partage des richesses et hausse des salaires","Planification écologique","VIe République et démocratie directe"],
   vals:{A:-2,B:2,C:-1,D:-1.5,E:-2,F:-2}},
  {id:"PCF",name:"Parti communiste français",short:"PCF",c:"#a5221f",family:"Gauche communiste",founded:"1920",leader:"Fabien Roussel (secrétaire national)",seats:"17 députés (groupe GDR, avec des élus ultramarins)",
-  cand:"Pas de candidature confirmée dans nos sources.",
+  cand:"Fabien Roussel (déclaré).",
   hist:"Né au congrès de Tours en 1920, il fut le premier parti de France après 1945 et a participé à plusieurs gouvernements (1945, 1981, 1997). Défense du monde du travail, des services publics et de l'industrie, y compris nucléaire.",
   ideas:["Salaires, services publics, industrie","Nucléaire et souveraineté énergétique","Critique de l'Union européenne libérale"],
   vals:{A:-2,B:1,C:-2,D:0,E:-1,F:-1}},
  {id:"ECO",name:"Les Écologistes",short:"ÉCO",c:"#2f9a4e",family:"Écologie politique",founded:"1984 (Les Verts), 2010 (EELV)",leader:"Marine Tondelier (secrétaire nationale)",seats:"39 députés (nov. 2026)",
-  cand:"Marine Tondelier, désignée par Les Écologistes (décembre 2025).",
+  cand:"Marine Tondelier, désignée par Les Écologistes (décembre 2025). Le 30 novembre 2026, le parti a annoncé un accord pour soutenir Jean-Luc Mélenchon, soumis au vote de ses adhérents (10-13 décembre).",
   hist:"Héritiers des Verts (1984) puis d'EELV (2010), renommés Les Écologistes en 2023. Ils placent le climat et la biodiversité au centre, avec un engagement européen fort et une défense des libertés.",
   ideas:["Transition écologique rapide","Europe fédérale","Justice sociale et fiscale"],
   vals:{A:-1.5,B:2,C:2,D:-2,E:-2,F:-1}},
@@ -1093,7 +1093,8 @@ const CHANGELOG=[
   "Deux valeurs précisées : « Place de la France dans l'Union européenne » et « Fonctionnement des territoires nationaux ».",
   "L'application peut être installée depuis l'accueil.",
   "Les 14 préoccupations comptent désormais chacune 5 propositions, et 7 propositions nouvelles couvrent des sujets absents : pensions, grand âge et handicap, vie chère outre-mer, services publics ruraux, allocations familiales, alimentation et importations agricoles. Leurs explications et les positions des partis sont en cours de vérification.",
-  "Les synthèses non sourcées des programmes et des valeurs des partis sont retirées : seules les informations vérifiées une à une sont affichées et comptées."]},
+  "Les synthèses non sourcées des programmes et des valeurs des partis sont retirées : seules les informations vérifiées une à une sont affichées et comptées.",
+  "Page « La France » : deux graphiques officiels de l'INSEE, le chômage depuis 1975 et la dette publique depuis 1995."]},
  {d:"10 décembre 2026",items:["Nouvelles explications sourcées : chômage, hôpital, Union européenne, sortie de l'UE, soutien à l'Ukraine.","Trois nouveaux scrutins sur l'assurance chômage."]}
 ];
 const OTHER_CANDIDATES = "LCP recense d'autres candidatures annoncées, dont celles de Jean Lassalle, Francis Lalanne, Selma Labib et Mira Markovic. Seule la liste officielle du Conseil constitutionnel, publiée après la collecte des 500 parrainages (mars 2027), fera foi.";
@@ -1800,20 +1801,30 @@ function renderVotes(){
 }
 
 /* ---------------- France ---------------- */
+/* Séries longues officielles de l'INSEE (relevées le 11 déc. 2026 sur insee.fr), trimestrielles. */
+const INSEE_SERIES={
+ chom:{id:"001688527",t:"Taux de chômage au sens du BIT, France hors Mayotte, données corrigées des variations saisonnières",u:"%",start:[1975,1],maj:"10 nov. 2026",v:[3.2,3.5,3.8,3.9,4,4,3.9,4,4.2,4.5,4.7,4.6,4.5,4.5,4.8,5,5.1,5.2,5.3,5.4,5.5,5.5,5.6,5.8,6.2,6.5,6.8,6.9,7,7.1,7.2,7.3,7.3,7.3,7.5,7.8,8.2,8.6,8.8,9,9.1,9.1,9.1,9.1,9,9.1,9.1,9.2,9.3,9.3,9.2,9.1,9,8.9,8.9,8.7,8.4,8.3,8.1,8.1,8.1,8,8,8,7.9,8.1,8.3,8.5,8.7,8.9,9.1,9.3,9.6,9.9,10.2,10.5,10.7,10.7,10.6,10.4,10.2,9.9,9.8,9.9,10.2,10.5,10.5,10.6,10.7,10.7,10.6,10.5,10.3,10.2,10.1,10.2,10.2,10.2,9.9,9.5,9.1,8.7,8.4,8,7.8,7.7,7.7,7.8,7.8,7.9,7.9,7.9,8.4,8.5,8.4,8.8,9,8.8,8.8,8.9,8.6,8.8,9,9.1,9.2,9,8.9,8.4,8.5,8.1,8,7.5,7.2,7.3,7.4,7.8,8.6,9.2,9.2,9.6,9.3,9.3,9.2,9.2,9.1,9.1,9.2,9.4,9.4,9.7,9.8,10.2,10.3,10.4,10.3,10.1,10.1,10.2,10.3,10.5,10.3,10.5,10.4,10.2,10.2,10,9.9,10,9.6,9.5,9.5,9,9.3,9.1,8.9,8.8,8.7,8.4,8.3,8.2,7.9,7.1,9,8.1,8.2,7.9,7.9,7.4,7.4,7.4,7.2,7.2,7.1,7.2,7.4,7.6,7.5,7.3,7.4,7.3,7.4,7.5,7.7,7.9,8.1,8.3,8.2]},
+ dette:{id:"010777608",t:"Dette publique au sens de Maastricht, en % du PIB (comptes nationaux trimestriels, base 2020)",u:"% du PIB",start:[1995,4],maj:"29 sept. 2026",v:[57.8,58.6,59.3,60,60.6,60.8,63,63,62,61.2,61.3,62.6,62.1,62.3,61.8,62.1,61.4,60.5,60.4,59.8,59.7,58.7,59.6,59.7,59.3,59.6,60.9,60.7,61.3,62.7,64.9,65.4,65.4,65.9,67.3,67,66.9,67.8,68.2,67.9,68.2,68.1,67,66.9,65.4,66.5,67.4,66.8,65.5,66.8,67.3,67.8,69.8,74.7,79.8,82.5,84.1,85.9,88.3,86.4,86.3,87.7,89.2,88.4,88.7,91.2,92.6,91.3,91.7,93.3,94.8,94,94.6,96.1,96.7,96.5,96.2,98,98.2,97.7,97,98.9,99.9,99.2,98.1,100.8,101.2,100.2,98.8,99.1,99.2,99.4,98.5,99.3,99,99.9,98.2,101.2,113,115.2,114.9,117.8,114.6,115.6,112.8,114.5,113.1,113.3,111.4,112.1,111.2,110.8,109.5,110,111.6,113.1,112.6,113.4,115.2,117,115.7,117.5,119]}
+};
+const seriesPts=s=>s.v.map((y,i)=>[s.start[0]+(s.start[1]-1+i)/4,y]);
+const qLabel=(s,i)=>{const k=s.start[1]-1+i;return (k%4+1)+(k%4===0?"er":"e")+" trimestre "+(s.start[0]+Math.floor(k/4));};
 const FR_VERIFIED=["Électricité bas carbone","Exportations d'électricité","Déficit en baisse","Dette publique","Chômage en hausse","Retour de l'inflation","Pauvreté","Instabilité politique","Accès aux soins","Natalité","Présidentielle","Budget 2027","Retraites","Défense"];
-function lineChart(data,{yMin,yMax,yStep,lastLabel,color}){
+function lineChart(data,{yMin,yMax,yStep,lastLabel,color,label}){
   const W=520,H=220,ml=40,mr=16,mt=16,mb=28;const x0=data[0][0],x1=data[data.length-1][0];
   const X=x=>ml+(x-x0)/(x1-x0)*(W-ml-mr),Y=y=>mt+(1-(y-yMin)/(yMax-yMin))*(H-mt-mb);let g="";
   for(let y=yMin;y<=yMax+1e-9;y+=yStep)g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(y)}" y2="${Y(y)}" stroke="#d9dce3"/><text x="${ml-6}" y="${Y(y)+4}" text-anchor="end">${y}</text>`;
-  [x0,Math.round((x0+x1)/2),Math.floor(x1)].forEach(yr=>g+=`<text x="${X(yr)}" y="${H-8}" text-anchor="middle">${yr}</text>`);
+  [Math.ceil(x0),Math.round((x0+x1)/2),Math.floor(x1)].forEach(yr=>g+=`<text x="${X(yr)}" y="${H-8}" text-anchor="middle">${yr}</text>`);
   const pts=data.map(d=>`${X(d[0]).toFixed(1)},${Y(d[1]).toFixed(1)}`).join(" ");const last=data[data.length-1];
-  return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}<polygon points="${X(x0)},${Y(yMin)} ${pts} ${X(x1)},${Y(yMin)}" fill="${color}" opacity=".1"/><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/>${data.map(d=>`<circle cx="${X(d[0])}" cy="${Y(d[1])}" r="2.5" fill="${color}"/>`).join("")}<circle cx="${X(last[0])}" cy="${Y(last[1])}" r="5" fill="${color}"/><text x="${X(last[0])-8}" y="${Y(last[1])-10}" text-anchor="end" style="fill:#151a2d;font-weight:600">${lastLabel}</text></svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img"${label?` aria-label="${esc(label)}"`:""}>${g}<polygon points="${X(x0)},${Y(yMin)} ${pts} ${X(x1)},${Y(yMin)}" fill="${color}" opacity=".1"/><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/>${data.length<=40?data.map(d=>`<circle cx="${X(d[0])}" cy="${Y(d[1])}" r="2.5" fill="${color}"/>`).join(""):""}<circle cx="${X(last[0])}" cy="${Y(last[1])}" r="5" fill="${color}"/><text x="${X(last[0])-8}" y="${Y(last[1])-10}" text-anchor="end" style="fill:#151a2d;font-weight:600">${lastLabel}</text></svg>`;
 }
 let frTab="bad";
 function renderFrance(){
   const v=$("#v-france");const tabs=[["good","Ce qui va bien"],["bad","Ce qui ne va pas"],["next","Ce qui nous attend"]];
   v.innerHTML=`${pageHead("Accueil › La France","Où en est le pays ?","Des forces réelles, des difficultés sérieuses et des défis qui arrivent. Données disponibles fin novembre 2026 ; chaque chiffre indique sa source.")}
-  <p class="small muted">Les graphiques de séries longues (dette, chômage) seront rétablis à partir des séries officielles de l'INSEE.</p>
+  <section style="display:grid;gap:12px"><h2>Deux séries longues de l'INSEE</h2>
+  <div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">${[["chom","Le chômage depuis 1975","#b3261e",0,12,2,"%"],["dette","La dette publique depuis 1995","#1e3a8a",0,120,20," %"]].map(([k,t,col,y0,y1,st,suf])=>{const s=INSEE_SERIES[k],n=s.v.length,last=s.v[n-1];
+    return `<figure class="chart" style="margin:0"><h3>${t}</h3>${lineChart(seriesPts(s),{yMin:y0,yMax:y1,yStep:st,color:col,lastLabel:String(last).replace(".",",")+suf,label:s.t})}
+    <figcaption class="small">${esc(s.t)}. Dernier point : <b>${String(last).replace(".",",")} ${esc(s.u)}</b> au ${qLabel(s,n-1)}.<span class="src" style="display:block">Source : INSEE, série n° ${s.id}, mise à jour du ${s.maj} · <a href="https://www.insee.fr/fr/statistiques/serie/${s.id}" target="_blank" rel="noopener">voir la série officielle</a></span></figcaption></figure>`;}).join("")}</div></section>
   <div class="fr-tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${frTab===k}" data-tab="${k}">${l}</button>`).join("")}</div>
   <div class="ind-grid" role="tabpanel">${FRANCE[frTab].filter(([t])=>FR_VERIFIED.includes(t)).map(([t,big,txt,src])=>`<div class="ind ${frTab}"><h3>${esc(t)}</h3><span class="big">${esc(big)}</span><p>${linkTerms(txt)}</p><span class="src">Source : ${esc(src)}</span></div>`).join("")}</div>
   <section class="box" style="display:grid;gap:16px"><h2>Les dates qui ont façonné la situation</h2><div class="timeline">
