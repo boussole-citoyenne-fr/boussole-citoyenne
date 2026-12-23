@@ -104,6 +104,18 @@ main{max-width:1140px;margin:0 auto;padding-block:32px 72px;padding-left:var(--g
 .btn.ghost:hover{background:var(--bg-alt);color:var(--ink)}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.quick:not(:has(#install-btn:not([hidden]))){grid-template-columns:minmax(0,1fr)}
+.tile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;align-content:center;text-align:left;font:inherit;color:var(--ink);background:var(--blue-soft);border:2px solid var(--blue);border-radius:var(--r);padding:14px 16px;cursor:pointer}
+.tile[hidden]{display:none}
+.tile:hover{border-color:var(--blue-2)}
+.tile.solid{background:var(--blue);color:#fff}
+.tile.solid:hover{background:var(--blue-2)}
+.tile svg{width:28px;height:28px;grid-row:1/3}
+.tile b{font-size:1.05rem;line-height:1.25}
+.tile span{font-size:.88rem;line-height:1.35}
+.tile:disabled{background:var(--bg);color:var(--ink);cursor:default;opacity:1}
+@media(max-width:560px){.tile{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:12px 10px}.tile svg{grid-row:auto}}
 .box{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:22px}
 .box.alt{background:var(--bg-alt);border-color:transparent}
 .box.tint{background:var(--tint);border-color:transparent}
@@ -1113,7 +1125,72 @@ const REFS = {
  bingley2014:{a:"P. Bingley, P. Lundborg et S. V. Lyk-Jensen (IZA DP n° 8057)",t:"Opportunity Cost and the Incidence of a Draft Lottery (en anglais)",d:"mars 2014",u:"https://docs.iza.org/dp8057.pdf"},
  agersnap2020:{a:"O. Agersnap, A. Jensen et H. Kleven (American Economic Review: Insights)",t:"The Welfare Magnet Hypothesis: Evidence from an Immigrant Welfare Scheme in Denmark (en anglais)",d:"2020",u:"https://econpapers.repec.org/article/aeaaerins/v_3a2_3ay_3a2020_3ai_3a4_3ap_3a527-42.htm"},
  pichler2011:{a:"S. Pichler et D. Römer (université de Heidelberg, document de travail n° 519)",t:"Juvenile Law and Recidivism in Germany – New Evidence from the Old Continent (en anglais)",d:"2011",u:"https://ideas.repec.org/p/awi/wpaper/0519.html"},
- huttunen2014:{a:"K. Huttunen, S. P. Kerr et V. Mälkönen (IZA DP n° 8403)",t:"The Effect of Rehabilitative Punishments on Juvenile Crime and Labor Market Outcomes (en anglais)",d:"août 2014",u:"https://docs.iza.org/dp8403.pdf"}
+ huttunen2014:{a:"K. Huttunen, S. P. Kerr et V. Mälkönen (IZA DP n° 8403)",t:"The Effect of Rehabilitative Punishments on Juvenile Crime and Labor Market Outcomes (en anglais)",d:"août 2014",u:"https://docs.iza.org/dp8403.pdf"},
+ piza2019:{a:"E. Piza, B. Welsh, D. Farrington et A. Thomas (présentation du ministère américain de la Justice)",t:"CCTV Surveillance for Crime Prevention: A 40-Year Systematic Review With Meta-Analysis (en anglais)",d:"2019",u:"https://www.ojp.gov/ncjrs/virtual-library/abstracts/cctv-surveillance-crime-prevention-40-year-systematic-review-meta"},
+ orrenius2001:{a:"P. Orrenius et M. Zavodny (Banque fédérale de réserve de Dallas, document de travail n° 0103)",t:"Do amnesty programs encourage illegal immigration? Evidence from IRCA (en anglais)",d:"2001",u:"https://econpapers.repec.org/RePEc:fip:feddwp:0103"},
+ benzstutzer2002:{a:"M. Benz et A. Stutzer (université de Zurich, document de travail n° 119)",t:"Are Voters Better Informed When They Have a Larger Say in Politics? Evidence for the European Union and Switzerland (en anglais)",d:"document de travail",u:"https://econpapers.repec.org/paper/zuriewwpx/119.htm"},
+ wozny2024:{a:"F. Wozny (IZA DP n° 16783)",t:"Tax Incidence in Heterogeneous Markets: The Pass-through of Air Passenger Taxes on Airfares (en anglais)",d:"fév. 2024",u:"https://docs.iza.org/dp16783.pdf"},
+ txapartegi2024:{a:"A. Txapartegi, I. Cazcarro et I. Galarraga (Ecological Economics)",t:"Short-haul flights ban in France: Relevant potential but yet modest effects of GHG emissions reduction (en anglais)",d:"2024",u:"https://zaguan.unizar.es/record/136140/files/texto_completo.pdf"},
+ borbely2019:{a:"D. Borbely (Transportation Research Part A)",t:"A case study on Germany's aviation tax using the synthetic control approach (en anglais)",d:"2019",u:"https://strathprints.strath.ac.uk/id/eprint/69132"},
+ bekkerman2023:{a:"R. Bekkerman, M. Cohen, E. Kung et autres (Marketing Science)",t:"The Effect of Short-Term Rentals on Residential Investment (en anglais)",d:"2023",u:"https://ideas.repec.org/a/inm/ormksc/v42y2023i4p819-834.html"},
+ aparicio2021:{a:"D. Aparicio et A. Cavallo (Review of Economics and Statistics)",t:"Targeted Price Controls on Supermarket Products (en anglais)",d:"2021",u:"https://econpapers.repec.org/RePEc:tpr:restat:v:103:y:2021:i:1:p:60-71"},
+ vernby2013:{a:"K. Vernby (American Journal of Political Science)",t:"Inclusion and Public Policy: Evidence from Sweden's Introduction of Noncitizen Suffrage (en anglais)",d:"2013",u:"https://econpapers.repec.org/article/wlyamposc/v_3a57_3ay_3a2013_3ai_3a1_3ap_3a15-29.htm"},
+ becker2012:{a:"S. Becker, P. Egger et M. von Ehrlich (université de Warwick, document de travail CAGE n° 70)",t:"Too much of a good thing? On the growth effects of the EU's regional policy (en anglais)",d:"2012",u:"https://econpapers.repec.org/paper/cgewacage/70.htm"},
+ art2025:{a:"Autorité de régulation des transports",t:"Synthèse des comptes des sociétés concessionnaires d'autoroutes, exercice 2024",d:"déc. 2025",u:"https://www.autorite-transports.fr/wp-content/uploads/2025/12/synthese_des_comptes_sca_2024-1.pdf"},
+ merlevede2025:{a:"B. Merlevede et P. Muylle (université de Gand, document de travail n° 25/1105)",t:"State-Owned Enterprises in Europe - Firm Performance and Aggregate Effects (en anglais)",d:"2025",u:"https://econpapers.repec.org/paper/rugrugwps/25_2f1105.htm"},
+ beuchert2016:{a:"L. Beuchert, M. K. Humlum, H. S. Nielsen et N. Smith (IZA DP n° 10195)",t:"The Short-Term Effects of School Consolidation on Student Achievement: Evidence of Disruption? (en anglais)",d:"sept. 2016",u:"https://www.iza.org/publications/dp/10195"},
+ arcep2025:{a:"Arcep (autorité de régulation des postes, décision n° 2025-2427)",t:"Évaluation du coût net du service universel postal",d:"2025",u:"https://www.arcep.fr/uploads/tx_gsavis/25-2427.pdf"},
+ eprg2513:{a:"H. K. Lou, M. Pollitt, D. Robinson et A. Vargas Arcos (université de Cambridge, document de travail EPRG n° 2513)",t:"The Iberian Exception: what was the cost of distorting electricity markets during the 2021-23 European energy crisis? (en anglais)",d:"2025",u:"https://www.jbs.cam.ac.uk/wp-content/uploads/2025/06/eprg-wp2513.pdf"},
+ upo2308:{a:"M. Hidalgo-Pérez, J. Galindo, N. Collado et R. Mateo (université Pablo de Olavide, document de travail ECON 23.08)",t:"The Iberian exception: estimating the impact of a cap on gas prices for electricity generation on consumer prices and market dynamics (en anglais)",d:"2023",u:"https://www.upo.es/serv/bib/wps/econ2308.pdf"},
+ facchetti2025:{a:"E. Facchetti (Institute for Fiscal Studies, document de travail 25/11)",t:"Police Infrastructure, Police Performance, and Crime: Evidence from Austerity Cuts (en anglais)",d:"déc. 2025",u:"https://ifs.org.uk/sites/default/files/2025-12/WP202511-Police-infrastructure-police-performance-and-crime-evidence-from-austerity-cuts2.pdf"},
+ goux2005:{a:"D. Goux et É. Maurin (Journal of Public Economics)",t:"The effect of overcrowded housing on children's performance at school (en anglais)",d:"2005",u:"https://ideas.repec.org/a/eee/pubeco/v89y2005i5-6p797-819.html"},
+ chapelle2025:{a:"G. Chapelle, L. Gobillon et B. Vignolles (document de travail)",t:"Building without income mixing: Public housing quotas in France (en anglais)",d:"avril 2025",u:"https://econpapers.repec.org/RePEc:hal:spmain:halshs-05039367"},
+ chapelle2017:{a:"G. Chapelle (thèse, Sciences Po)",t:"Land and the housing market: three essays on the role of land and its implications for public policies (en anglais)",d:"2017",u:"https://econpapers.repec.org/RePEc:hal:spmain:tel-03455087"},
+ abman2020:{a:"R. Abman et C. Lundberg (Journal of the Association of Environmental and Resource Economists)",t:"Does Free Trade Increase Deforestation? The Effects of Regional Trade Agreements (en anglais)",d:"2020",u:"https://econpapers.repec.org/RePEc:ucp:jaerec:doi:10.1086/705787"},
+ breinlich2016:{a:"H. Breinlich, S. Dhingra et G. Ottaviano (London School of Economics, document de travail CEP n° 1417)",t:"How Have EU's Trade Agreements Impacted Consumers? (en anglais)",d:"mars 2016",u:"https://www.lse.ac.uk/business/consulting/assets/documents/how-have-eus-trade-agreements-impacted-consumers.pdf"},
+ ficarra2024:{a:"G. M. Ficarra et E. Millemaci (MPRA n° 119696)",t:"CETA, an ex post analysis (en anglais)",d:"janv. 2024",u:"https://mpra.ub.uni-muenchen.de/119696/1/MPRA_paper_119696.pdf"},
+ ujhelyi2018:{a:"G. Ujhelyi, S. Chatterjee et A. Szabó (université de Houston)",t:"None Of The Above: Protest Voting in the World's Largest Democracy (en anglais)",d:"juil. 2020",u:"https://www.uh.edu/~aszabo2/nota18.pdf"},
+ cc_elections24:{a:"Cour des comptes",t:"L'organisation des élections : un dispositif robuste, des évolutions nécessaires",d:"nov. 2024",u:"https://www.ccomptes.fr/sites/default/files/2024-11/20241120-S2024-1302-Organisation-des-elections.pdf"},
+ elgin2019:{a:"D. Elgin et D. Carter (Governance)",t:"Administrative (de)centralization, performance equity, and outcome achievement in rural contexts: An empirical study of U.S. child welfare systems (en anglais)",d:"2019",u:"https://www.rti.org/publication/administrative-decentralization-performance-equity-and-outcome-achievement-rural"},
+ storting395:{a:"Parlement norvégien (Innst. 395 L, 2012-2013)",t:"Avis sur la réforme de la loi de protection de l'enfance (en norvégien)",d:"2013",u:"https://stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2012-2013/inns-201213-395/1/"},
+ viguie2020:{a:"CNRS, présentation de l'étude de V. Viguié et autres",t:"Heatwaves in Paris. Can we cope without air conditioning? (en anglais)",d:"juin 2020",u:"https://www.cnrs.fr/en/press/heatwaves-paris-can-we-cope-without-air-conditioning"},
+ bce2764:{a:"J. Böning, V. Di Nino et T. Folger (Banque centrale européenne, document de travail n° 2764)",t:"Benefits and costs of the ETS in the EU, a lesson learned for the CBAM design (en anglais)",d:"janv. 2023",u:"https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp2764~3ff8cb597b.en.pdf"},
+ flaaen2019:{a:"A. Flaaen et J. Pierce (Réserve fédérale des États-Unis, document de travail 2019-086)",t:"Disentangling the Effects of the 2018-2019 Tariffs on a Globally Connected U.S. Manufacturing Sector (en anglais)",d:"2019",u:"https://www.federalreserve.gov/econres/feds/files/2019086pap.pdf"},
+ colmer2020:{a:"J. Colmer, R. Martin, M. Muûls et U. Wagner (université de Bonn, document de travail CRC TR 224 n° 232)",t:"Does Pricing Carbon Mitigate Climate Change? Firm-Level Evidence From the European Union Emissions Trading Scheme (en anglais)",d:"2020, révisé en mars 2023",u:"https://www.wiwi.uni-bonn.de/bgsepapers/boncrc/CRCTR224_2020_232v2.pdf"},
+ hemelt2021:{a:"S. Hemelt, H. Ladd et C. Clifton (présentation de l'université Duke)",t:"Do Teacher Assistants Improve Student Outcomes? Evidence From School Funding Cutbacks in North Carolina (en anglais)",d:"2021",u:"https://scholars.duke.edu/publication/1475752"},
+ krueger1999:{a:"A. Krueger (Quarterly Journal of Economics)",t:"Experimental Estimates of Education Production Functions (en anglais)",d:"1999",u:"https://econpapers.repec.org/article/oupqjecon/v_3a114_3ay_3a1999_3ai_3a2_3ap_3a497-532..htm"},
+ koster2024:{a:"H. Koster (The Economic Journal)",t:"The Welfare Effects of Greenbelt Policy: Evidence from England (en anglais)",d:"2024",u:"https://econpapers.repec.org/RePEc:oup:econjl:v:134:y:2024:i:657:p:363-401."},
+ agri_origine19:{a:"Ministère de l'Agriculture (Centre d'études et de prospective, Analyse n° 142)",t:"An evaluation of the French experimentation of origin labelling for milk and meat used as ingredients (en anglais)",d:"nov. 2020",u:"https://agriculture.gouv.fr/telecharger/121924"},
+ ce_origine21:{a:"Commission européenne (rapport COM(2021) 462)",t:"Report evaluating the mandatory indication of the country of origin or place of provenance for meat of swine, poultry, sheep and goat (en anglais)",d:"août 2021",u:"https://www.parlament.gv.at/dokument/XXVII/EU/70914/imfname_11086952.pdf"},
+ srg2025:{a:"Synergy Research Group (institut privé d'études)",t:"European Cloud Providers' Local Market Share Now Holds Steady at 15% (en anglais)",d:"juil. 2025",u:"https://www.srgresearch.com/articles/european-cloud-providers-local-market-share-now-holds-steady-at-15"},
+ ferracane2019:{a:"M. F. Ferracane, J. Kren et E. van der Marel (Institut universitaire européen, document de travail 2019/28)",t:"Do Data Policy Restrictions Impact the Productivity Performance of Firms and Industries? (en anglais)",d:"2019",u:"https://econpapers.repec.org/paper/rscrsceui/2019_2f28.htm"},
+ lubbert2017:{a:"C. Lübbert et autres (Infection)",t:"Environmental pollution with antimicrobial agents from bulk drug manufacturing industries in Hyderabad, South India (en anglais)",d:"2017",u:"https://link.springer.com/article/10.1007/s15010-017-1007-2"},
+ farzanegan2021:{a:"Université de Marbourg, présentation de l'étude de M. R. Farzanegan",t:"The Effects of International Sanctions on Iran's military spending: A Synthetic Control Analysis (en anglais)",d:"juin 2021",u:"https://uni-marburg.de/en/cnms/middle-east-economics/updates/news/new-publication-the-effects-of-international-sanctions-on-iran2019s-military-spending-a-synthetic-control-analysis"},
+ crozet2016:{a:"M. Crozet et J. Hinz (CEPII, document de travail n° 2016-16)",t:"Collateral Damage: The Impact of the Russia Sanctions on Sanctioning Countries' Exports (en anglais)",d:"juin 2016",u:"https://www.cepii.fr/PDF_PUB/wp/2016/wp2016-16.pdf"},
+ disdier2007:{a:"A.-C. Disdier, L. Fontagné et M. Mimouni (CEPII, document de travail n° 2007-04)",t:"The Impact of Regulations on Agricultural Trade: Evidence from SPS and TBT Agreements (en anglais)",d:"fév. 2007",u:"https://www.cepii.fr/PDF_PUB/wp/2007/wp2007-04.pdf"},
+ cadot2012:{a:"O. Cadot et J. Gourdon (CEPII, document de travail n° 2012-16)",t:"Assessing the price-raising effect of non-tariff measures in Africa (en anglais)",d:"juil. 2012",u:"https://www.cepii.fr/PDF_PUB/wp/2012/wp2012-16.pdf"},
+ efsa2017:{a:"Autorité européenne de sécurité des aliments",t:"The 2017 European Union report on pesticide residues in food (en anglais)",d:"2019",u:"https://www.szpi.gov.cz/soubor/the-2017-european-union-report-on-pesticide-residues-in-food-pdf.aspx"},
+ maertens2009:{a:"M. Maertens et J. Swinnen (World Development)",t:"Trade, Standards, and Poverty: Evidence from Senegal (en anglais)",d:"2009",u:"https://econpapers.repec.org/RePEc:eee:wdevel:v:37:y:2009:i:1:p:161-178"},
+ koster2015:{a:"H. Koster et J. Rouwendal (Institut Tinbergen, document de travail 2015-023)",t:"Historic Amenities and Housing Externalities: Evidence from the Netherlands (en anglais)",d:"2015",u:"https://papers.tinbergen.nl/15023.pdf"},
+ gibbons2022:{a:"S. Gibbons et C. Hilber (London School of Economics, document de travail CEP n° 1874)",t:"Charity in the time of austerity: in search of the 'Big Society' (en anglais)",d:"2022",u:"https://eprints.lse.ac.uk/117995/"},
+ bdt_ess26:{a:"Banque des Territoires, d'après les données de l'Urssaf et d'ESS France",t:"En 2025, l'économie sociale et solidaire a perdu 10.400 emplois",d:"avril 2026",u:"https://www.banquedesterritoires.fr/en-2025-leconomie-sociale-et-solidaire-perdu-10400-emplois-un-tournant-preoccupant-pour-ess-france"},
+ baldin2024:{a:"A. Baldin, A. Marenzi et F. Zantomio (Société italienne d'économie publique, document de travail n° 782)",t:"The impact of a public voucher for the arts: evidence from the Italian 18app (en anglais)",d:"sept. 2024",u:"https://iris.unive.it/retrieve/3e24de88-b625-4737-a24e-0211297aff1f/SIEP-WP_782_Baldin_et_al.pdf"},
+ icar48:{a:"P. Kishore, P. S. Birthal et S. K. Srivastava (ICAR-NIAP, Policy Paper n° 48)",t:"The Dilemma of Agricultural Price Policy Reforms: Balancing Food Security, Farmers' Interests, and Sustainability of Natural Resources (en anglais)",d:"fév. 2025",u:"https://ageconsearch.umn.edu/record/358869/files/ICAR-NIAP-Policy-Paper-48.pdf"},
+ repa2018:{a:"G. C. van Kooten (université de Victoria, document de travail REPA 2018-03)",t:"Reforming Canada's Dairy Supply Management Scheme and the Consequences for International Trade (en anglais)",d:"mai 2018",u:"https://web.uvic.ca/~repa/publications/REPA%20working%20papers/WorkingPaper2018-03.pdf"},
+ fouka2020:{a:"A. Abdelgadir et V. Fouka (American Political Science Review)",t:"Political Secularism and Muslim Integration in the West: Assessing the Effects of the French Headscarf Ban (en anglais)",d:"mai 2020",u:"https://www.cambridge.org/core/journals/american-political-science-review/article/political-secularism-and-muslim-integration-in-the-west-assessing-the-effects-of-the-french-headscarf-ban/2934B2DD5336FF53B8881F3F0C506B41"},
+ senat_sante27:{a:"Sénat, commission des finances",t:"Projet de loi de finances pour 2027 : Santé",d:"2026",u:"https://www.senat.fr/rap/l26-156-328/l26-156-328_mono.html"},
+ bozorgmehr2015:{a:"K. Bozorgmehr et O. Razum (PLOS ONE)",t:"Effect of Restricting Access to Health Care on Health Expenditures among Asylum-Seekers and Refugees: A Quasi-Experimental Study in Germany, 1994–2013 (en anglais)",d:"2015",u:"https://econpapers.repec.org/article/plopone00/0131483.htm"},
+ tbuk2020:{a:"BMC Public Health",t:"The NHS visitor and migrant cost recovery programme – a threat to health? (en anglais)",d:"2020",u:"https://link.springer.com/article/10.1186/s12889-020-08524-9"},
+ ukreul26:{a:"Gouvernement britannique",t:"Assimilated law parliamentary report: December 2025 to June 2026 (en anglais)",d:"juil. 2026",u:"https://www.gov.uk/government/publications/retained-eu-law-reul-parliamentary-report/assimilated-law-parliamentary-report-december-2025-to-june-2026-executive-summary"},
+ brouard2012:{a:"S. Brouard, O. Costa et É. Kerrouche (Sciences Po Bordeaux)",t:"Are French Laws Written in Brussels ? The limited europeanization of lawmaking in France and Its implications (en anglais)",d:"2012",u:"https://halshs.archives-ouvertes.fr/halshs-00660175"},
+ ps_80lois:{a:"Public Sénat, qui cite cette étude",t:"Check Point : 80 % de nos lois sont-elles imposées par l'Union européenne ?",d:"mars 2017",u:"https://www.publicsenat.fr/article/politique/check-point-80-de-nos-lois-sont-elles-imposees-par-l-union-europeenne-57198"},
+ cjue_hongrie24:{a:"Cour de justice de l'Union européenne (communiqué n° 99/24)",t:"Affaire C-123/22, Commission contre Hongrie (en anglais)",d:"juin 2024",u:"https://curia.europa.eu/jcms/upload/docs/application/pdf/2024-06/cp240099en.pdf"},
+ pe_hongrie25:{a:"Parlement européen (étude pour la commission des budgets)",t:"Smart conditionality in practice: exploring legality, feasibility and implementation (en anglais)",d:"oct. 2025",u:"https://www.europarl.europa.eu/RegData/etudes/STUD/2025/778568/BUDG_STU(2025)778568_EN.pdf"},
+ senat_fin2506:{a:"Sénat, commission des finances (compte rendu)",t:"Commission des finances : compte rendu de la semaine du 16 juin 2025",d:"juin 2025",u:"https://www.senat.fr/compte-rendu-commissions/20250616/finc.html"},
+ insee_isol25:{a:"INSEE (document de travail 2025-16)",t:"Effets de l'isolation thermique des logements sur la consommation réelle d'énergie résidentielle",d:"2025",u:"https://www.insee.fr/fr/statistiques/8607754"},
+ rosso2026:{a:"L. Rosso et R. Wagner",t:"The Aggregate Effects of an Additional Working Day: Evidence from Holidays Falling on Weekends (en anglais)",d:"version de nov. 2026",u:"https://lucas-rosso.github.io/files/HolidaysGrowth.pdf"},
+ stowell2013:{a:"J. Stowell, S. Messner, M. Barton et L. Raffalovich (Law & Society Review)",t:"Addition by Subtraction? A Longitudinal Analysis of the Impact of Deportation Efforts on Violent Crime (en anglais)",d:"2013",u:"https://www.cambridge.org/core/product/CE91BD62D54489C938E260576373BCBA/core-reader"},
+ f2s2017:{a:"ScienceDaily, d'après l'université de Floride",t:"Farm to school program boosts fruit, veggie intake (en anglais)",d:"déc. 2017",u:"https://www.sciencedaily.com/releases/2017/12/171205092136.htm"}
 };
 const LEVEL = {
  mesure:{l:"Mesure officielle",c:"good"},
@@ -1124,14 +1201,17 @@ const LEVEL = {
 };
 const SCI = {
  nationalisation:{
-  effects:{plus:[{t:"Selon la commission d'enquête du Sénat (2020), un rachat anticipé des concessions autoroutières « permettrait à l'État de reprendre la gestion directe des autoroutes ou d'organiser de nouvelles modalités de gestion mieux encadrées ». Une étude indépendante commandée par son rapporteur estime que les actionnaires de Vinci et Eiffage auraient atteint vers 2022 la rentabilité attendue, et qu'environ 40 milliards d'euros de dividendes seraient ensuite versés jusqu'à la fin des contrats ; la commission juge leur durée « manifestement trop longue d'au moins 10 ans ».",r:["senat_autoroutes"],l:"etude"}],
-   minus:[{t:"La même commission juge le coût d'un rachat « prohibitif » : de l'ordre de 45 à 50 milliards d'euros selon le ministre de l'économie entendu en 2020, auxquels s'ajouteraient, dans la dette publique, les dettes des sociétés d'autoroutes (près de 30 milliards d'euros fin 2017). Elle craint aussi un effet sur « la réputation de la France auprès des investisseurs internationaux » et estime que les services routiers de l'État manquent de moyens pour une gestion directe.",r:["senat_autoroutes"],l:"avis"}]},
+  effects:{plus:[{t:"Les bénéfices reviendraient à l'État : les sociétés d'autoroutes ont versé 4,4 milliards d'euros de dividendes en 2024.",r:["art2025"],l:"mesure"},
+   {t:"L'État reprendrait la main sur la gestion et les contrats, selon une commission d'enquête du Sénat sur les autoroutes.",r:["senat_autoroutes"],l:"synthese"}],
+   minus:[{t:"Les entreprises publiques sont en moyenne moins performantes que les privées, selon une étude européenne.",r:["merlevede2025"],l:"etude"},
+   {t:"Les entreprises privées du même secteur deviennent aussi moins productives, selon la même étude.",r:["merlevede2025"],l:"etude"}]},
   facts:[
    {t:"Les contrats de concession prévoient qu'en cas de rachat anticipé, le concessionnaire reçoit une indemnité égale à « la juste valeur de la concession reprise » : ses dettes et les bénéfices prévus jusqu'à la fin du contrat.",r:["senat_autoroutes"],l:"mesure"},
    {t:"Les concessions des sociétés d'autoroutes historiques, privatisées en 2006, arrivent à échéance entre 2031 et 2036.",r:["senat_autoroutes"],l:"mesure"}],
   evidence:[
-   {t:"La commission d'enquête recommande plutôt de préparer la fin des concessions et de ne plus prolonger leur durée, afin de pouvoir « remettre à plat » la gestion des autoroutes au plus tard entre 2031 et 2036.",r:["senat_autoroutes"],l:"avis"}],
-  open:"Ces chiffres datent de 2020 et ne portent que sur les autoroutes : les autres secteurs cités (énergie, eau) ne sont pas évalués ici. Le choix entre rachat, fin des contrats à leur terme ou nouvelles concessions relève d'un arbitrage politique."},
+   {t:"La commission d'enquête recommande plutôt de préparer la fin des concessions et de ne plus prolonger leur durée, afin de pouvoir « remettre à plat » la gestion des autoroutes au plus tard entre 2031 et 2036.",r:["senat_autoroutes"],l:"avis"},
+   {t:"En 2020, le ministre de l'Économie estimait le rachat des autoroutes entre 45 et 50 milliards d'euros, sans compter les dettes. Le Sénat jugeait ce coût « prohibitif ».",r:["senat_autoroutes"],l:"avis"}],
+  open:"Ces chiffres datent de 2020 et ne portent que sur les autoroutes : les autres secteurs cités (énergie, eau) ne sont pas évalués ici. Le choix entre rachat, fin des contrats à leur terme ou nouvelles concessions relève d'un arbitrage politique. Racheter ferait gagner les bénéfices, mais il faudrait d'abord payer le rachat. Pour l'étude européenne, nous avons lu le résumé."},
  impotsprod:{
   effects:{plus:[{t:"Des emplois sont créés : environ 100 000 en France avec le crédit d'impôt CICE.",r:["cice2020"],l:"etude"},
    {t:"Les salaires peuvent augmenter : en Allemagne, les salariés supportent environ 40 % de l'impôt local sur les entreprises.",r:["fuest2016"],l:"etude"}],
@@ -1144,14 +1224,16 @@ const SCI = {
    {t:"Le CAE juge les impôts sur la production « les plus nocifs en raison des distorsions qu'ils engendrent tout au long de la chaîne de production », et recommande de supprimer d'abord la C3S puis la CVAE. En revanche, il conclut que la cotisation foncière des entreprises (CFE) « ne semble pas causer de distorsions majeures ».",r:["cae53"],l:"avis"}],
   open:"L'étude allemande mesure surtout des hausses d'impôt : nous en tirons l'effet inverse. Les auteurs de l'évaluation française précisent que la période du Covid rend la mesure difficile."},
  vsa:{
-  effects:{plus:[{t:"Selon le comité d'évaluation de l'expérimentation menée autour des Jeux de 2024, « le nombre d'alertes a permis de concentrer dans certains cas l'attention des personnels sur des faits suspects qui n'auraient pas été repérés sans l'IA ». L'intérêt est « plus marqué lorsque la présence policière est insuffisante pour couvrir toute la zone considérée mais néanmoins suffisante pour permettre une intervention en temps utile » ; une caméra basse et bien éclairée détectant l'entrée dans une zone donne des résultats « excellents ».",r:["vsa2025"],l:"etude"}],
-   minus:[{t:"Le même comité constate que le nombre d'interventions réalisées du seul fait du traitement « est demeuré extrêmement résiduel » et que les fausses alertes sont nombreuses : à la gare de Paris-Nord, la SNCF a compté 62 % de « faux positifs » (168 sur 270) pour la détection d'objets abandonnés. Il appelle à prévenir « tout risque de détournement des finalités légales » et « d'accoutumance au recours à une telle technologie à des fins de surveillance ».",r:["vsa2025"],l:"etude"}]},
+  effects:{plus:[{t:"Des faits suspects peuvent être repérés plus vite : c'est arrivé pendant les Jeux de 2024.",r:["vsa2025"],l:"mesure"},
+   {t:"La délinquance baisse un peu là où il y a des caméras, surtout dans les parkings.",r:["piza2019"],l:"synthese"}],
+   minus:[{t:"Les fausses alertes sont nombreuses : 62 % à la gare de Paris-Nord, pour les objets abandonnés.",r:["vsa2025"],l:"mesure"},
+   {t:"Les interventions restent rares : très peu ont eu lieu grâce à ces alertes en 2024.",r:["vsa2025"],l:"mesure"}]},
   facts:[
    {t:"La loi du 19 mai 2023 relative aux Jeux olympiques a autorisé, à titre expérimental jusqu'au 31 mars 2025, l'analyse automatique en temps réel des images de vidéoprotection lors de grands événements, pour détecter des situations prédéterminées, sans reconnaissance faciale ni identification biométrique.",r:["vsa2025"],l:"mesure"},
    {t:"Le Conseil constitutionnel a validé le 19 mars 2026 la loi sur les Jeux olympiques d'hiver de 2030, qui prolonge cette expérimentation jusqu'en 2027 ; une première tentative de prolongation avait été censurée en avril 2025.",r:["lcp_jo2030"],l:"mesure"}],
   evidence:[
    {t:"Le comité décrit des performances techniques « inégales, très variables » selon les opérateurs, les usages et la position des caméras. Il n'a relevé aucune atteinte aux exigences de la Constitution, du droit européen ou de la loi. Selon son enquête, le public se montre « globalement favorable dans son principe », non sans inquiétudes sur les garanties.",r:["vsa2025"],l:"etude"}],
-  open:"Le comité souligne que l'expérimentation, limitée à quelques événements et logiciels, « ne permet en aucun cas de se prononcer de façon générale sur la pertinence du recours à l'IA en matière de vidéoprotection ». Il ajoute que l'abandon, la prolongation ou la généralisation est « un choix politique »."},
+  open:"Le comité souligne que l'expérimentation, limitée à quelques événements et logiciels, « ne permet en aucun cas de se prononcer de façon générale sur la pertinence du recours à l'IA en matière de vidéoprotection ». Il ajoute que l'abandon, la prolongation ou la généralisation est « un choix politique ». L'étude sur la délinquance porte sur des caméras classiques, sans analyse automatique ; nous en avons lu le résumé."},
  groupes_niveau:{
   effects:{plus:[{t:"Les bons élèves progressent : c'est l'effet observé au Texas, sans perte pour les élèves faibles.",r:["antonovics2022"],l:"etude"},
    {t:"Les élèves faibles peuvent aussi progresser : au Kenya, les enseignants ont mieux adapté leurs cours.",r:["duflo2011"],l:"etude"}],
@@ -1165,22 +1247,27 @@ const SCI = {
    {t:"En France, l'Inspection générale (2025) constate que les élèves les plus fragiles n'ont pas progressé comme prévu.",r:["igesr_gb"],l:"avis"}],
   open:"Les études allemande et internationale portent sur des filières séparées toute la journée, pas sur des groupes en deux matières. Pour le Kenya et l'Allemagne, nous avons lu le résumé. En France, les effets à long terme ne sont pas encore connus."},
  marche_elec:{
-  effects:{plus:[{t:"Selon une simulation de la Commission de régulation de l'énergie (CRE, 2026), une interconnexion supplémentaire de 1 GW avec l'Italie augmenterait les prix de marché français d'environ 3 €/MWh, soit 1,3 milliard d'euros de plus pour l'ensemble des consommateurs français, au profit des producteurs.",r:["cre_ese2026"],l:"projection"}],
-   minus:[{t:"Selon la CRE, « l'intégration au marché européen contribue à la sécurité d'approvisionnement et permet de réduire la facture ». En 2025, les exportations ont rapporté aux producteurs français environ 5,4 milliards d'euros de plus que sans interconnexions, et les recettes d'interconnexion (1,7 milliard d'euros) ont réduit les tarifs de réseau payés par les consommateurs. Pendant la crise de 2022, les importations ont couvert jusqu'à 22 % de la consommation française (le 8 décembre).",r:["cre_ese2026"],l:"etude"}]},
+  effects:{plus:[{t:"Le prix peut baisser : l'Espagne et le Portugal ont réduit le leur de 35 % en 2022, avec une exception européenne.",r:["eprg2513"],l:"etude"},
+   {t:"Des ménages paient moins : en Espagne, les clients au tarif réglementé en ont profité.",r:["upo2308"],l:"etude"}],
+   minus:[{t:"La France gagnerait moins en vendant à ses voisins : 5,4 milliards d'euros d'exportations nettes en 2025.",r:["cre_ese2026"],l:"mesure"},
+   {t:"Des voisins en profitent et le gaz est plus utilisé : les ventes espagnoles vers la France ont bondi de 80 %.",r:["upo2308"],l:"etude"}]},
   facts:[
    {t:"La France dispose d'environ 20 GW de capacités d'interconnexion avec ses voisins. En 2025, elle est redevenue le premier exportateur net d'électricité en Europe (92,3 TWh).",r:["cre_ese2026"],l:"mesure"},
    {t:"Dans le marché européen, les règles sont communes, mais la France a sa propre zone de prix, distincte par exemple de la zone allemande.",r:["cre_ese2026"],l:"mesure"}],
   evidence:[
    {t:"La CRE estime que les exportations ont contribué à réduire la facture énergétique française d'environ 7 milliards d'euros en 2025, et qu'en 2022 une rente de congestion de 2,6 milliards d'euros perçue par RTE a été rendue aux consommateurs français.",r:["cre_ese2026"],l:"etude"}],
-  open:"La CRE n'évalue pas une sortie complète du marché européen, ni sa faisabilité au regard des traités européens. Le choix entre prix fixés nationalement et intégration européenne relève d'un arbitrage politique."},
+  open:"La CRE n'évalue pas une sortie complète du marché européen, ni sa faisabilité au regard des traités européens. Le choix entre prix fixés nationalement et intégration européenne relève d'un arbitrage politique. L'Espagne et le Portugal sont restés dans le marché européen : ils ont seulement plafonné le prix du gaz, et les consommateurs ont payé une partie de cette aide."},
  autonomie:{
-  effects:{plus:[{t:"Selon le rapport remis au Gouvernement en 2020 (rapport Vachey), une deuxième journée de solidarité avec doublement de la contribution des employeurs (de 0,3 % à 0,6 % de la masse salariale) rapporterait à court terme environ 2,3 milliards d'euros bruts aux finances publiques, et 1,9 milliard net. En 2024, la commission des affaires sociales du Sénat chiffre l'apport brut pour la branche autonomie à 2,4 milliards d'euros, voire 3,3 milliards si la contribution des retraités était relevée de la même façon.",r:["vachey2020","senat_ehpad2024"],l:"projection"}],
-   minus:[{t:"Le même rapport indique que la mesure « pèserait principalement sur les actifs ». La direction générale du Trésor, qu'il cite, précise qu'« en bas de cycle », une hausse de la durée du travail « ne se traduira pas par une augmentation de la production, mais par une baisse de la productivité horaire ». Avec la hausse de la contribution des employeurs, la mesure ne permettrait pas d'obtenir un effet positif sur le PIB à moyen terme.",r:["vachey2020"],l:"projection"}]},
+  effects:{plus:[{t:"L'argent aide les personnes âgées et handicapées : la première journée a rapporté 3,4 milliards d'euros en 2024.",r:["senat_ehpad2024"],l:"mesure"},
+   {t:"L'économie produit un peu plus quand il y a plus de jours travaillés, selon une étude sur 221 pays.",r:["rosso2026"],l:"etude"}],
+   minus:[{t:"Les accidents mortels du travail augmentent et les gens se disent moins heureux, selon la même étude.",r:["rosso2026"],l:"etude"},
+   {t:"L'effort pèse surtout sur le travail : 2,4 milliards d'euros payés par les employeurs, contre 0,9 milliard par les retraités.",r:["senat_ehpad2024"],l:"mesure"}]},
   facts:[
    {t:"La journée de solidarité, créée en 2004, est une journée travaillée non payée ; en contrepartie, les employeurs versent une contribution de 0,3 % de leur masse salariale. Depuis 2013, une contribution de 0,3 % s'applique aussi aux pensions de retraite et d'invalidité.",r:["vachey2020","senat_ehpad2024"],l:"mesure"},
    {t:"En 2024, ces deux contributions devaient rapporter 3,4 milliards d'euros à la branche autonomie (2,4 milliards côté employeurs, 0,9 milliard côté pensions).",r:["senat_ehpad2024"],l:"mesure"}],
   evidence:[
-   {t:"Sans hausse de la contribution des employeurs, la suppression d'un jour férié augmenterait l'activité de 0,4 point de PIB à long terme, mais le chômage augmenterait à court et moyen terme ; le gain de 0,46 % de production par salarié est « certainement un majorant ». Les partenaires sociaux consultés en 2020 étaient dans l'ensemble défavorables à une deuxième journée.",r:["vachey2020"],l:"projection"}],
+   {t:"Sans hausse de la contribution des employeurs, la suppression d'un jour férié augmenterait l'activité de 0,4 point de PIB à long terme, mais le chômage augmenterait à court et moyen terme ; le gain de 0,46 % de production par salarié est « certainement un majorant ». Les partenaires sociaux consultés en 2020 étaient dans l'ensemble défavorables à une deuxième journée.",r:["vachey2020"],l:"projection"},
+   {t:"Selon le rapport Vachey (2020), une deuxième journée rapporterait environ 2,3 milliards d'euros par an, en doublant la contribution des employeurs.",r:["vachey2020"],l:"projection"}],
   open:"Ces chiffrages datent de 2020 et 2024. Le choix de financer la prise en charge de la dépendance par une journée de travail supplémentaire, par l'impôt ou par d'autres prélèvements relève d'un arbitrage politique."},
  retraite62:{
   effects:{plus:[{t:"Moins de seniors se retrouvent au chômage, en arrêt maladie ou en invalidité, comme on l'a vu quand l'âge légal a reculé.",r:["rabate2017"],l:"etude"},
@@ -1451,13 +1538,16 @@ const SCI = {
    {t:"Le comité d'experts de l'Anses recommande que « seuls les réseaux sociaux numériques respectant un cahier des charges technique adapté puissent être accessibles aux mineurs », avec l'application des limites d'âge du RGPD (« inscription possible à partir de 13 ans et validation parentale entre 13 et 15 ans ») et des « mécanismes fiables de vérification de l'âge ».",r:["anses2025"],l:"avis"}],
   open:"Aucune évaluation des effets d'une interdiction par âge n'a été vérifiée ici. Le choix entre interdiction, encadrement des plateformes et éducation relève d'un arbitrage politique, dans les limites fixées par la Constitution. L'étude espagnole porte sur l'internet rapide, pas seulement sur les réseaux sociaux."},
  mercosur:{
-  effects:{plus:[{t:"Risques écartés par un refus. Selon la commission d'évaluation remise au Premier ministre (texte de 2019), l'accord augmenterait les importations européennes de volaille, de viande bovine, d'éthanol et de miel, « ce qui pourrait fragiliser les producteurs agricoles européens si cette tendance se traduit par des baisses de prix ». Elle estime aussi que la déforestation annuelle accélérerait « de l'ordre de 5 % pendant la période de six ans prévue par l'Accord pour la réduction des tarifs ».",r:["ambec2020"],l:"projection"}],
-   minus:[{t:"Gains perdus en cas de refus. La même commission prévoit des gains « essentiellement dans l'industrie et les services » : les engagements d'ouverture des marchés publics pris par les pays du Mercosur « ouvriront sans doute des débouchés significatifs pour les entreprises européennes », comme la baisse des droits de douane sur les vins et spiritueux et la reconnaissance d'un nombre élevé d'indications géographiques européennes. L'impact de ces gains sur le revenu réel des Européens serait toutefois « minime ».",r:["ambec2020"],l:"projection"}]},
+  effects:{plus:[{t:"Des forêts sont protégées : les accords commerciaux augmentent la déforestation, surtout dans les pays tropicaux.",r:["abman2020"],l:"etude"},
+   {t:"Les éleveurs évitent une nouvelle concurrence : avec le Canada, la viande est l'un des échanges qui ont le plus augmenté.",r:["ficarra2024"],l:"etude"}],
+   minus:[{t:"Les consommateurs perdent de meilleurs produits importés : ces accords ont amélioré leur qualité et réduit un peu les prix.",r:["breinlich2016"],l:"etude"},
+   {t:"Des ventes à l'étranger sont perdues : l'accord avec le Canada a augmenté les échanges de produits laitiers.",r:["ficarra2024"],l:"etude"}]},
   facts:[
    {t:"L'accord libéralise une large part des échanges ; pour les produits agricoles sensibles pour l'Union (volaille, porc, bœuf, sucre, éthanol, riz, miel, maïs doux), la libéralisation est « partielle » et passe par des contingents tarifaires à droits réduits ou nuls.",r:["ambec2020"],l:"mesure"}],
   evidence:[
-   {t:"La commission estime les émissions supplémentaires de gaz à effet de serre attribuables à l'accord entre 4,7 et 6,8 millions de tonnes équivalent CO2. Avec une valeur du carbone de 250 euros la tonne, le solde entre gains économiques et coûts climatiques est positif ; mais « la prise en compte du risque de déforestation renverse cette conclusion ».",r:["ambec2020"],l:"projection"}],
-  open:"Ce rapport porte sur le texte de 2019 ; les modifications négociées depuis n'ont pas été évaluées ici. Le choix d'accepter ou de refuser l'accord relève d'un arbitrage politique entre ces gains et ces risques."},
+   {t:"La commission estime les émissions supplémentaires de gaz à effet de serre attribuables à l'accord entre 4,7 et 6,8 millions de tonnes équivalent CO2. Avec une valeur du carbone de 250 euros la tonne, le solde entre gains économiques et coûts climatiques est positif ; mais « la prise en compte du risque de déforestation renverse cette conclusion ».",r:["ambec2020"],l:"projection"},
+   {t:"Selon la commission d'experts de 2020, l'accord augmenterait les importations de volaille, de bœuf et de miel, et ouvrirait des débouchés à l'industrie et aux services.",r:["ambec2020"],l:"projection"}],
+  open:"Ces études portent sur d'autres accords. Aucune ne mesure l'effet de l'accord avec le Mercosur, dont le texte a changé depuis 2019. Pour la déforestation, nous avons lu le résumé."},
  isf:{
   effects:{plus:[{t:"L'État gagnerait de l'argent : l'ISF a rapporté 4,2 milliards d'euros en 2017, sa dernière année.",r:["fs_isf2023"],l:"mesure"},
    {t:"L'emploi peut résister : en Norvège, un impôt modéré sur la fortune n'a pas réduit l'emploi des entreprises concernées.",r:["bjorneby2020"],l:"etude"}],
@@ -1516,14 +1606,17 @@ const SCI = {
    {t:"Selon la Cour des comptes (2024), un service généralisé à tous les jeunes coûterait entre 3,5 et 5 milliards d'euros par an.",r:["cc_snu2024"],l:"projection"}],
   open:"Ces études portent sur le service militaire des hommes à l'étranger, pas sur un service civique. Pour la Suède, nous avons lu le résumé. La durée et le contenu, que la proposition ne précise pas, changeraient les effets."},
  ame:{
-  effects:{plus:[{t:"Le rapport Évin-Stefanini (2023) s'est demandé si l'AME facilite le maintien dans la clandestinité ; les interlocuteurs de la mission se sont montrés « partagés ». Il estime qu'en plus de la couverture santé, « la somme de ces avantages annexes » (réductions de transport, tarifs sociaux) fait que l'AME « contribue au maintien dans la clandestinité de longue durée ». Selon le préfet de Seine-Saint-Denis, la carte AME est souvent le principal justificatif de durée de résidence produit pour une demande de régularisation.",r:["ame_evin2023"],l:"avis"}],
-   minus:[{t:"Le même rapport juge qu'une aide limitée aux soins urgents recèle « un risque important de renoncement aux soins », avec pour « triple impact une dégradation de l'état de la santé des personnes concernées, des conséquences possibles sur la santé publique et une pression accentuée sur les établissements de santé ». Il ajoute qu'il « n'est pas acquis » qu'elle produise des économies pour l'État.",r:["ame_evin2023"],l:"avis"}]},
+  effects:{plus:[{t:"L'État dépenserait moins pour ces soins : l'AME a coûté 1,34 milliard d'euros en 2025.",r:["senat_sante27"],l:"mesure"},
+   {t:"Moins d'étrangers pourraient venir : au Danemark, baisser des aides sociales a réduit les arrivées d'environ 5 000 par an.",r:["agersnap2020"],l:"etude"}],
+   minus:[{t:"Les soins peuvent finir par coûter plus cher : en Allemagne, 39 % de plus par demandeur d'asile privé d'accès normal.",r:["bozorgmehr2015"],l:"etude"},
+   {t:"Des maladies contagieuses sont soignées plus tard : c'est arrivé au Royaume-Uni pour la tuberculose.",r:["tbuk2020"],l:"etude"}]},
   facts:[
    {t:"L'AME est réservée aux étrangers en situation irrégulière résidant en France depuis plus de trois mois, avec des ressources inférieures au plafond de la complémentaire santé solidaire (809,90 € par mois pour une personne seule en 2023). Elle comptait 439 006 bénéficiaires à la mi-2023 ; la dépense s'élevait à 968 millions d'euros en 2022.",r:["ame_evin2023"],l:"mesure"},
    {t:"La consommation trimestrielle moyenne par bénéficiaire est restée stable : 642 € en 2009, 604 € en 2022. La hausse de la dépense suit celle du nombre de bénéficiaires.",r:["ame_evin2023"],l:"mesure"}],
   evidence:[
-   {t:"Le rapport conclut que l'AME « n'apparaît pas comme un facteur d'attractivité pour les candidats à l'immigration ». Il relève que l'Espagne a fortement restreint l'accès aux soins des sans-papiers en 2012, puis rétabli en 2018 le principe d'un droit universel, notamment pour « décharger les urgences hospitalières ».",r:["ame_evin2023"],l:"avis"}],
-  open:"Le rapport analyse l'« aide médicale d'urgence » votée par le Sénat en 2023, plus large que les seuls soins urgents. Les chiffres datent de 2022-2023 ; les changements éventuels depuis n'ont pas encore été vérifiés ici."},
+   {t:"Le rapport conclut que l'AME « n'apparaît pas comme un facteur d'attractivité pour les candidats à l'immigration ». Il relève que l'Espagne a fortement restreint l'accès aux soins des sans-papiers en 2012, puis rétabli en 2018 le principe d'un droit universel, notamment pour « décharger les urgences hospitalières ».",r:["ame_evin2023"],l:"avis"},
+   {t:"Un rapport remis au gouvernement en 2023 voit dans une aide limitée aux urgences un risque important de renoncement aux soins.",r:["ame_evin2023"],l:"avis"}],
+  open:"L'étude danoise porte sur des aides en argent, pas sur les soins. Celle sur l'Allemagne porte sur les demandeurs d'asile, et celle sur le Royaume-Uni ne prouve pas à elle seule la cause. En Allemagne, une partie de l'écart s'explique aussi par l'âge et le logement. Pour le Danemark et l'Allemagne, nous avons lu les résumés."},
  tva_energie:{
   effects:{plus:[{t:"Les prix montent moins vite : en 2021-2022, les aides ont réduit de moitié l'effet de l'énergie sur l'inflation.",r:["insee_ia75"],l:"etude"},
    {t:"L'activité est mieux soutenue pendant une crise, selon les études citées par la Cour des comptes.",r:["cc_energie2024"],l:"synthese"}],
@@ -1611,34 +1704,37 @@ const SCI = {
    {t:"En Allemagne, une participation de 10 € par trimestre, créée en 2004, a été supprimée en 2012 : son effet sur les comportements était « faible ou nul » et sa gestion jugée trop lourde.",r:["hcaam2026"],l:"synthese"}],
   open:"L'étude de 2010 repose sur ce que les personnes ont déclaré, pas sur leurs achats réels. L'ampleur des effets dépend du montant choisi et des personnes exonérées, que l'énoncé de la proposition ne précise pas."},
  kerosene:{
-  effects:{plus:[{t:"Selon une étude réalisée pour la Commission européenne (2021), taxer le kérosène des vols à l'intérieur de l'Europe (0,17 à 0,50 € par litre) réduirait les émissions de CO2 de ces vols de 6 à 15 % à long terme.",r:["ricardo2021"],l:"projection"},
-   {t:"En 2019, les trois liaisons d'Orly vers Bordeaux, Lyon et Nantes, interdites depuis, émettaient environ 55 000 tonnes de CO2, sur 2,1 millions de tonnes pour l'ensemble des vols intérieurs métropolitains.",r:["ei_climat2021"],l:"etude"}],
-   minus:[{t:"La même étude européenne prévoit des billets plus chers, moins de passagers et une légère baisse de la richesse produite : environ 9 milliards d'euros en 2050 pour l'Union européenne, soit 0,05 % de son PIB, si la taxe sert à réduire le déficit.",r:["ricardo2021"],l:"projection"},
-   {t:"Selon l'étude d'impact du Gouvernement (2021), supprimer des vols courts peut allonger le trajet des habitants éloignés d'une gare et compliquer les correspondances, notamment vers l'outre-mer.",r:["ei_climat2021"],l:"avis"}]},
+  effects:{plus:[{t:"Moins de personnes prennent l'avion : −9,2 % en moyenne avec une taxe par passager en Suède.",r:["wozny2024"],l:"etude"},
+   {t:"Moins de CO2 est émis : 55 000 tonnes par an pour les trois liaisons déjà interdites depuis Orly.",r:["ei_climat2021"],l:"mesure"}],
+   minus:[{t:"L'effet peut être limité : après l'interdiction de 2023, une partie des vols s'est reportée sur d'autres lignes en France.",r:["txapartegi2024"],l:"etude"},
+   {t:"Des passagers partent d'un pays voisin : c'est arrivé en Allemagne, qui a aussi perdu des recettes.",r:["borbely2019"],l:"etude"}]},
   facts:[
    {t:"Une interdiction existe déjà, mais avec un seuil plus bas : depuis 2023, des vols intérieurs peuvent être interdits quand le train fait le trajet en moins de 2 h 30. Pour l'été 2026, la liste officielle compte 8 liaisons, dont Orly–Bordeaux, Orly–Lyon et Orly–Nantes.",r:["min_vols2026"],l:"mesure"},
    {t:"Le kérosène des vols commerciaux bénéficie d'une exonération européenne de taxe sur les carburants. En 2021, aucun accord entre États membres n'avait été conclu pour y renoncer sur les vols entre leurs pays.",r:["ricardo2021"],l:"mesure"}],
   evidence:[
    {t:"L'essentiel de la baisse des émissions viendrait de la baisse du nombre de passagers, et non d'avions plus économes.",r:["ricardo2021"],l:"projection"}],
-  open:"L'étude européenne porte sur une taxe appliquée dans toute l'Europe, pas en France seule. Les chiffres français portent sur un seuil de 2 h 30, pas de 4 heures."},
+  open:"L'étude européenne porte sur une taxe appliquée dans toute l'Europe, pas en France seule. Les chiffres français portent sur un seuil de 2 h 30, pas de 4 heures. Pour l'Allemagne, nous avons lu le résumé. En Suède, la taxe portait sur chaque passager, pas sur le kérosène."},
  airbnb:{
-  effects:{plus:[{t:"À Bordeaux, la réglementation mise en place par la ville a réduit le nombre de nuits réservées de 322 par mois et par quartier en moyenne, soit 43 %.",r:["bordeaux2023"],l:"etude"},
-   {t:"Une étude menée dans huit villes françaises montre que la présence d'Airbnb pousse les loyers à la hausse à Paris, Lyon et Montpellier. Elle ne trouve pas d'effet significatif dans les autres villes.",r:["ayouba2020"],l:"etude"}],
-   minus:[{t:"À Bordeaux, la règle a aussi fait baisser l'activité de personnes qu'elle ne visait pas, comme celles qui louent leur logement de temps en temps. Les auteurs parlent d'effets non voulus.",r:["bordeaux2023"],l:"etude"}]},
+  effects:{plus:[{t:"Les nuits louées à des touristes diminuent : −43 % à Bordeaux après la réglementation.",r:["bordeaux2023"],l:"etude"},
+   {t:"Les loyers peuvent moins augmenter : Airbnb les pousse à la hausse à Paris, Lyon et Montpellier.",r:["ayouba2020"],l:"etude"}],
+   minus:[{t:"Des habitants qui louent de temps en temps sont aussi freinés : c'est arrivé à Bordeaux.",r:["bordeaux2023"],l:"etude"},
+   {t:"Moins de logements sont construits : aux États-Unis, les permis ont baissé de 11 % après ces règles.",r:["bekkerman2023"],l:"etude"}]},
   facts:[
    {t:"La location de sa résidence principale à des touristes est limitée à 120 jours par an. Une commune peut abaisser ce plafond à 90 jours.",r:["sp_meubles"],l:"mesure"}],
   evidence:[
    {t:"Les auteurs de l'étude de Bordeaux estiment qu'une même règle appliquée partout produit des effets non souhaités : les résultats dépendent beaucoup de chaque ville.",r:["bordeaux2023"],l:"etude"}],
   open:"L'étude de Bordeaux mesure le nombre de nuits louées, pas l'effet sur les loyers ni sur le nombre de logements disponibles. Pour l'étude sur les loyers, nous avons lu le résumé publié par les auteurs, pas l'article complet."},
  logement_social:{
-  effects:{plus:[{t:"Vivre en HLM représentait en 2006 un avantage moyen de 261 € par mois par rapport à un logement privé équivalent (394 € en région parisienne). L'essentiel, 227 €, profite au niveau de vie des ménages.",r:["insee_hlm"],l:"etude"}],
-   minus:[{t:"Selon une note du Conseil d'analyse économique (2013), le parc social « tend à évincer le parc privé » quand les terrains manquent, car les deux sont « en concurrence sur le foncier ». La baisse des loyers privés ne serait que « transitoire ».",r:["cae10"],l:"avis"}]},
+  effects:{plus:[{t:"Le niveau de vie des locataires augmente : en 2006, un HLM leur faisait gagner 261 € par mois en moyenne.",r:["insee_hlm"],l:"etude"},
+   {t:"Les enfants mieux logés réussissent mieux à l'école : en France, vivre trop nombreux dans un logement leur nuit.",r:["goux2005"],l:"etude"}],
+   minus:[{t:"Moins de logements privés sont construits : les logements sociaux en remplacent une partie, selon une thèse française.",r:["chapelle2017"],l:"etude"},
+   {t:"La mixité progresse peu : la loi SRU a construit des HLM, mais sans attirer beaucoup plus de ménages modestes.",r:["chapelle2025"],l:"etude"}]},
   facts:[
    {t:"La France comptait 5,4 millions de logements sociaux au 1er janvier 2025.",r:["sdes_lls"],l:"mesure"},
    {t:"En 2025, 117 689 logements sociaux ont été agréés (autorisés, avec des aides publiques), en hausse par rapport à 2024. La proposition en demande au moins 150 000 par an.",r:["senat476"],l:"mesure"}],
   evidence:[
    {t:"L'étude publiée par l'INSEE montre aussi que les HLM sont en moyenne un peu plus grands, mais situés dans des quartiers plus pauvres, et qu'ils ne bénéficient pas qu'aux ménages les plus modestes.",r:["insee_hlm"],l:"etude"}],
-  open:"Les montants datent de 2006. L'effet d'une construction massive dépend surtout des terrains disponibles et de l'endroit où l'on construit."},
+  open:"Les montants datent de 2006. L'effet d'une construction massive dépend surtout des terrains disponibles et de l'endroit où l'on construit. Pour les études de Sciences Po et celle sur l'école, nous avons lu les résumés."},
  pensions_inflation:{
   effects:{plus:[{t:"Le niveau de vie des retraités progresse : +3,5 % en 2024, et moins d'entre eux sont pauvres.",r:["insee_pauvrete"],l:"mesure"},
    {t:"Des vies peuvent être sauvées : au Chili, une pension de base a réduit la mortalité de retraités pauvres.",r:["miglino2022"],l:"etude"}],
@@ -1661,9 +1757,10 @@ const SCI = {
    {t:"L'évaluation française confirme « l'absence d'effet avéré sur les apprentissages ».",r:["min_uniforme2026"],l:"etude"}],
   open:"L'évaluation française est ici citée d'après la réponse du ministère : nous n'avons pas pu lire le rapport complet. Les études américaines ne se transposent pas directement à la France."},
  regul:{
-  effects:{plus:[{t:"En France, la régularisation de 1981 a augmenté l'emploi et les salaires des hommes peu qualifiés, français comme immigrés, et la richesse produite de plus de 1 %. Une fois en règle, les travailleurs peuvent changer d'employeur et négocier leur salaire.",r:["borjas_edo2023"],l:"etude"},
-   {t:"En Espagne, la régularisation d'environ 600 000 personnes en 2005 a rapporté près de 4 000 € de cotisations par an et par personne régularisée. Les auteurs ne constatent pas d'« appel d'air ».",r:["monras2020"],l:"etude"}],
-   minus:[{t:"La même étude espagnole constate une baisse de l'emploi total : pour deux personnes régularisées, un peu moins d'un emploi a disparu dans les deux ans et demi suivants. Ces emplois étaient non déclarés et peu qualifiés.",r:["monras2020"],l:"etude"}]},
+  effects:{plus:[{t:"L'emploi et les salaires des moins qualifiés ont augmenté en France après la régularisation de 1981.",r:["borjas_edo2023"],l:"etude"},
+   {t:"Plus de cotisations sont payées : près de 4 000 € par an et par personne régularisée, en Espagne.",r:["monras2020"],l:"etude"}],
+   minus:[{t:"Des emplois non déclarés disparaissent : un peu moins d'un emploi pour deux personnes régularisées, en Espagne.",r:["monras2020"],l:"etude"},
+   {t:"L'immigration irrégulière ne recule pas durablement : c'est ce qu'on a observé aux États-Unis après 1986.",r:["orrenius2001"],l:"etude"}]},
   facts:[
    {t:"Une régularisation existe déjà pour les métiers en tension, sous conditions et au cas par cas. Elle est prévue jusqu'au 31 décembre 2026.",r:["sp_tension"],l:"mesure"},
    {t:"Ce dispositif a donné lieu à 58 décisions favorables en 2024 et à 1 476 en 2025.",r:["senat117"],l:"mesure"}],
@@ -1671,8 +1768,10 @@ const SCI = {
    {t:"Selon les premiers chiffres du ministère de l'Intérieur, les demandes semblent surtout s'être déplacées depuis la régularisation ordinaire, sans forte hausse au total.",r:["senat117"],l:"avis"}],
   open:"Les études portent sur des régularisations massives, dans la France de 1981 et l'Espagne de 2005. La proposition vise certains métiers seulement : ses effets pourraient être différents."},
  vote_etrangers:{
-  effects:{plus:[{t:"En Norvège, les étrangers peuvent voter aux élections locales après trois ans de résidence. Ceux qui ont pu voter plus tôt ont davantage voté ensuite, surtout ceux venus de dictatures ou de démocraties fragiles.",r:["ferwerda2020"],l:"etude"}],
-   minus:[{t:"En Suède, les étrangers venus de pays riches demandent moins souvent la nationalité quand ils ont déjà le droit de vote local. C'est l'inverse pour les réfugiés et les personnes venues de pays pauvres.",r:["bale2023"],l:"etude"}]},
+  effects:{plus:[{t:"Les étrangers participent plus ensuite : c'est l'effet mesuré en Norvège pour ceux qui ont voté plus tôt.",r:["ferwerda2020"],l:"etude"},
+   {t:"Les écoles et l'aide aux familles reçoivent plus d'argent, là où les étrangers sont nombreux, en Suède.",r:["vernby2013"],l:"etude"}],
+   minus:[{t:"Certains demandent moins la nationalité : en Suède, c'est le cas des étrangers venus de pays riches.",r:["bale2023"],l:"etude"},
+   {t:"L'intégration ne progresse pas toujours : en Suède, voter plus tôt n'a changé ni la nationalité ni la participation.",r:["ifau2018"],l:"etude"}]},
   facts:[
    {t:"Aujourd'hui, la Constitution réserve le droit de vote des étrangers aux élections municipales « aux seuls citoyens de l'Union résidant en France » (article 88-3).",r:["constit883"],l:"mesure"},
    {t:"Selon une étude du Sénat de 2011, la Belgique, le Danemark, le Luxembourg, les Pays-Bas et la Suède accordaient ce droit à tous les étrangers après plusieurs années de résidence.",r:["senat_lc218"],l:"mesure"}],
@@ -1691,8 +1790,10 @@ const SCI = {
    {t:"En Floride, le passage à la justice des adultes à 18 ans ne fait baisser la délinquance que d'environ 2 % à cet âge.",r:["leemccrary2016"],l:"etude"}],
   open:"Les études ne sont pas d'accord entre elles, et la justice de ces pays est différente de la nôtre. En Finlande, l'effet disparaît ensuite. Pour l'Allemagne et la revue de neuf études, nous avons lu le résumé."},
  dpe:{
-  effects:{plus:[{t:"L'interdiction peut réduire le nombre de logements à louer. Selon le Sénat, près de 250 000 logements loués et classés G étaient concernés au 1er janvier 2025. En novembre 2026, une rapporteure de sa commission des finances s'inquiétait d'une « chute brutale de l'offre locative » si les travaux ne vont pas assez vite.",r:["senat478","senat_logement27"],l:"avis"}],
-   minus:[{t:"Les logements mal isolés exposent leurs occupants à des températures basses, « qui peuvent engendrer des maladies cardiovasculaires et respiratoires ». Rénover ces logements a des effets positifs sur la santé.",r:["cae81"],l:"synthese"}]},
+  effects:{plus:[{t:"Des logements restent à louer : près de 250 000 étaient classés G et loués au 1er janvier 2025.",r:["senat478"],l:"mesure"},
+   {t:"Des propriétaires évitent des travaux moins utiles que prévu : isoler réduit la consommation de 5 % à 6,6 % en France.",r:["insee_isol25"],l:"etude"}],
+   minus:[{t:"La santé des occupants est moins protégée : le froid favorise des maladies du cœur et des poumons.",r:["cae81"],l:"synthese"},
+   {t:"Les locataires les plus mal logés paient plus de chauffage : isoler peut réduire leur consommation de gaz de 13 %.",r:["insee_isol25"],l:"etude"}]},
   facts:[
    {t:"Les logements classés G ne peuvent plus être loués depuis le 1er janvier 2025. L'interdiction est prévue pour les logements F en 2028 et E en 2034.",r:["senat_logement27"],l:"mesure"},
    {t:"Dans le parc locatif privé, le nombre de « passoires thermiques » est passé de 1,6 million en 2022 à 1,3 million en 2024. Cette baisse ne vient pas forcément de travaux : elle peut aussi « s'expliquer par une sortie de ces logements du marché locatif ».",r:["senat478"],l:"mesure"}],
@@ -1700,21 +1801,23 @@ const SCI = {
    {t:"En 2024, un rapport du Sénat relevait qu'« aucun élément chiffré » ne permettait encore d'établir formellement un lien entre l'interdiction et la baisse de l'offre. Les notaires constataient toutefois plus de ventes de ces logements.",r:["senat586"],l:"avis"},
    {t:"Sans aide publique, seuls 5 % des logements sont rentables à rénover pour leurs propriétaires, si l'on tient compte de tous les obstacles. Un bailleur peut difficilement répercuter le coût des travaux sur le loyer.",r:["cae81"],l:"projection"},
    {t:"Rénover 55 % des logements réduirait les émissions de CO2 du logement d'environ 70 % par rapport à 2018.",r:["cae81"],l:"projection"}],
-  open:"L'effet propre de l'interdiction sur le nombre de logements à louer n'est pas encore mesuré avec précision. L'effet d'un assouplissement dépend de sa forme (délai, exceptions, suppression), que l'énoncé de la proposition ne précise pas."},
+  open:"L'effet propre de l'interdiction sur le nombre de logements à louer n'est pas encore mesuré avec précision. L'effet d'un assouplissement dépend de sa forme (délai, exceptions, suppression), que l'énoncé de la proposition ne précise pas. L'étude de l'INSEE porte sur des maisons occupées par leur propriétaire."},
  services_ruraux:{
-  effects:{plus:[{t:"Quand une commune perd des équipements, le mécontentement augmente : selon une étude du Conseil d'analyse économique, celles qui ont perdu leur lycée ou des équipements de santé ont eu plus de risque de connaître un événement « Gilets jaunes ». Les fermetures de lycées s'accompagnent aussi de plus d'anxiété.",r:["cae55"],l:"etude"}],
-   minus:[{t:"Toutes les réorganisations ne nuisent pas : la transformation de bureaux de poste en agences communales ou en points relais a stabilisé leur activité, « sans occasionner d'impact négatif sur le bien-être local ». Une suspension générale pourrait aussi bloquer ce type de changement.",r:["cepremap2024"],l:"etude"},
-   {t:"La Cour des comptes juge que la « rationalisation des implantations physiques » est « indispensable à une gestion plus efficiente », à condition de mieux la préparer et d'accompagner les habitants.",r:["cc_rural2019"],l:"avis"}]},
+  effects:{plus:[{t:"La colère peut diminuer : les communes qui ont perdu des équipements ont eu plus souvent des « Gilets jaunes ».",r:["cae55"],l:"etude"},
+   {t:"Les élèves sont protégés : au Danemark, fermer leur école a fait baisser leurs résultats pendant quelque temps.",r:["beuchert2016"],l:"etude"}],
+   minus:[{t:"Changer de forme n'est pas toujours mauvais : des bureaux de poste devenus agences communales gardent leur activité.",r:["cepremap2024"],l:"etude"},
+   {t:"Garder tous les points de service coûte cher : 304 millions d'euros en 2024 pour La Poste.",r:["arcep2025"],l:"mesure"}]},
   facts:[
    {t:"Le réseau France Services compte 2 865 lieux d'accueil. 99,7 % des Français habitent à moins de vingt minutes de l'un d'eux.",r:["senat772"],l:"mesure"},
    {t:"Par rapport au nombre d'habitants, les services publics restent « globalement » denses dans les territoires ruraux, mais cela varie beaucoup selon les services.",r:["cc_rural2019"],l:"avis"}],
   evidence:[
    {t:"L'étude du Conseil d'analyse économique met en évidence un lien, pas une cause certaine : ses auteurs précisent que leur méthode ne permet pas de prouver un lien de cause à effet.",r:["cae55"],l:"etude"}],
-  open:"Nous n'avons pas trouvé, dans ces documents, le coût d'une suspension générale des fermetures. L'effet dépend du type de service (école, poste, trésorerie) et de ce qui le remplace."},
+  open:"Nous n'avons pas trouvé, dans ces documents, le coût d'une suspension générale des fermetures. L'effet dépend du type de service (école, poste, trésorerie) et de ce qui le remplace. L'étude danoise montre un effet qui s'atténue avec le temps."},
  vie_chere_om:{
-  effects:{plus:[{t:"Un encadrement existe déjà pour certains produits : le « bouclier qualité-prix ». Entre 2018 et 2019, le prix maximal de ces paniers a baissé de 5 % en Guyane à 12 % à La Réunion.",r:["adlc2019"],l:"mesure"},
-   {t:"En Martinique, le prix maximal du panier de 101 articles est passé de 365 € en 2013 à 306 € en 2022.",r:["an698"],l:"mesure"}],
-   minus:[{t:"L'encadrement peut s'accompagner de rayons vides : selon les produits, les taux de rupture varient « entre 15 % et 30 % ». Il ne couvre aussi qu'une petite partie des achats, par exemple environ 3 % des références d'un hypermarché à La Réunion.",r:["an698"],l:"avis"}]},
+  effects:{plus:[{t:"Le prix maximal de certains produits a baissé : de 5 % en Guyane à 12 % à La Réunion, entre 2018 et 2019.",r:["adlc2019"],l:"mesure"},
+   {t:"En Martinique, le panier de 101 articles est passé de 365 € en 2013 à 306 € en 2022.",r:["an698"],l:"mesure"}],
+   minus:[{t:"Des rayons sont parfois vides : entre 15 % et 30 % des produits encadrés manquent.",r:["an698"],l:"mesure"},
+   {t:"L'inflation ne baisse pas durablement : en Argentine, les marques ont lancé d'autres produits plus chers.",r:["aparicio2021"],l:"etude"}]},
   facts:[
    {t:"En 2022, les prix étaient plus élevés qu'en métropole de 9 % à La Réunion à 16 % en Guadeloupe. Pour l'alimentation, l'écart allait de 30 % à 42 %.",r:["insee1958"],l:"mesure"}],
   evidence:[
@@ -1742,33 +1845,38 @@ const SCI = {
    {t:"La même étude montre que les parents dont les allocations ont baissé ont travaillé davantage, surtout en heures supplémentaires. Le gain de salaire a été proche de l'argent perdu.",r:["elmallakh2023"],l:"etude"}],
   open:"En 2022, un rapport du Sénat estimait qu'aucune étude n'avait mis en évidence de lien direct entre cette baisse et la natalité ; l'étude citée ici est parue après. Nous en avons lu le résumé, pas l'article complet."},
  prix_planchers:{
-  effects:{plus:[{t:"Un prix garanti soutient la production. En Chine, où l'État garantit un prix minimum pour le riz et le blé, une hausse de 10 % de ce prix en 2012 aurait augmenté la part de blé produite dans le pays de 6 points et le revenu tiré du riz.",r:["qian2020"],l:"projection"}],
-   minus:[{t:"L'effet sur le revenu n'est pas assuré : dans la même étude, le revenu tiré du blé baisse, car les coûts de production augmentent. Les auteurs conseillent plutôt des aides directes au revenu.",r:["qian2020"],l:"projection"},
-   {t:"En Europe, les prix garantis ont conduit à produire trop de lait au début des années 1980 (environ 1 million de tonnes de beurre en stock). Le lait a absorbé jusqu'à un tiers du budget agricole européen.",r:["senat556","te_pac"],l:"mesure"},
-   {t:"Un prix fixé seulement en France, au-dessus du prix mondial ou européen, pourrait pousser les acheteurs à se fournir à l'étranger, selon un rapport de l'Assemblée nationale.",r:["an2403"],l:"avis"}]},
+  effects:{plus:[{t:"Le revenu augmente : en Inde, les paysans qui vendent au prix garanti gagnent 23 % de plus avec le riz.",r:["icar48"],l:"etude"},
+   {t:"La production augmente : en Europe, les prix garantis ont assuré l'approvisionnement dans les années 1960 et 1970.",r:["te_pac"],l:"synthese"}],
+   minus:[{t:"On peut produire trop : au début des années 1980, l'Europe avait 1 million de tonnes de beurre en stock.",r:["senat556","te_pac"],l:"mesure"},
+   {t:"Les clients paient plus, surtout les plus pauvres : c'est l'effet du prix garanti du lait au Canada.",r:["repa2018"],l:"etude"}]},
   facts:[
    {t:"Entre 1962 et 1992, la politique agricole européenne reposait sur des prix garantis. Ils ont fortement baissé en 1992 et ont été remplacés par des aides directes.",r:["te_pac"],l:"mesure"}],
   evidence:[
-   {t:"Dans les années 1960 et 1970, ce système a rempli ses objectifs : produire plus et assurer l'approvisionnement. C'est ensuite qu'il est devenu trop coûteux.",r:["te_pac"],l:"synthese"}],
-  open:"Le système chinois et l'ancien système européen reposaient sur des achats par la puissance publique. L'énoncé de la proposition ne précise ni qui paierait, ni pour quels produits, ni à quel niveau de prix."},
+   {t:"Dans les années 1960 et 1970, ce système a rempli ses objectifs : produire plus et assurer l'approvisionnement. C'est ensuite qu'il est devenu trop coûteux.",r:["te_pac"],l:"synthese"},
+   {t:"Un prix fixé seulement en France pourrait pousser les acheteurs à se fournir à l'étranger, selon un rapport de l'Assemblée nationale.",r:["an2403"],l:"avis"}],
+  open:"Dans ces pays, l'État achète les produits ou limite la production : ce n'est pas prévu dans la proposition. En Inde, le prix garanti a aussi épuisé des nappes d'eau. La proposition ne précise ni les produits, ni le niveau des prix."},
  clauses_miroirs:{
-  effects:{plus:[{t:"Une étude de cas (interdiction du glyphosate dans les fruits et légumes) conclut que ces clauses amélioreraient légèrement le revenu des agriculteurs européens et le bilan environnemental mondial de l'alimentation.",r:["gohin2024"],l:"projection"}],
-   minus:[{t:"Selon la même étude, les ménages européens paieraient leur alimentation plus cher.",r:["gohin2024"],l:"projection"},
-   {t:"Une mesure limitée à un seul produit peut déplacer le problème : les producteurs étrangers peuvent utiliser un autre pesticide interdit en Europe. Les contrôles aux frontières sont aussi jugés trop peu nombreux.",r:["an627"],l:"avis"}]},
+  effects:{plus:[{t:"Moins de pesticides dans l'assiette : en 2017, 7,6 % des aliments importés dépassaient les limites, contre 2,6 % des aliments européens.",r:["efsa2017"],l:"mesure"},
+   {t:"Des paysans étrangers peuvent y gagner : au Sénégal, vendre selon des normes plus strictes a réduit la pauvreté.",r:["maertens2009"],l:"etude"}],
+   minus:[{t:"Les pays pauvres vendent moins : les règles sanitaires réduisent leurs exportations vers les pays riches, surtout vers l'Europe.",r:["disdier2007"],l:"etude"},
+   {t:"Les prix peuvent monter : en Afrique, ces règles augmentent celui des aliments d'environ 13 %.",r:["cadot2012"],l:"etude"}]},
   facts:[
    {t:"Des mesures existent déjà au cas par cas. Un arrêté français du 5 janvier 2026 a suspendu l'importation d'aliments contenant des résidus de cinq pesticides interdits dans l'Union européenne.",r:["senat762"],l:"mesure"}],
   evidence:[
-   {t:"Une interdiction décidée par la France seule est fragile : en juin 2026, une commission du Sénat a jugé la suspension du bœuf brésilien, prévue dans un projet de loi, « contraire au cadre juridique européen ».",r:["senat762"],l:"avis"}],
-  open:"L'étude porte sur un seul pesticide et sur des règles européennes, pas françaises. Nous en avons lu le résumé, pas l'article complet. La proposition parle des produits interdits en France, une liste parfois plus longue que celle de l'Union européenne."},
+   {t:"Une interdiction décidée par la France seule est fragile : en juin 2026, une commission du Sénat a jugé la suspension du bœuf brésilien, prévue dans un projet de loi, « contraire au cadre juridique européen ».",r:["senat762"],l:"avis"},
+   {t:"Une étude de cas sur le glyphosate prévoit un léger gain pour les agriculteurs européens, et une alimentation un peu plus chère.",r:["gohin2024"],l:"projection"}],
+  open:"Ces études portent sur des règles sanitaires en général, pas sur des clauses miroirs, encore très rares. Pour le Sénégal, nous avons lu le résumé. Une mesure limitée à un seul produit peut aussi déplacer le problème."},
  cantines_fr:{
-  effects:{plus:[{t:"Selon une commission du Sénat (2026), la restauration collective « peut servir de levier à la souveraineté alimentaire ». La marge est surtout dans les fruits et légumes : 43 % viennent de France, contre 71 % pour la viande (chiffres de la profession).",r:["senat762"],l:"avis"}],
-   minus:[{t:"Imposer une origine française expose à des procès. Selon la même commission, les préférences locales ou nationales présentent « un risque élevé d'inconventionnalité et d'inconstitutionnalité » : elles pourraient être contraires au droit européen et à la Constitution.",r:["senat762"],l:"avis"},
-   {t:"Des élus locaux ont aussi alerté sur les « difficultés d'approvisionnement » et la « complexité des procédures d'achat » pour les cantines.",r:["senat762"],l:"avis"}]},
+  effects:{plus:[{t:"Les producteurs choisis grandissent et embauchent : c'est l'effet d'un contrat public, mesuré au Brésil.",r:["ferraz2015"],l:"etude"},
+   {t:"Les enfants mangent plus de légumes : +37 % dans des écoles de Floride qui achètent à des fermes locales.",r:["f2s2017"],l:"etude"}],
+   minus:[{t:"L'argent public achète moins de choses quand il favorise les entreprises proches : jusqu'à 8 % de moins en France.",r:["garcia2024"],l:"etude"},
+   {t:"Les produits français manquent : 43 % seulement des fruits et légumes des cantines viennent de France.",r:["senat762"],l:"mesure"}]},
   facts:[
    {t:"Depuis le 19 août 2026, les nouveaux contrats des cantines publiques doivent prévoir uniquement des produits de l'Union européenne ou de quelques pays et territoires associés, sauf si l'offre est insuffisante (règle non applicable en outre-mer). Il s'agit d'une préférence européenne, pas française.",r:["macantine2026"],l:"mesure"}],
   evidence:[
-   {t:"L'étude d'impact du Gouvernement, citée par le Sénat, estime que les produits venus de l'extérieur de l'Union européenne représentent environ 10 % des achats de la restauration collective.",r:["senat762"],l:"projection"}],
-  open:"Ces documents ne chiffrent pas l'effet d'un minimum français sur les prix des repas ou le revenu des agriculteurs. La proposition ne précise pas la part demandée."},
+   {t:"L'étude d'impact du Gouvernement, citée par le Sénat, estime que les produits venus de l'extérieur de l'Union européenne représentent environ 10 % des achats de la restauration collective.",r:["senat762"],l:"projection"},
+   {t:"Le Sénat (2026) avertit qu'une préférence nationale risque d'être contraire aux règles européennes et à la Constitution.",r:["senat762"],l:"avis"}],
+  open:"Aucune étude ne mesure l'effet d'un minimum français sur le prix des repas. En Floride, le programme comprenait aussi des activités pour les élèves ; nous l'avons lu dans la présentation de l'université. Pour le Brésil et l'Espagne, nous avons lu les résumés."},
  priorite:{
   effects:{plus:[{t:"Des étrangers trouvent plus vite un emploi : au Danemark, leur taux d'emploi a presque doublé la première année.",r:["iza16077"],l:"etude"},
    {t:"Moins d'étrangers arrivent : environ 5 000 de moins par an au Danemark, après la baisse des aides.",r:["agersnap2020"],l:"etude"}],
@@ -1781,14 +1889,16 @@ const SCI = {
    {t:"Les deux études citées plus bas portent sur une réforme danoise de 2002, qui a baissé les aides aux réfugiés. Elle a été supprimée dix ans plus tard, avec les effets inverses à court terme.",r:["iza16077"],l:"etude"}],
   open:"La réforme danoise visait les seuls réfugiés et le montant des aides. Elle ne dit rien d'une priorité pour les logements sociaux ou les emplois. Choisir qui doit être prioritaire relève d'un choix politique."},
  droitfr:{
-  effects:{plus:[{t:"Le Parlement retrouverait une marge de décision. Selon la commission des lois du Sénat (2023), son action sur l'immigration est « excessivement contrainte » par des règles supérieures à la loi, dont les règles européennes.",r:["senat174"],l:"avis"}],
-   minus:[{t:"La même commission estime qu'une telle mesure exposerait la France à une procédure devant la justice européenne et donnerait l'image d'un « partenaire peu fiable ».",r:["senat174"],l:"avis"},
-   {t:"Ne pas appliquer une décision européenne peut coûter cher : la Pologne a dû payer environ 320 millions d'euros pour ne pas avoir suspendu sa réforme de la justice.",r:["tue_pologne"],l:"mesure"}]},
+  effects:{plus:[{t:"Le Parlement peut changer plus de règles : depuis le Brexit, le Royaume-Uni a modifié ou supprimé 2 700 textes européens.",r:["ukreul26"],l:"mesure"},
+   {t:"Des lois dépendraient moins de l'Europe : en 2006, 13,3 % des lois françaises contenaient une règle européenne.",r:["brouard2012","ps_80lois"],l:"etude"}],
+   minus:[{t:"Des amendes sont possibles : environ 320 millions d'euros pour la Pologne, 200 millions pour la Hongrie.",r:["tue_pologne","cjue_hongrie24"],l:"mesure"},
+   {t:"Des aides européennes peuvent être bloquées : la Hongrie en a perdu l'accès à une partie depuis 2022.",r:["pe_hongrie25"],l:"mesure"}]},
   facts:[
    {t:"En France, les juges peuvent déjà faire passer la Constitution avant une règle européenne, mais seulement dans des cas limités. Fin 2023, le Conseil constitutionnel ne l'avait fait qu'une fois, en 2021, selon un rapport du Sénat.",r:["senat174"],l:"mesure"}],
   evidence:[
-   {t:"Une révision de la Constitution a été proposée en 2023. La commission des lois du Sénat a jugé que le mécanisme prévu présentait « plus d'inconvénients que d'avantages », tout en appelant à poursuivre la réflexion.",r:["senat174"],l:"avis"}],
-  open:"Les effets dépendent de la forme choisie : primauté de la Constitution seule ou de toutes les lois, sur tous les sujets ou sur quelques-uns. L'énoncé de la proposition ne le précise pas."},
+   {t:"Une révision de la Constitution a été proposée en 2023. La commission des lois du Sénat a jugé que le mécanisme prévu présentait « plus d'inconvénients que d'avantages », tout en appelant à poursuivre la réflexion.",r:["senat174"],l:"avis"},
+   {t:"La commission des lois du Sénat (2023) juge le Parlement trop limité par les règles européennes sur l'immigration, mais estime qu'une telle mesure exposerait la France à un procès.",r:["senat174"],l:"avis"}],
+  open:"Les effets dépendent de la forme choisie : primauté de la Constitution seule ou de toutes les lois, sur tous les sujets ou sur quelques-uns. L'énoncé de la proposition ne le précise pas. Le Royaume-Uni a quitté l'Union européenne, ce que la proposition ne prévoit pas."},
  sixieme:{
   effects:{plus:[{t:"La santé et l'économie se portent mieux dans les régimes parlementaires, en moyenne, selon une étude mondiale.",r:["gerring2009"],l:"etude"},
    {t:"La croissance est plus forte : 0,6 à 1,2 point de plus par an que dans les régimes présidentiels.",r:["mcmanus2017"],l:"etude"}],
@@ -1800,9 +1910,10 @@ const SCI = {
    {t:"L'instabilité de la IVe République ne vient pas seulement de sa Constitution : l'Élysée l'explique par le scrutin proportionnel et par une pratique ajoutée ensuite, la double investiture des gouvernements.",r:["elysee_1946"],l:"avis"}],
   open:"Ces études comparent des pays très différents et montrent un lien, pas une cause certaine. La France a un régime mixte, ni tout à fait parlementaire ni tout à fait présidentiel. Tout dépend du texte de la nouvelle Constitution, qui n'est pas précisé."},
  ref_immig:{
-  effects:{plus:[{t:"Le vote direct rapproche les décisions de l'opinion : dans les États américains où les citoyens peuvent proposer une loi, les décisions correspondent plus souvent à l'avis de la majorité.",r:["matsusaka2017"],l:"synthese"}],
-   minus:[{t:"Un tel vote peut avoir des effets imprévus. En 2014, les Suisses ont voté pour limiter l'immigration. L'Union européenne a réduit l'accès de la Suisse à son programme de recherche jusqu'à fin 2016, et la participation suisse a reculé pour la première fois.",r:["sbfi2018"],l:"mesure"},
-   {t:"Après le vote suisse de 2009 sur les minarets, les étrangers se sont installés moins souvent dans les communes devenues plus hostiles (environ −60 % au début). L'effet a disparu après cinq mois.",r:["bale_minarets"],l:"etude"}]},
+  effects:{plus:[{t:"Les décisions suivent plus souvent l'avis de la majorité, dans les États américains où les citoyens votent les lois.",r:["matsusaka2017"],l:"synthese"},
+   {t:"Les électeurs sont mieux informés : en Suisse, ils le sont davantage là où ils votent le plus souvent.",r:["benzstutzer2002"],l:"etude"}],
+   minus:[{t:"Des accords peuvent être remis en cause : après son vote de 2014, la Suisse a perdu une partie des programmes de recherche européens.",r:["sbfi2018"],l:"mesure"},
+   {t:"Des étrangers se sentent moins bien accueillis : après le vote sur les minarets en 2009, ils ont évité certaines communes suisses.",r:["bale_minarets"],l:"etude"}]},
   facts:[
    {t:"L'article 11 de la Constitution permet un référendum sur l'organisation des pouvoirs publics, la politique économique, sociale ou environnementale et certains traités. L'immigration n'y est pas citée.",r:["constit11"],l:"mesure"},
    {t:"En avril 2024, le Conseil constitutionnel a jugé qu'une réforme des prestations sociales des étrangers relevait bien de la politique sociale. Il a toutefois refusé la proposition, contraire à la Constitution sur un autre point.",r:["cc_rip6"],l:"mesure"}],
@@ -1810,26 +1921,34 @@ const SCI = {
    {t:"Selon une revue d'études sur les États-Unis et la Suisse, les votes déclenchés par les citoyens vont de pair avec des choix plus conservateurs sur les questions de société.",r:["matsusaka2017"],l:"synthese"}],
   open:"Ces études portent sur la Suisse et les États-Unis, où ces votes sont fréquents. L'effet d'un référendum français dépendrait surtout de la question posée et de la réponse, que la proposition ne précise pas."},
  voile_sorties:{
-  effects:{plus:[{t:"Une règle unique serait plus claire. Selon un rapport du Sénat (2019), le droit actuel entraîne des décisions différentes entre les écoles d'une même commune, « difficilement compréhensibles pour les parents d'élèves et les élus locaux ».",r:["senat083"],l:"avis"}],
-   minus:[{t:"Des parents volontaires seraient écartés des sorties. En décembre 2025, le Défenseur des droits a estimé que le refus opposé à une mère voilée d'accompagner la classe de son enfant était une discrimination, faute de loi l'interdisant.",r:["ddd2025"],l:"avis"}]},
+  effects:{plus:[{t:"Les résultats scolaires de jeunes filles ont progressé après une première interdiction du voile à l'école, en 1994.",r:["iza12645"],l:"etude"},
+   {t:"Le sentiment d'être français s'est renforcé chez des femmes musulmanes après la loi de 2004, comme leur identité religieuse.",r:["fouka2020"],l:"etude"}],
+   minus:[{t:"Des études et des emplois sont perdus : c'est l'effet durable de la loi de 2004 sur des femmes musulmanes.",r:["montpetit2026","fouka2020"],l:"etude"},
+   {t:"Le sentiment d'être discriminé augmente, selon une étude sur la même loi.",r:["fouka2020"],l:"etude"}]},
   facts:[
    {t:"Aujourd'hui, les parents accompagnateurs ne sont pas soumis à la neutralité religieuse. Le Conseil d'État (2013) admet toutefois qu'on puisse leur recommander de ne pas montrer leurs croyances, si le bon fonctionnement de l'école l'exige.",r:["senat083"],l:"mesure"}],
   evidence:[
    {t:"Les études que nous avons trouvées portent sur les élèves, pas sur les parents, et elles se contredisent. L'une conclut que l'interdiction du voile à l'école, à partir de 1994, a amélioré les résultats des filles de familles musulmanes.",r:["iza12645"],l:"etude"},
-   {t:"Une étude plus récente (2026), qui connaît la religion des personnes interrogées, conclut l'inverse : une baisse importante du niveau d'études de ces filles, avec des effets durables sur l'emploi.",r:["montpetit2026"],l:"etude"}],
-  open:"Nous avons cherché une étude mesurant l'effet d'une telle interdiction sur les parents ou sur l'organisation des sorties, sans en trouver. Les deux effets présentés ici sont donc des avis d'institutions, pas des mesures."},
+   {t:"Une étude plus récente (2026), qui connaît la religion des personnes interrogées, conclut l'inverse : une baisse importante du niveau d'études de ces filles, avec des effets durables sur l'emploi.",r:["montpetit2026"],l:"etude"},
+   {t:"Selon un rapport du Sénat (2019), le droit actuel entraîne des décisions différentes entre les écoles d'une même commune.",r:["senat083"],l:"avis"},
+   {t:"Selon le Défenseur des droits (décembre 2025), refuser une mère voilée est une discrimination tant qu'aucune loi ne l'interdit.",r:["ddd2025"],l:"avis"}],
+  open:"Ces études portent sur les élèves, pas sur les parents qui accompagnent les sorties, et elles se contredisent. Aucune ne mesure l'effet de cette proposition."},
  otan:{
-  effects:{plus:[{t:"La France paierait moins. En 2011, la Cour des comptes évaluait à 61 millions d'euros par an le surcoût de la participation au commandement intégré, soit 23 % de plus que sans cette participation.",r:["cc_otan2012"],l:"mesure"},
-   {t:"Cette contribution doit augmenter : les versements de la France aux budgets de l'OTAN, de 203 millions d'euros en 2022, pourraient dépasser 830 millions en 2030. Tout ne dépend pas du commandement intégré.",r:["cc_otan2023"],l:"projection"}],
-   minus:[{t:"La France perdrait de l'influence. Selon la Cour des comptes, il est « indéniable » que sa pleine participation et l'envoi de 700 militaires supplémentaires ont accru son influence dans le commandement de l'OTAN.",r:["cc_otan2012"],l:"avis"}]},
+  effects:{plus:[{t:"La France paierait moins : ce commandement lui coûtait 61 millions d'euros de plus par an en 2011.",r:["cc_otan2012"],l:"mesure"},
+   {t:"La France pourrait encore agir avec ses alliés : elle l'a fait au Kosovo en 1999, sans ce commandement.",r:["cc_otan2012"],l:"mesure"}],
+   minus:[{t:"La France perdrait des postes : son retour lui a permis d'envoyer près de 700 militaires de plus dans les commandements.",r:["cc_otan2012"],l:"mesure"},
+   {t:"Un poste clé est en jeu : ce retour a donné à la France l'un des deux commandements suprêmes.",r:["cc_otan2012"],l:"mesure"}]},
   facts:[
    {t:"La France a quitté le commandement intégré en 1966, sans quitter l'OTAN, et l'a rejoint en 2009.",r:["cc_otan2023"],l:"mesure"}],
   evidence:[
-   {t:"L'influence de la France dans l'OTAN reste limitée : en 2022, elle n'occupait que 75 % des postes qui lui étaient attribués, l'un des taux les plus faibles parmi les alliés.",r:["cc_otan2023"],l:"mesure"}],
+   {t:"L'influence de la France dans l'OTAN reste limitée : en 2022, elle n'occupait que 75 % des postes qui lui étaient attribués, l'un des taux les plus faibles parmi les alliés.",r:["cc_otan2023"],l:"mesure"},
+   {t:"La Cour des comptes juge « indéniable » que ce retour a accru l'influence de la France dans l'OTAN.",r:["cc_otan2012"],l:"avis"}],
   open:"Les économies réelles dépendraient des conditions de sortie. L'effet sur la sécurité de la France et de l'Europe, en particulier depuis l'invasion de l'Ukraine, ne peut pas être mesuré à partir de ces documents."},
  israel:{
-  effects:{plus:[{t:"Des sanctions atteignent parfois leur but. Sur 455 cas de sanctions liées aux droits humains dans le monde depuis 1950, environ 40 % se sont terminés par un succès total ou partiel, 5 % par un accord et 15 % par un échec ; les autres continuent.",r:["felbermayr2024"],l:"synthese"}],
-   minus:[{t:"Les sanctions ont des effets négatifs, importants et souvent durables sur l'économie du pays visé, et peuvent y augmenter la pauvreté. Elles amènent rarement un État à arrêter une guerre déjà commencée.",r:["felbermayr2024"],l:"synthese"}]},
+  effects:{plus:[{t:"Des sanctions atteignent parfois leur but : environ 40 % ont réussi au moins en partie, sur 455 cas.",r:["felbermayr2024"],l:"etude"},
+   {t:"Le pays visé peut dépenser moins pour son armée : c'est arrivé en Iran entre 2013 et 2015.",r:["farzanegan2021"],l:"etude"}],
+   minus:[{t:"La population du pays visé s'appauvrit, souvent pour longtemps, et la guerre s'arrête rarement.",r:["felbermayr2024"],l:"etude"},
+   {t:"Les pays qui sanctionnent perdent des ventes : 60 milliards de dollars vers la Russie, de fin 2013 à mi-2015.",r:["crozet2016"],l:"etude"}]},
   facts:[
    {t:"En septembre 2025, la Commission européenne a proposé de suspendre les avantages commerciaux accordés à Israël. Cela concernerait 37 % des échanges ; les 63 % restants sont déjà soumis aux droits de douane ordinaires.",r:["ue_israel25"],l:"mesure"},
    {t:"Il faut l'accord d'une majorité qualifiée des États membres pour suspendre la partie commerciale, et l'unanimité pour tout l'accord. En avril 2026, cet accord n'avait pas été trouvé.",r:["te_israel26"],l:"mesure"}],
@@ -1837,14 +1956,16 @@ const SCI = {
    {t:"L'Union européenne est le premier partenaire commercial d'Israël, avec 32 % de ses échanges de marchandises (42,6 milliards d'euros en 2024).",r:["ue_israel25"],l:"mesure"}],
   open:"Les résultats sur les sanctions sont des moyennes mondiales : ils ne permettent pas de prévoir l'effet sur ce conflit. Nous n'avons pas trouvé de décision européenne plus récente qu'avril 2026 dans les sources consultées."},
  suppr493:{
-  effects:{plus:[{t:"Passer une loi sans vote déplaît. Dans trois expériences menées en France, les personnes interrogées sanctionnent le gouvernement qui utilise cette procédure. L'étude ne mesure pas l'effet d'une suppression.",r:["becher2022"],l:"etude"}],
-   minus:[{t:"Sans 49.3, un budget peut être plus difficile à adopter quand le Gouvernement n'a pas de majorité. Or l'absence de budget a un coût : fin 2024, l'OFCE prévoyait un déficit de 6,1 % à 6,4 % du PIB en 2025, au lieu de 5,3 %.",r:["ofce_ls24"],l:"projection"}]},
+  effects:{plus:[{t:"Les Français acceptent mieux une loi votée : ils sanctionnent un gouvernement qui se passe du vote.",r:["becher2022"],l:"etude"},
+   {t:"Les députés voteraient sur tous les textes : le 49.3 a servi 23 fois entre 2022 et 2024.",r:["an_fiche64"],l:"mesure"}],
+   minus:[{t:"Un budget bloqué coûte cher : 12 milliards d'euros après la chute du gouvernement fin 2024, selon le gouvernement suivant.",r:["senat_fin2506"],l:"mesure"},
+   {t:"Des gouvernements moins stables freinent l'économie, selon une étude sur 169 pays.",r:["imf_instab"],l:"etude"}]},
   facts:[
    {t:"Depuis 2008, le 49.3 peut être utilisé pour les budgets de l'État et de la Sécurité sociale, et pour un seul autre texte par session. Avant, il n'y avait pas de limite.",r:["an_fiche64"],l:"mesure"},
    {t:"Il a été utilisé 39 fois entre 1988 et 1993, et 23 fois entre 2022 et 2024.",r:["an_fiche64"],l:"mesure"}],
   evidence:[
    {t:"Le 49.3 n'évite pas toujours le blocage : fin 2024, son utilisation sur le budget de la Sécurité sociale a conduit au renversement du Gouvernement.",r:["an_fiche64"],l:"mesure"}],
-  open:"L'effet dépend des règles qui remplaceraient le 49.3 et de l'existence ou non d'une majorité à l'Assemblée. Pour l'étude sur l'opinion, nous avons lu le résumé, pas l'article complet."},
+  open:"L'effet dépend des règles qui remplaceraient le 49.3 et de l'existence ou non d'une majorité à l'Assemblée. Pour l'étude sur l'opinion, nous avons lu le résumé, pas l'article complet. Fin 2024, c'est l'usage du 49.3 lui-même qui a provoqué la chute du gouvernement : sa suppression n'aurait pas forcément évité ce coût."},
  av_public:{
   effects:{plus:[{t:"L'État dépenserait moins : environ 3 milliards d'euros sont prévus en 2027 pour France Télévisions et Radio France.",r:["senat_np_medias27"],l:"mesure"},
    {t:"La presse est plus libre dans les pays où l'État possède moins de médias, selon une étude sur 97 pays.",r:["djankov2001"],l:"etude"}],
@@ -1857,30 +1978,32 @@ const SCI = {
    {t:"Tous les services publics n'informent pas aussi bien : l'effet dépend de leur indépendance, de la part d'argent public et de leur audience.",r:["soroka2013"],l:"etude"}],
   open:"Aucune de ces études ne mesure la vente de chaînes publiques françaises, et nous avons lu leurs résumés. L'étude sur 97 pays compte aussi des pays peu démocratiques, où l'État contrôle les médias. L'économie réelle dépendrait des chaînes vendues."},
  subv_asso:{
-  effects:{plus:[{t:"Des économies sont possibles : en 2025, deux inspections de l'État ont proposé des mesures permettant d'économiser de 1 à 3 milliards d'euros.",r:["bdt_asso25"],l:"projection"},
-   {t:"Une partie de la baisse pourrait être compensée par des dons. Aux États-Unis, quand une association reçoit une subvention, elle cherche moins de dons : ceux-ci baissent d'environ 75 % du montant reçu. L'étude mesure donc l'effet d'une subvention versée, pas d'une subvention supprimée.",r:["andreoni2011"],l:"etude"}],
-   minus:[{t:"Les mêmes inspections préviennent que « toute économie vis-à-vis de ces acteurs aura des conséquences sur les associations en cause », et sur les services qu'elles rendent pour l'État ou les collectivités.",r:["bdt_asso25"],l:"avis"},
-   {t:"Selon une commission d'enquête du Sénat (2026), les associations en difficulté sont poussées à « se tourner vers des interlocuteurs moins identifiés » pour se financer.",r:["senat860"],l:"avis"}]},
+  effects:{plus:[{t:"L'argent public est économisé : les subventions nationales ont baissé de 2,2 milliards d'euros entre 2023 et 2024.",r:["senat860"],l:"mesure"},
+   {t:"Des associations recherchent plus de dons : aux États-Unis, celles qui reçoivent une aide publique en cherchent moins.",r:["andreoni2011"],l:"etude"}],
+   minus:[{t:"Des emplois disparaissent : les associations en ont perdu 12 305 en 2025, après des baisses de financement.",r:["bdt_ess26"],l:"mesure"},
+   {t:"Les bénévoles et les dons ne compensent pas : c'est ce qu'a montré l'Angleterre après les coupes de 2010.",r:["gibbons2022"],l:"etude"}]},
   facts:[
    {t:"En 2023, 314 000 associations, soit un quart du total, ont reçu 49 milliards d'euros de l'État et des collectivités.",r:["bdt_asso25"],l:"mesure"},
    {t:"Les subventions nationales ont déjà baissé de 2,2 milliards d'euros entre 2023 et 2024 (−18,8 %).",r:["senat860"],l:"mesure"}],
   evidence:[
-   {t:"Les inspections n'ont pas trouvé, « dans des proportions considérables », de dépenses « manifestement inutiles ou en doublon ». Cet argent sert surtout à mettre en œuvre des politiques publiques : aide sociale, handicap, hébergement d'urgence.",r:["bdt_asso25"],l:"avis"}],
-  open:"Nous avons lu le rapport des inspections à travers sa présentation par la Banque des Territoires, un organisme public. L'effet dépendrait surtout des associations concernées, que la proposition ne précise pas."},
+   {t:"Les inspections n'ont pas trouvé, « dans des proportions considérables », de dépenses « manifestement inutiles ou en doublon ». Cet argent sert surtout à mettre en œuvre des politiques publiques : aide sociale, handicap, hébergement d'urgence.",r:["bdt_asso25"],l:"avis"},
+   {t:"Deux inspections de l'État (2025) préviennent que toute économie aura des conséquences sur les services rendus par les associations.",r:["bdt_asso25"],l:"avis"}],
+  open:"Les emplois perdus en 2025 ont plusieurs causes : le lien avec la baisse des subventions n'est pas prouvé. En Angleterre, les coupes portaient sur les budgets locaux. L'effet dépendrait surtout des associations concernées."},
  pass_culture:{
-  effects:{plus:[{t:"L'État économiserait jusqu'à 137,5 millions d'euros par an : c'est la somme prévue pour ce volet dans le projet de budget pour 2027.",r:["ps_passculture"],l:"projection"},
-   {t:"Selon la Cour des comptes (2024), le Pass renforce surtout des habitudes « déjà bien établies ». Il risque donc de payer des achats que des jeunes auraient faits sans aide.",r:["cc_passculture"],l:"avis"}],
-   minus:[{t:"Des jeunes modestes perdraient cette aide : 68 % des jeunes des classes populaires ont activé leur Pass, contre 84 % de l'ensemble des jeunes de 18 ans.",r:["cc_passculture"],l:"mesure"},
-   {t:"Une partie des découvertes serait perdue : 38 % des anciens utilisateurs continuent les activités découvertes grâce au Pass. La Cour des comptes juge toutefois cet effet durable insuffisant.",r:["cc_passculture"],l:"mesure"}]},
+  effects:{plus:[{t:"L'État économiserait l'argent prévu : 137,5 millions d'euros dans le projet de budget pour 2027.",r:["ps_passculture"],l:"mesure"},
+   {t:"Une aide inégale prendrait fin : 68 % des jeunes modestes l'ont activée, contre 84 % de l'ensemble.",r:["cc_passculture"],l:"mesure"}],
+   minus:[{t:"Des jeunes liraient et sortiraient moins : en Italie, une aide semblable a eu l'effet inverse, surtout chez les plus modestes.",r:["baldin2024"],l:"etude"},
+   {t:"Des découvertes seraient perdues : 38 % des anciens utilisateurs continuent une activité découverte grâce au Pass.",r:["cc_passculture"],l:"mesure"}]},
   facts:[
    {t:"Le Pass donne aujourd'hui 50 € à 17 ans et 150 € à 18 ans. Une autre partie, collective, finance des sorties avec les classes : elle n'est pas concernée par cette proposition.",r:["sp_passculture","cc_passculture"],l:"mesure"}],
   evidence:[
    {t:"Les livres représentent 46 % des sommes dépensées, la musique 23 % et le cinéma 21 %.",r:["cc_passculture"],l:"mesure"}],
   open:"Le bilan de la Cour des comptes date d'avant la baisse du Pass (300 € à 18 ans à l'époque). Il souligne qu'aucune étude n'a comparé les pratiques des jeunes avant et après. Le budget définitif pour 2027 est examiné par le Conseil constitutionnel ; nous n'avons pas encore vérifié le montant final."},
  pass_sport:{
-  effects:{plus:[{t:"Si l'aide amène plus d'enfants dans les clubs, elle peut leur être utile : en Allemagne, les enfants inscrits dans un club de sport progressent un peu plus à l'école et dans leur comportement. L'étude porte sur l'inscription en club, pas sur une aide financière.",r:["iza6105"],l:"etude"}],
-   minus:[{t:"Une aide pour tous peut manquer sa cible. En Saxe (Allemagne), un bon d'inscription offert à tous les élèves de l'équivalent du CE2 n'a augmenté ni les inscriptions, ni l'activité physique. Il a surtout servi à des familles déjà inscrites.",r:["iza14246"],l:"etude"},
-   {t:"Le coût augmenterait. L'aide actuelle, réservée à certaines familles, a été budgétée à 39,2 millions d'euros en 2026.",r:["senat_sport27"],l:"mesure"}]},
+  effects:{plus:[{t:"Les enfants inscrits dans un club réussissent un peu mieux à l'école, en Allemagne.",r:["iza6105"],l:"etude"},
+   {t:"Leur comportement s'améliore aussi, selon la même étude allemande.",r:["iza6105"],l:"etude"}],
+   minus:[{t:"Une aide pour tous peut manquer sa cible : en Saxe (Allemagne), elle n'a pas augmenté les inscriptions.",r:["iza14246"],l:"etude"},
+   {t:"Le coût augmenterait : l'aide actuelle, réservée à certaines familles, coûte 39,2 millions d'euros en 2026.",r:["senat_sport27"],l:"mesure"}]},
   facts:[
    {t:"Pour l'année 2026-2027, l'aide est de 50 €. Elle va aux enfants de 6 à 17 ans dont le quotient familial (revenu pris en compte par la CAF) ne dépasse pas 699 €, ainsi qu'à des jeunes handicapés et à des étudiants boursiers.",r:["senat_sport27"],l:"mesure"}],
   evidence:[
@@ -1898,8 +2021,10 @@ const SCI = {
    {t:"Lors de l'essai de 2008, les classes moyennes et supérieures sont restées « très majoritaires » parmi les visiteurs.",r:["deps2009"],l:"mesure"}],
   open:"L'essai français n'a duré que six mois, et l'enquête britannique date de 2003 : l'effet à long terme est moins connu. La proposition ne dit pas comment les recettes perdues seraient remplacées."},
  cv_anonyme:{
-  effects:{plus:[{t:"En Suède, des candidatures anonymes ont permis à plus de femmes et de personnes d'origine non occidentale d'obtenir un entretien. Les femmes ont aussi été plus souvent embauchées.",r:["aslund2012"],l:"etude"}],
-   minus:[{t:"En France, un essai mené avec le service public de l'emploi a donné le résultat inverse : les entreprises qui recevaient des CV anonymes ont moins souvent reçu et embauché des candidats issus de minorités.",r:["behaghel2015"],l:"etude"}]},
+  effects:{plus:[{t:"Plus de personnes d'origine étrangère obtiennent un entretien, en Suède.",r:["aslund2012"],l:"etude"},
+   {t:"Plus de femmes obtiennent un entretien et sont embauchées, en Suède.",r:["aslund2012"],l:"etude"}],
+   minus:[{t:"L'effet peut s'inverser : en France, les candidats issus de minorités ont eu moins d'entretiens et d'embauches.",r:["behaghel2015"],l:"etude"},
+   {t:"L'entretien ne suffit pas : en Suède, les personnes issues de minorités n'ont pas été plus souvent embauchées.",r:["aslund2012"],l:"etude"}]},
   facts:[
    {t:"La loi du 31 mars 2006 a rendu le CV anonyme obligatoire à partir de 50 salariés, mais son décret d'application n'est jamais paru. Depuis 2015, il est facultatif.",r:["ce_cvanonyme","an_cvanonyme"],l:"mesure"}],
   evidence:[
@@ -1918,25 +2043,28 @@ const SCI = {
    {t:"Une grande partie de l'écart vient de métiers et d'entreprises différents. Des sanctions « à travail égal » ne changeraient pas cette partie.",r:["insee_focus377"],l:"mesure"}],
   open:"Ces deux études mesurent l'effet d'une obligation de transparence, pas de sanctions plus lourdes. L'étude britannique a été vérifiée dans son texte complet ; pour l'étude danoise, nous avons lu le résumé. Un projet de loi sur la transparence des salaires, qui applique une directive européenne, a été présenté en septembre 2026."},
  tribunaux_vif:{
-  effects:{plus:[{t:"En Espagne, l'ouverture de ces tribunaux a réduit de 61 % la durée des affaires. Les violences ont aussi été davantage signalées (environ +22 %).",r:["iza14936"],l:"etude"}],
-   minus:[{t:"La même étude ne trouve aucun effet sur le nombre de meurtres ni sur les violences les plus graves, pendant la période étudiée.",r:["iza14936"],l:"etude"},
-   {t:"Des tribunaux spécialisés moins nombreux pourraient éloigner les victimes du juge, selon un rapport remis au ministre de la Justice en 2025. Il recommande une justice spécialisée mais locale.",r:["rapport_avif"],l:"avis"}]},
+  effects:{plus:[{t:"La justice est plus rapide : en Espagne, les affaires durent 61 % de temps en moins.",r:["iza14936"],l:"etude"},
+   {t:"Plus de victimes portent plainte : environ 22 % de signalements en plus en Espagne.",r:["iza14936"],l:"etude"}],
+   minus:[{t:"Les violences les plus graves ne baissent pas : en Espagne, aucun effet n'a été mesuré sur les meurtres.",r:["iza14936"],l:"etude"},
+   {t:"Les condamnations peuvent être plus rares : c'est ce qu'a constaté une étude dans deux comtés américains.",r:["iza14936"],l:"etude"}]},
   facts:[
    {t:"En 2024, 272 400 personnes ont été victimes de violences de leur partenaire ou ex-partenaire ; 84 % sont des femmes.",r:["igj_vif"],l:"mesure"},
    {t:"La France n'a pas de tribunal séparé. Un décret de novembre 2023 a créé des équipes spécialisées (« pôles ») dans les tribunaux existants.",r:["igj_vif"],l:"mesure"}],
   evidence:[
    {t:"Selon l'Inspection générale de la Justice, ces affaires sont désormais traitées en priorité, mais au détriment d'autres dossiers, comme les vols et les dégradations.",r:["igj_vif"],l:"avis"}],
-  open:"Les effets espagnols dépendent aussi des autres moyens mis en place dans ce pays (police, accueil des victimes). Une hausse des signalements ne veut pas dire que les violences augmentent."},
+  open:"Les effets espagnols dépendent aussi des autres moyens mis en place dans ce pays (police, accueil des victimes). Une hausse des signalements ne veut pas dire que les violences augmentent. L'étude américaine est citée par l'étude espagnole ; elle constate aussi que la prison y est plus fréquente en cas de condamnation."},
  ase_etat:{
-  effects:{plus:[{t:"Les règles pourraient être les mêmes partout. La Cour des comptes constate de « fortes disparités de prise en charge » : le nombre et le type de mesures varient beaucoup d'un département à l'autre.",r:["cc_enfance20"],l:"avis"},
-   {t:"Les départements retrouveraient des moyens pour d'autres actions. C'est ce qui s'est passé avec le RSA, repris par l'État à titre d'essai : l'argent libéré a aussi servi à l'insertion.",r:["senat771"],l:"avis"}],
-   minus:[{t:"L'État n'est pas prêt : selon une commission d'enquête de l'Assemblée nationale (2025), « les compétences nécessaires ont disparu des services de l'État ».",r:["an1200"],l:"avis"},
-   {t:"Le même rapport craint qu'un changement brutal d'organisation se fasse « au détriment de nombreux enfants ».",r:["an1200"],l:"avis"}]},
+  effects:{plus:[{t:"Les enfants peuvent être mieux aidés : aux États-Unis, les services gérés par l'État atteignent mieux leurs objectifs.",r:["elgin2019"],l:"etude"},
+   {t:"Les départements retrouveraient des moyens : cette aide leur coûte environ 11 milliards d'euros par an.",r:["senat574"],l:"mesure"}],
+   minus:[{t:"Les inégalités entre enfants ne diminuent pas : aux États-Unis, elles existent dans les deux systèmes.",r:["elgin2019"],l:"etude"},
+   {t:"L'État peut être débordé : en Norvège, qui a fait ce choix en 2004, les demandes ont beaucoup augmenté.",r:["storting395"],l:"mesure"}]},
   facts:[
    {t:"Environ 400 000 enfants sont suivis par l'aide sociale à l'enfance. Elle est confiée aux départements depuis la loi de 1983 et leur coûte environ 11 milliards d'euros par an.",r:["senat574"],l:"mesure"}],
   evidence:[
-   {t:"Un rapport du Sénat (2026) propose une autre solution : laisser cette mission aux départements, mais avec un « socle commun » de droits défini au niveau national.",r:["senat574"],l:"avis"}],
-  open:"Aucun de ces documents ne mesure l'effet d'une reprise par l'État sur les enfants : ce sont des avis d'institutions et de parlementaires. L'essai du RSA concerne une allocation, pas l'accompagnement d'enfants."},
+   {t:"Un rapport du Sénat (2026) propose une autre solution : laisser cette mission aux départements, mais avec un « socle commun » de droits défini au niveau national.",r:["senat574"],l:"avis"},
+   {t:"Une commission d'enquête de l'Assemblée (2025) avertit que l'État n'a plus les compétences nécessaires dans ses services.",r:["an1200"],l:"avis"},
+   {t:"La Cour des comptes constate de fortes différences de prise en charge d'un département à l'autre.",r:["cc_enfance20"],l:"avis"}],
+  open:"Aucune étude ne mesure l'effet d'une reprise par l'État en France. La Norvège a confié à l'État, en 2004, les missions de ses départements, mais pas celles des communes. Pour l'étude américaine, nous avons lu le résumé."},
  aah:{
   effects:{plus:[{t:"Des vies sont prolongées : aux États-Unis, une aide plus élevée réduit la mortalité des personnes handicapées modestes.",r:["gelber2018"],l:"etude"},
    {t:"La pauvreté peut reculer : elle touche 25,5 % des personnes handicapées de 15 à 59 ans, contre 14,4 % des autres.",r:["senat306","cc_aah19"],l:"mesure"}],
@@ -2044,37 +2172,42 @@ const SCI = {
    {t:"Selon le Sénat, le salaire est une cause « bien identifiée » du manque de candidats. Les conditions de travail et le climat à l'école comptent aussi.",r:["senat_ens26"],l:"avis"}],
   open:"Les études portent sur d'autres pays. Nous avons lu le résumé de celles sur le Texas et l'Indonésie. Le coût dépend de la hausse choisie, que la proposition ne précise pas."},
  police_prox:{
-  effects:{plus:[{t:"Les habitants sont plus satisfaits de la police, lui font davantage confiance et ont moins le sentiment de vivre dans le désordre. C'est le résultat d'une synthèse de 25 rapports, surtout américains.",r:["gill2014"],l:"synthese"}],
-   minus:[{t:"La même synthèse ne trouve qu'un effet limité sur la délinquance et sur la peur d'être victime.",r:["gill2014"],l:"synthese"}]},
+  effects:{plus:[{t:"Les habitants sont plus satisfaits de la police et lui font davantage confiance.",r:["gill2014"],l:"synthese"},
+   {t:"Moins de violences : à Londres, éloigner les commissariats des habitants les a fait augmenter.",r:["facchetti2025"],l:"etude"}],
+   minus:[{t:"La délinquance baisse peu, selon une synthèse de 25 études, surtout américaines.",r:["gill2014"],l:"synthese"},
+   {t:"La peur d'être victime ne recule presque pas, selon la même synthèse.",r:["gill2014"],l:"synthese"}]},
   facts:[
    {t:"Une police de proximité a existé en France à partir de 1998. Elle a été supprimée au printemps 2003.",r:["senat132"],l:"mesure"}],
   evidence:[
    {t:"Le Sénat juge son bilan « très mitigé » : entre 1998 et 2002, la délinquance sur la voie publique a baissé de 2,2 %, mais les violences aux personnes ont augmenté de 32 %.",r:["senat132"],l:"avis"}],
   open:"Ces chiffres français ne prouvent pas que la police de proximité est la cause de ces évolutions. Pour la synthèse internationale, nous avons lu le résumé."},
  expul_condamnes:{
-  effects:{plus:[{t:"Des places de prison peuvent être libérées plus tôt. En 2025, 1 497 détenus étrangers ont obtenu une libération conditionnelle en échange de leur expulsion (+30 % en un an). Une journée de détention coûte environ 129 €.",r:["an_q7546","an_q13927"],l:"mesure"}],
-   minus:[{t:"Une expulsion forcée coûte cher : 4 414 € en moyenne, et 602 € par jour passé en centre de rétention.",r:["cc_immig24"],l:"mesure"},
-   {t:"Expulser davantage ne fait pas toujours baisser la délinquance. Aux États-Unis, un programme qui a augmenté les expulsions entre 2008 et 2013 n'a réduit ni les vols ni les violences.",r:["hinesperi2019"],l:"etude"}]},
+  effects:{plus:[{t:"Des places de prison se libèrent : en 2025, 1 497 détenus étrangers sont sortis plus tôt, en échange de leur expulsion.",r:["an_q7546","an_q13927"],l:"mesure"},
+   {t:"Les agressions graves peuvent baisser : c'est arrivé près de la frontière mexicaine des États-Unis, mais pas ailleurs.",r:["stowell2013"],l:"etude"}],
+   minus:[{t:"Une expulsion forcée coûte cher : 4 414 € en moyenne.",r:["cc_immig24"],l:"mesure"},
+   {t:"La délinquance ne baisse pas partout : aux États-Unis, plus d'expulsions n'ont réduit ni les vols ni les violences.",r:["hinesperi2019"],l:"etude"}]},
   facts:[
    {t:"Au 1er avril 2026, 21 329 détenus étaient étrangers, soit 24,2 % des personnes en prison.",r:["an_q13927"],l:"mesure"},
    {t:"En 2025, 3 129 étrangers ont été éloignés à leur sortie de prison.",r:["an_q7546"],l:"mesure"}],
   evidence:[
    {t:"La Cour des comptes juge « pertinente » la priorité donnée depuis 2022 aux personnes qui troublent l'ordre public. Mais certaines, venues de pays en guerre, ne pourront souvent pas être renvoyées.",r:["cc_immig24"],l:"avis"}],
-  open:"L'étude américaine porte sur des étrangers sans papiers arrêtés par la police, pas seulement sur des condamnés. Nous n'avons pas trouvé d'étude équivalente en France."},
+  open:"L'étude américaine porte sur des étrangers sans papiers arrêtés par la police, pas seulement sur des condamnés. Nous n'avons pas trouvé d'étude équivalente en France. L'étude sur la frontière mexicaine ne trouve aucun effet dans l'ensemble du pays, et même plus de violences loin de la frontière ; nous en avons lu le résumé."},
  clim:{
-  effects:{plus:[{t:"La climatisation sauve des vies. Aux États-Unis, les jours de chaleur extrême tuent environ 80 % de moins qu'au début du XXe siècle, surtout grâce à la climatisation des logements.",r:["barreca2016"],l:"etude"},
-   {t:"Les élèves apprennent mieux. Une étude sur 10 millions d'élèves américains montre que la chaleur fait baisser les résultats, et que la climatisation des écoles semble compenser une grande partie de cet effet.",r:["park2020"],l:"etude"}],
-   minus:[{t:"La consommation d'électricité augmente. En France, au-dessus de 25 °C, chaque degré de plus augmente déjà la demande de 0,7 à 1,1 gigawatt. À titre de comparaison, la pointe de l'hiver 2026 était d'environ 90 gigawatts.",r:["rte_ete26"],l:"mesure"}]},
+  effects:{plus:[{t:"Des vies sont sauvées : aux États-Unis, la chaleur extrême tue environ 80 % de moins qu'au début du XXe siècle.",r:["barreca2016"],l:"etude"},
+   {t:"Les élèves apprennent mieux : la climatisation compense une grande partie de l'effet de la chaleur, aux États-Unis.",r:["park2020"],l:"etude"}],
+   minus:[{t:"La consommation d'électricité augmente : au-dessus de 25 °C, chaque degré ajoute 0,7 à 1,1 gigawatt en France.",r:["rte_ete26"],l:"mesure"},
+   {t:"La ville reste plus chaude la nuit : à Paris, arbres, isolation et usage modéré feraient mieux, jusqu'à 4 °C de moins.",r:["viguie2020"],l:"etude"}]},
   facts:[
    {t:"Selon le gouvernement, environ 10 % des Ehpad proposent des chambres climatisées. Tous ont un espace commun rafraîchi, comme la loi le demande.",r:["senat_canicule26"],l:"mesure"},
    {t:"40 % des hôpitaux ont été reconstruits depuis 2003 et sont rafraîchis ou climatisés.",r:["senat_canicule26"],l:"mesure"}],
   evidence:[
    {t:"L'été 2026 a été très chaud, mais la France n'a pas manqué d'électricité.",r:["rte_ete26"],l:"mesure"}],
-  open:"Les études américaines mesurent surtout l'effet dans les logements et les écoles, pas dans les hôpitaux ; nous en avons lu le résumé. Nous n'avons pas pu lire d'étude d'origine sur la chaleur que les climatiseurs rejettent dans les rues."},
+  open:"Les études américaines mesurent surtout l'effet dans les logements et les écoles, pas dans les hôpitaux ; nous en avons lu le résumé. L'étude sur Paris est une simulation, lue dans la présentation du CNRS."},
  garantie_loyers:{
-  effects:{plus:[{t:"Des personnes sans garant peuvent se loger. Avec Visale, une garantie gratuite qui existe déjà, 79 % des contrats n'auraient pas été signés sans elle.",r:["cc_visale25"],l:"mesure"}],
-   minus:[{t:"La facture peut augmenter. En 2013, un groupe de travail du Sénat a jugé que des aides publiques mal encadrées présentaient « de forts risques de dérapage ».",r:["senat_gul"],l:"avis"},
-   {t:"Une partie de l'argent n'est pas récupérée : entre 2016 et 2023, les loyers impayés garantis par Visale ont atteint 87,7 millions d'euros.",r:["cc_visale25"],l:"mesure"}]},
+  effects:{plus:[{t:"Des personnes sans garant peuvent se loger : 79 % des contrats Visale n'auraient pas été signés sans cette garantie.",r:["cc_visale25"],l:"mesure"},
+   {t:"Les propriétaires sont protégés : Visale a couvert 87,7 millions d'euros d'impayés entre 2016 et 2023.",r:["cc_visale25"],l:"mesure"}],
+   minus:[{t:"L'argent avancé est difficile à récupérer : 14,9 % seulement auprès des jeunes locataires.",r:["cc_visale25"],l:"mesure"},
+   {t:"Le financement est difficile : une garantie pour tous, votée en 2014, a été abandonnée faute d'argent.",r:["an4401"],l:"mesure"}]},
   facts:[
    {t:"Visale est surtout destinée aux jeunes : 1,2 million de garanties accordées entre 2016 et 2023, dont 92 % à des moins de 30 ans.",r:["cc_visale25"],l:"mesure"},
    {t:"Une garantie pour tous était prévue par une loi de 2014. Elle a été abandonnée « faute de financement ».",r:["an4401"],l:"mesure"}],
@@ -2082,41 +2215,49 @@ const SCI = {
    {t:"Les loyers impayés représentaient un peu plus de 2 % des loyers du parc privé en 2013. Mais la peur des impayés rend les propriétaires plus exigeants.",r:["senat_gul"],l:"mesure"}],
   open:"Nous n'avons pas trouvé de chiffrage officiel récent d'une garantie pour tous les locataires. Son coût dépendrait du nombre de mois garantis et de la part récupérée auprès des locataires."},
  zan:{
-  effects:{plus:[{t:"Il serait plus facile de construire, ce qui peut freiner la hausse des prix. En Angleterre, là où les règles d'urbanisme sont les plus strictes, les prix des logements augmentent plus vite avec les revenus.",r:["hilber2016"],l:"etude"}],
-   minus:[{t:"Construire sur des terres naturelles accentue le risque d'inondation, libère du carbone et abîme les habitats des animaux et des plantes.",r:["insee_artif"],l:"synthese"}]},
+  effects:{plus:[{t:"Les prix peuvent moins monter : en Angleterre, ils augmentent plus vite là où les règles sont les plus strictes.",r:["hilber2016"],l:"etude"},
+   {t:"Plus de logements sont construits : en Angleterre, protéger les abords des villes a fortement réduit la construction.",r:["koster2024"],l:"etude"}],
+   minus:[{t:"Construire sur des terres naturelles accroît les inondations, libère du carbone et abîme la nature.",r:["insee_artif"],l:"synthese"},
+   {t:"Les sols perdent leur vie : l'effet est presque toujours négatif, selon une expertise scientifique de 2017.",r:["inra_sols17"],l:"synthese"}]},
   facts:[
    {t:"La loi « Climat et résilience » (2021) prévoit qu'à partir de 2050, toute surface construite devra être compensée par une surface équivalente rendue à la nature.",r:["senat813"],l:"mesure"}],
   evidence:[
    {t:"Une expertise scientifique (2017) a conclu que les effets sur la vie du sol sont « systématiquement négatifs à très négatifs », sauf pour les sols réhabilités.",r:["inra_sols17"],l:"synthese"},
    {t:"En mai 2026, le Conseil constitutionnel a annulé un assouplissement de cette règle voté par le Parlement, pour une raison de procédure.",r:["ps_zan26"],l:"mesure"},
    {t:"Personne ne sait ce que coûte cet objectif : une estimation de 2025 va de 0 à 3,4 milliards d'euros par an.",r:["senat813"],l:"projection"}],
-  open:"L'étude anglaise porte sur d'autres règles que le ZAN, et nous en avons lu le résumé. Nous n'avons pas trouvé de mesure de l'effet du ZAN sur les prix en France."},
+  open:"L'étude anglaise porte sur d'autres règles que le ZAN, et nous en avons lu le résumé. Nous n'avons pas trouvé de mesure de l'effet du ZAN sur les prix en France. La deuxième étude anglaise conclut aussi que ces espaces protégés apportent plus de bien-être qu'ils n'en enlèvent ; nous en avons lu le résumé."},
  etiquetage:{
-  effects:{plus:[{t:"Les clients sont mieux informés, pour un coût faible : l'essai mené en France à partir de 2017 sur le lait et la viande a eu « un impact très faible sur les coûts, les prix et les échanges ».",r:["senat_q12444"],l:"avis"}],
-   minus:[{t:"Certains fabricants paieraient beaucoup plus, surtout près des frontières et pour les produits très transformés : la Commission européenne parle d'une charge qui « pourrait devenir considérable ».",r:["pe_com205"],l:"avis"}]},
+  effects:{plus:[{t:"Les clients obtiennent une information qu'ils demandent : de 70 % à 86 % veulent connaître l'origine, selon les produits.",r:["agri_origine19"],l:"mesure"},
+   {t:"La confiance augmente : c'est le principal bénéfice constaté en Europe pour la viande.",r:["ce_origine21"],l:"synthese"}],
+   minus:[{t:"Les prix montent un peu : de 0,1 % à 0,5 % en sortie d'usine, pendant l'essai français.",r:["agri_origine19"],l:"mesure"},
+   {t:"Les achats changent peu : c'est le bilan de l'essai français sur le lait et la viande.",r:["agri_origine19"],l:"etude"}]},
   facts:[
    {t:"La France ne peut pas décider seule : en 2021, le Conseil d'État a annulé l'étiquetage obligatoire de l'origine du lait, contraire aux règles européennes.",r:["ce_lait21"],l:"mesure"}],
   evidence:[
-   {t:"Les clients regardent d'abord le prix, le goût et la date limite. En 2013, seule la moitié environ des Européens se disaient prêts à payer 1 à 2 % de plus pour connaître l'origine.",r:["pe_com205"],l:"mesure"}],
-  open:"Le bilan français est celui du ministère, qui défendait la mesure. Nous n'avons pas lu le rapport complet de cet essai."},
+   {t:"Les clients regardent d'abord le prix, le goût et la date limite. En 2013, seule la moitié environ des Européens se disaient prêts à payer 1 à 2 % de plus pour connaître l'origine.",r:["pe_com205"],l:"mesure"},
+   {t:"La Commission européenne juge que la charge pourrait devenir considérable pour les produits très transformés.",r:["pe_com205"],l:"avis"}],
+  open:"L'essai français portait sur le lait et la viande, à partir de 2017. Pour l'Europe, l'évaluation porte sur la viande fraîche ; la confiance y est déclarée par les entreprises interrogées."},
  vote_blanc:{
-  effects:{plus:[{t:"Le résultat montrerait mieux l'avis de tous les votants. En 2012, François Hollande a été élu avec 51,6 % des suffrages exprimés, mais 48,6 % seulement des personnes qui ont voté.",r:["an400"],l:"mesure"}],
-   minus:[{t:"Une élection présidentielle pourrait être bloquée : la Constitution demande plus de la moitié des suffrages exprimés pour être élu.",r:["an400"],l:"avis"},
-   {t:"Les petites listes auraient plus de mal à obtenir des élus quand il faut atteindre un minimum, par exemple 5 % aux élections européennes.",r:["an400"],l:"avis"}]},
+  effects:{plus:[{t:"Le résultat montre mieux l'avis de tous : en 2012, le président élu avait 48,6 % des votants, et non 51,6 %.",r:["an400"],l:"mesure"},
+   {t:"Plus de personnes votent : en Inde, une case « aucun de ces candidats » a ajouté 2 à 3 points de participation.",r:["ujhelyi2018"],l:"etude"}],
+   minus:[{t:"Une élection peut être bloquée : en 2012, aucun candidat n'aurait eu plus de la moitié des voix.",r:["an400"],l:"mesure"},
+   {t:"Revoter coûterait cher : les élections de 2022 ont coûté au moins 461 millions d'euros à l'État.",r:["cc_elections24"],l:"mesure"}]},
   facts:[
    {t:"Depuis une loi de 2014, les votes blancs sont comptés à part, mais « ne sont pas pris en compte dans les suffrages exprimés ».",r:["senat_ppl301"],l:"mesure"}],
   evidence:[
    {t:"En 1995 aussi, Jacques Chirac a été élu avec 52,6 % des suffrages exprimés, mais 49,5 % des votants.",r:["an400"],l:"mesure"}],
-  open:"Ces exemples comptent ensemble les votes blancs et les votes nuls, car ils n'étaient pas séparés à l'époque. L'effet sur le nombre de votants n'est pas connu."},
+  open:"L'exemple de 2012 compte ensemble les votes blancs et nuls, car ils n'étaient pas séparés à l'époque. En Inde, ces votes sont comptés à part et ne changent pas le résultat. Les 461 millions d'euros couvrent la présidentielle et les législatives."},
  contrib_ue:{
-  effects:{plus:[{t:"L'État dépenserait moins : réduire cette contribution de 10 % ferait économiser environ 3 milliards d'euros par an (notre calcul).",r:["senat_ue27"],l:"projection"}],
-   minus:[{t:"La France pourrait recevoir moins en retour. En 2025, l'Europe a dépensé 16,4 milliards d'euros en France, dont 9,5 milliards pour les agriculteurs.",r:["senat_ue27","senat_note80"],l:"mesure"},
-   {t:"La France ne peut pas décider seule d'ici fin 2027 : le montant découle d'un accord entre les pays et « ne peut être modifié unilatéralement ».",r:["senat_note80"],l:"avis"}]},
+  effects:{plus:[{t:"La France paierait moins : en 2025, elle a versé 9,5 milliards d'euros de plus qu'elle n'a reçu.",r:["senat_note80"],l:"mesure"},
+   {t:"Certaines aides européennes peuvent baisser sans nuire à la croissance, dans 18 % des régions aidées.",r:["becker2012"],l:"etude"}],
+   minus:[{t:"La France pourrait recevoir moins : 16,4 milliards d'euros en 2025, dont 9,5 milliards pour les agriculteurs.",r:["senat_ue27","senat_note80"],l:"mesure"},
+   {t:"Des régions pourraient grandir moins vite : l'argent européen accélère leur croissance.",r:["becker2012"],l:"etude"}]},
   facts:[
    {t:"Le projet de budget prévoit 30,9 milliards d'euros pour 2027. En 2025, la France a versé 9,5 milliards de plus qu'elle n'a reçu.",r:["senat_note80","senat_ue27"],l:"mesure"}],
   evidence:[
-   {t:"Ce calcul ne compte pas les gains du commerce sans frontières. Selon les études citées par le Sénat, ils représentent 3 à 7 % de richesse en plus pour le pays.",r:["senat_note80"],l:"synthese"}],
-  open:"La contribution pour 2028-2034 est en négociation. L'effet dépendrait de ce que la France accepterait de perdre en échange."},
+   {t:"Ce calcul ne compte pas les gains du commerce sans frontières. Selon les études citées par le Sénat, ils représentent 3 à 7 % de richesse en plus pour le pays.",r:["senat_note80"],l:"synthese"},
+   {t:"Le montant découle d'un accord entre les pays : la France ne peut pas le changer seule d'ici fin 2027.",r:["senat_note80"],l:"avis"}],
+  open:"La contribution pour 2028-2034 est en négociation. L'effet dépendrait de ce que la France accepterait de perdre en échange. L'étude sur les régions porte sur 1994-2006 et sur toute l'Europe ; nous en avons lu le résumé."},
  alloc_unique:{
   effects:{plus:[{t:"Plus de personnes travaillent : au Royaume-Uni, l'aide unique a augmenté de 5 points l'emploi des parents isolés.",r:["dwp2024"],l:"etude"},
    {t:"Moins de personnes passent à côté de leurs droits : 73 % touchent la prime d'activité, contre 32 % pour l'aide qu'elle a remplacée.",r:["cc_prime","senat_prime15"],l:"mesure"}],
@@ -2129,25 +2270,29 @@ const SCI = {
    {t:"En France, une simulation de 2025 prévoit moins de pauvreté (0,6 à 1,1 point), mais 2,9 millions de personnes toucheraient moins dans l'un des scénarios.",r:["an_asu25"],l:"projection"}],
   open:"L'aide britannique est plus exigeante que les aides françaises, et son premier versement arrive après plusieurs semaines. L'effet d'un montant maximum dépendrait du niveau choisi, que la proposition ne précise pas."},
  patrimoine:{
-  effects:{plus:[{t:"Un quartier restauré peut attirer des visiteurs et des emplois. À Skopje (Macédoine du Nord), la restauration du vieux bazar a fait venir 90 % de touristes en plus par jour entre 2005 et 2010, et l'emploi y a augmenté plus vite que dans une ville comparable.",r:["bm_patri12"],l:"etude"}],
-   minus:[{t:"Le coût est élevé : augmenter de moitié la dépense publique de 2021 demanderait environ 700 millions d'euros de plus par an (notre calcul).",r:["senat_culture24"],l:"projection"},
-   {t:"L'argent ne suffit pas : la Cour des comptes signale des postes vacants et « un risque de perte de compétences » dans les services de l'État chargés du patrimoine.",r:["cc_patri22"],l:"avis"}]},
+  effects:{plus:[{t:"Un quartier restauré attire des visiteurs et des emplois : à Skopje, 90 % de touristes en plus par jour.",r:["bm_patri12"],l:"etude"},
+   {t:"Les logements proches prennent de la valeur : c'est l'effet mesuré aux Pays-Bas.",r:["koster2015"],l:"etude"}],
+   minus:[{t:"Le coût est élevé : 1,43 milliard d'euros d'argent public a déjà été dépensé en 2021.",r:["senat_culture24"],l:"mesure"},
+   {t:"L'effet reste local : aux Pays-Bas, les maisons voisines n'ont pas été mieux entretenues.",r:["koster2015"],l:"etude"}]},
   facts:[
    {t:"En 2018, 23,3 % des monuments historiques étaient en mauvais état ou en péril.",r:["cc_patri22"],l:"mesure"},
    {t:"Environ 1,43 milliard d'euros d'argent public ont été dépensés pour les monuments historiques en 2021.",r:["senat_culture24"],l:"mesure"}],
   evidence:[
-   {t:"Un peu plus de la moitié des monuments historiques (51 %) appartiennent aux communes, départements et régions, et 43 % à des propriétaires privés.",r:["cc_patri22"],l:"mesure"}],
-  open:"L'étude de la Banque mondiale porte sur un seul quartier, et nous en avons lu le résumé. Nous n'avons pas trouvé d'étude équivalente en France."},
+   {t:"Un peu plus de la moitié des monuments historiques (51 %) appartiennent aux communes, départements et régions, et 43 % à des propriétaires privés.",r:["cc_patri22"],l:"mesure"},
+   {t:"La Cour des comptes signale des postes vacants et un risque de perte de compétences dans les services chargés du patrimoine.",r:["cc_patri22"],l:"avis"}],
+  open:"L'étude de la Banque mondiale porte sur un seul quartier, et nous en avons lu le résumé. La hausse du prix des logements profite aux propriétaires, pas aux acheteurs. Nous n'avons pas trouvé d'étude équivalente en France."},
  aesh:{
-  effects:{plus:[{t:"Le métier serait mieux payé : aujourd'hui, le salaire moyen est de 850 € net par mois, pour des contrats de 24 heures par semaine. Selon la rapporteure du Sénat, la mesure apporte « une amélioration significative des conditions de travail et de rémunération ».",r:["senat232"],l:"avis"}],
-   minus:[{t:"Le coût passerait de 2,9 à plus de 4 milliards d'euros par an, selon le ministère de l'Éducation nationale.",r:["senat232"],l:"projection"},
-   {t:"L'organisation serait plus rigide, selon le ministre : tous les accompagnants devraient suivre une formation, et il en faudrait environ 70 000 autres à la rentrée.",r:["senat_cr0412"],l:"avis"}]},
+  effects:{plus:[{t:"Le métier pourrait être mieux payé : le salaire moyen est de 850 € net par mois aujourd'hui.",r:["senat232"],l:"mesure"},
+   {t:"Les élèves progressent quand il y a assez d'assistants : c'est l'effet mesuré en Caroline du Nord, aux États-Unis.",r:["hemelt2021"],l:"etude"}],
+   minus:[{t:"Le coût est élevé : ces postes coûtent déjà 2,9 milliards d'euros par an.",r:["senat232"],l:"mesure"},
+   {t:"La présence d'un assistant ne suffit pas toujours : au Tennessee, elle a eu peu d'effet sur les résultats.",r:["krueger1999"],l:"etude"}]},
   facts:[
    {t:"En 2026, environ 90 000 accompagnants aident 450 000 élèves.",r:["senat_cr0412"],l:"mesure"},
    {t:"L'Assemblée nationale a adopté une proposition de loi en ce sens le 29 octobre 2026. Le Sénat doit encore l'examiner.",r:["senat_cr0412"],l:"mesure"}],
   evidence:[
-   {t:"Beaucoup quittent ce métier : selon un syndicat cité par le Sénat, un tiers des accompagnants ont démissionné entre 2020 et 2023.",r:["senat232"],l:"mesure"}],
-  open:"Nous n'avons pas trouvé d'étude qui mesure l'effet d'un tel statut sur les élèves."},
+   {t:"Beaucoup quittent ce métier : selon un syndicat cité par le Sénat, un tiers des accompagnants ont démissionné entre 2020 et 2023.",r:["senat232"],l:"mesure"},
+   {t:"Selon le ministère, la mesure porterait le coût à plus de 4 milliards d'euros par an.",r:["senat232"],l:"projection"}],
+  open:"Aucune étude ne mesure l'effet d'un tel statut sur les élèves. Les études américaines portent sur des assistants d'enseignement, pas seulement auprès d'élèves handicapés ; nous en avons lu les résumés."},
  achats_publics:{
   effects:{plus:[{t:"Les entreprises choisies grandissent et embauchent, surtout des chômeurs et des travailleurs non déclarés, au Brésil.",r:["ferraz2015"],l:"etude"},
    {t:"Des emplois sont créés : environ 100 000 aux États-Unis avec une règle qui favorise les produits nationaux.",r:["bombardini2024"],l:"etude"}],
@@ -2160,32 +2305,39 @@ const SCI = {
    {t:"En 2025, une commission d'enquête du Sénat a demandé une préférence européenne dans tous les achats publics. Il faudrait changer les règles européennes.",r:["senat830"],l:"avis"}],
   open:"Nous avons lu les résumés de ces études. Aucune ne mesure l'effet d'une préférence européenne, qui n'existe pas encore pour tous les achats."},
  taxe_import:{
-  effects:{plus:[{t:"La pollution baisse davantage : avec cette taxe, les usines ont moins intérêt à partir dans des pays où polluer coûte moins cher.",r:["bce3020"],l:"projection"}],
-   minus:[{t:"L'activité économique baisse légèrement et les prix montent un peu, car les entreprises européennes paient plus cher ce qu'elles importent pour fabriquer leurs produits.",r:["bce3020"],l:"projection"}]},
+  effects:{plus:[{t:"Moins de pollution est déplacée : une partie du CO2 évité en Europe a été émis ailleurs, selon une étude.",r:["bce2764"],l:"etude"},
+   {t:"Les usines européennes sont mieux protégées : le prix du carbone réduit leur production plus que celle des autres pays.",r:["bce2764"],l:"etude"}],
+   minus:[{t:"Des emplois peuvent disparaître : aux États-Unis, les taxes de 2018 ont réduit l'emploi dans les industries les plus touchées.",r:["flaaen2019"],l:"etude"},
+   {t:"L'utilité est discutée : l'industrie française a réduit son CO2 de 14 % à 16 % sans délocaliser.",r:["colmer2020"],l:"etude"}]},
   facts:[
    {t:"Une taxe carbone aux frontières de l'Europe s'applique depuis le 1er janvier 2026. Elle concerne l'acier, l'aluminium, le ciment, les engrais azotés, l'hydrogène et l'électricité.",r:["gouv_macf"],l:"mesure"}],
   evidence:[
-   {t:"Elle ne s'applique pas aux produits déjà transformés, comme une voiture. C'est une limite reconnue par le ministère.",r:["gouv_macf"],l:"avis"}],
-  open:"L'étude de la Banque centrale européenne est une simulation. Elle n'engage que ses auteurs et ne mesure pas les effets réels de la taxe en vigueur."},
+   {t:"Elle ne s'applique pas aux produits déjà transformés, comme une voiture. C'est une limite reconnue par le ministère.",r:["gouv_macf"],l:"avis"},
+   {t:"Selon une simulation de la Banque centrale européenne, cette taxe réduit davantage la pollution, mais fait un peu monter les prix.",r:["bce3020"],l:"projection"}],
+  open:"Les deux études européennes portent sur le marché du carbone, pas sur la taxe aux frontières, trop récente. Les taxes américaines de 2018 ne visaient pas la pollution."},
  medicaments:{
-  effects:{plus:[{t:"La France dépendrait moins de l'étranger : aujourd'hui, 80 % des substances actives des médicaments sont produites en Asie, surtout en Chine et en Inde.",r:["senat828"],l:"mesure"}],
-   minus:[{t:"Produire en Europe coûte plus cher : 20 à 40 % de plus qu'en Asie pour les substances actives.",r:["senat828"],l:"mesure"}]},
+  effects:{plus:[{t:"La France dépendrait moins de l'étranger : 80 % des substances actives sont produites en Asie.",r:["senat828"],l:"mesure"},
+   {t:"La fabrication polluerait moins : en Inde, des rejets d'usines chargés d'antibiotiques favorisent des bactéries résistantes.",r:["lubbert2017"],l:"etude"}],
+   minus:[{t:"Produire en Europe coûte plus cher : 20 % à 40 % de plus qu'en Asie pour les substances actives.",r:["senat828"],l:"mesure"},
+   {t:"Le résultat n'est pas garanti : sur 106 projets aidés en France, 18 seulement ont fait revenir une production.",r:["senat828"],l:"mesure"}]},
   facts:[
    {t:"En 2022, les laboratoires ont signalé 3 761 ruptures ou risques de rupture de médicaments.",r:["senat828"],l:"mesure"}],
   evidence:[
-   {t:"Les aides récentes ont eu peu d'effet : sur 106 projets financés, 18 seulement ont fait revenir une production en France.",r:["senat828"],l:"mesure"},
    {t:"Ce surcoût aurait peu d'effet sur le prix final du médicament, selon la commission d'enquête du Sénat.",r:["senat828"],l:"avis"}],
-  open:"Ces chiffres datent de 2023. Produire en France ne supprime pas toutes les pénuries, qui ont plusieurs causes."},
+  open:"Ces chiffres datent de 2023. Produire en France ne supprime pas toutes les pénuries, qui ont plusieurs causes. L'étude sur la pollution porte sur une seule région de l'Inde."},
  donnees:{
-  effects:{plus:[{t:"Ces données seraient mieux protégées des lois étrangères : des lois américaines permettent aux États-Unis de recueillir des informations gérées par leurs entreprises, même hors de leur pays.",r:["cc_souv25"],l:"avis"}],
-   minus:[{t:"L'hébergement le plus sûr coûte 25 à 40 % de plus, sans compter le prix du déménagement des données.",r:["cc_souv25"],l:"mesure"},
-   {t:"Une obligation trop large pourrait écarter de jeunes entreprises européennes, car obtenir ce niveau de sécurité coûte cher. Le Sénat reprend ici un avis de l'Autorité de la concurrence.",r:["senat199"],l:"avis"}]},
+  effects:{plus:[{t:"L'Europe dépendrait moins des États-Unis : ses hébergeurs n'ont que 15 % de leur propre marché.",r:["srg2025"],l:"mesure"},
+   {t:"Les entreprises choisies grandissent et embauchent : c'est l'effet d'un contrat public, mesuré au Brésil.",r:["ferraz2015"],l:"etude"}],
+   minus:[{t:"L'hébergement le plus sûr coûte 25 % à 40 % de plus.",r:["cc_souv25"],l:"mesure"},
+   {t:"Des entreprises qui utilisent beaucoup de données sont moins productives quand les règles sont plus strictes, selon une étude internationale.",r:["ferracane2019"],l:"etude"}]},
   facts:[
    {t:"Une partie de cette mesure existe déjà : une loi de 2024 protège les données sensibles de l'État et de ses opérateurs. Les communes, départements et régions ne sont pas concernés.",r:["senat199"],l:"mesure"},
    {t:"La France a créé un label, SecNumCloud, pour les hébergeurs les plus sûrs. En 2025, une dizaine d'entreprises seulement l'avaient obtenu.",r:["cc_souv25"],l:"mesure"}],
   evidence:[
-   {t:"La plateforme nationale des données de santé était hébergée par l'entreprise américaine Microsoft. En avril 2026, elle a choisi un hébergeur français.",r:["cc_souv25","pds_scaleway"],l:"mesure"}],
-  open:"La Cour des comptes signale un risque ; elle ne cite pas de cas où des données françaises auraient été consultées de cette façon."},
+   {t:"La plateforme nationale des données de santé était hébergée par l'entreprise américaine Microsoft. En avril 2026, elle a choisi un hébergeur français.",r:["cc_souv25","pds_scaleway"],l:"mesure"},
+   {t:"La Cour des comptes signale un risque : des lois américaines permettent d'accéder aux données gérées par des entreprises de ce pays, même en Europe.",r:["cc_souv25"],l:"avis"},
+   {t:"Selon le Sénat, une obligation trop large pourrait écarter de jeunes entreprises européennes.",r:["senat199"],l:"avis"}],
+  open:"Aucune étude ne mesure le nombre d'accès étrangers à des données françaises. L'étude sur la productivité porte sur les entreprises, pas sur les services publics ; nous en avons lu le résumé, comme pour le Brésil."},
  normes:{
   effects:{plus:[{t:"Les entreprises peuvent investir et embaucher plus : aux États-Unis, celles qui ont le plus de formalités le font moins.",r:["kalmenovitz2023"],l:"etude"},
    {t:"Les petites entreprises y gagnent le plus : au Canada, respecter les règles leur coûte 36 % de plus qu'aux grandes.",r:["senat743"],l:"etude"}],
@@ -2356,6 +2508,8 @@ const CHANGELOG=[
   "Chaque préoccupation compte maintenant six propositions, toutes différentes, et une 17e préoccupation est ajoutée : « Industrie et souveraineté économique ». Les 25 nouvelles propositions ont chacune au moins un effet positif et un effet négatif sourcés. Le test complet compte 102 propositions.",
   "Trois versions du test : essai (10 propositions, pour voir comment ça marche), rapide (30) et totale (102). On passe de l'une à l'autre sans perdre ses réponses.",
   "Des preuves plus solides, première étape : les dix propositions de la version d'essai ont maintenant au moins deux effets positifs et deux effets négatifs mesurés par des études, des synthèses scientifiques ou des chiffres officiels. Chaque chiffre ajouté a été vérifié dans le texte complet de l'étude, sauf pour l'une d'elles, vérifiée dans la présentation de son institut.",
+  "En haut de l'accueil : deux cadres bien visibles, « Installer l'application » et « Partager le site ».",
+  "Preuves plus solides et textes plus courts pour les 42 dernières propositions : les 102 ont maintenant au moins deux effets positifs et deux effets négatifs, en une phrase chacun.",
   "Preuves plus solides et textes plus courts pour 27 propositions de plus (budget, aides sociales, santé, école, institutions) : deux effets positifs et deux effets négatifs, en une phrase chacun.",
   "Les effets positifs et négatifs des 30 propositions de la version rapide tiennent maintenant en une phrase courte. Chacune de ces propositions a deux effets positifs et deux effets négatifs, prouvés par des études, des synthèses ou des chiffres officiels.",
   "Deuxième étape des preuves solides : SMIC, impôts des entreprises, droit du sol, égalité des salaires, proportionnelle, nucléaire et armées ont aussi au moins deux effets positifs et deux effets négatifs mesurés. En tout, 20 propositions sur 102 respectent maintenant cette règle.",
@@ -2674,6 +2828,14 @@ const pageHead=(crumb,title,lead)=>`<div class="page-head"><p class="crumb">${cr
 function renderAccueil(){
   const resume=S.mode&&!hasResults()?`<a class="btn" href="#test">Reprendre mon test</a>`:hasResults()?`<a class="btn" href="#resultats">Voir mes résultats</a>`:"";
   $("#v-accueil").innerHTML=`
+  <div id="app-box" style="display:grid;gap:10px">
+    <div class="quick">
+      <button class="tile solid" id="install-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><b>Installer l'application</b><span>Gratuit, sans inscription</span></button>
+      <button class="tile" data-share><svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><b>Partager le site</b><span>Sans vos réponses ni vos résultats</span></button>
+    </div>
+    <p class="notice small" id="install-help" role="status" hidden></p>
+    <p class="notice small" data-share-msg role="status" hidden></p>
+  </div>
   <div class="notice"><b>Des informations sourcées, sans consigne de vote.</b> Chaque information est vérifiée une à une dans son document d'origine, et ce qui n'est pas vérifié n'est pas affiché. Notre rôle est celui d'un dépositaire de la vie politique française : rapporter des faits sourcés, croisés et neutres, sans commentaire. <a href="#methode">Notre charte</a></div>
   ${newsHTML()}
   <div class="hero">
@@ -2704,13 +2866,6 @@ function renderAccueil(){
     <div style="display:grid;gap:6px"><h3>Ce que nous comparons</h3><p class="muted small">Uniquement des informations vérifiées une à une : votes à l'Assemblée, programmes et engagements officiels, prises de parole publiques rapportées par des sources concordantes.</p></div>
     <div style="display:grid;gap:6px"><h3>Ce que nous ne faisons pas</h3><p class="muted small">Nous ne donnons aucune consigne de vote et ne collectons aucune donnée. Nos synthèses sont simplifiées : lisez aussi les programmes.</p></div>
     <div style="display:grid;gap:6px"><h3>D'où viennent les données</h3><p class="muted small">Textes officiels (Assemblée nationale, Sénat, INSEE, Conseil constitutionnel…), LCP, Public Sénat, et au moins deux grands médias nationaux concordants pour les prises de parole. Chaque information indique sa source. <a href="#methode">Notre méthode</a></p></div>
-  </div>
-  <div class="box alt" id="app-box" style="display:grid;gap:10px">
-    <div id="install-part" style="display:grid;gap:8px"><h3>Installer l'application</h3><p class="small muted">Ajoutez la Boussole à l'écran d'accueil de votre téléphone ou de votre ordinateur : elle s'ouvre comme une application, sans inscription ni magasin d'applications.</p></div>
-    <div class="row"><button class="btn primary small" id="install-btn">Installer l'application</button><button class="btn ghost small" data-share aria-describedby="share-note">Partager le site</button></div>
-    <p class="small" id="install-help" hidden></p>
-    <p class="small muted" id="share-note">Le lien partagé ne contient ni vos réponses ni vos résultats.</p>
-    <p class="small" data-share-msg role="status" hidden></p>
   </div>`;
   bindRestart($("#v-accueil"));bindInstall($("#v-accueil"));bindShare($("#v-accueil"));bindNews($("#v-accueil"));
 }
@@ -2731,10 +2886,11 @@ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredIns
 const isStandalone=()=>{try{return window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;}catch(e){return false;}};
 function bindInstall(root){
   const b=$("#install-btn",root);if(!b)return;const help=$("#install-help",root);
-  if(!document.querySelector('link[rel="manifest"]')){b.hidden=true;$("#install-part",root).hidden=true;return;}
-  if(isStandalone()){b.disabled=true;b.textContent="Application déjà installée";return;}
+  if(!document.querySelector('link[rel="manifest"]')){b.hidden=true;return;}
+  const done=()=>{b.disabled=true;$("b",b).textContent="Application installée";$("span",b).textContent="Elle est sur cet appareil";$("path",b).setAttribute("d","M4 12.5l5 5L20 6.5");};
+  if(isStandalone()){done();return;}
   b.onclick=async()=>{
-    if(deferredInstall){deferredInstall.prompt();try{await deferredInstall.userChoice;}catch(e){}deferredInstall=null;return;}
+    if(deferredInstall){deferredInstall.prompt();try{const c=await deferredInstall.userChoice;if(c&&c.outcome==="accepted")done();}catch(e){}deferredInstall=null;return;}
     const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
     help.innerHTML=ios?"Sur iPhone ou iPad : ouvrez ce site dans <b>Safari</b>, touchez le bouton <b>Partager</b> (carré avec une flèche vers le haut), puis <b>Sur l'écran d'accueil</b>.":"Sur Android : dans <b>Chrome</b>, ouvrez le menu <b>⋮</b> puis <b>Installer l'application</b> (ou <b>Ajouter à l'écran d'accueil</b>). Sur ordinateur : cliquez sur l'icône d'installation à droite de la barre d'adresse.";
     help.hidden=false;};
@@ -2978,7 +3134,7 @@ function renderResultats(){
     <div class="coh-list">${coh.length?coh.map(c=>`<div class="coh ${c.k}"><span class="ic" aria-hidden="true">${c.k==="tension"?"!":c.k==="ok"?"✓":"i"}</span><div><h4>${esc(c.t)}</h4><p class="muted">${linkTerms(c.x)}</p></div></div>`).join(""):`<p class="muted">Répondez à davantage de propositions pour obtenir une analyse.</p>`}</div>
   </section>
 
-  <div class="row"><a class="btn" href="#test">Modifier mes réponses</a><a class="btn ghost" href="#candidats">Voir les candidats</a><button class="btn ghost" data-share>Partager le site</button></div>
+  <div class="row"><a class="btn" href="#test">Modifier mes réponses</a><a class="btn ghost" href="#candidats">Voir les candidats</a><button class="btn primary" data-share>Partager le site</button></div>
   <p class="small muted">Le partage envoie seulement l'adresse du site. Vos réponses et vos résultats restent sur votre appareil.</p><p class="small" data-share-msg role="status" hidden></p>${restartBox("res")}`;
   drawRanking();bindShare(v);bindMore(v);
   v.querySelectorAll("[data-w]").forEach(inp=>inp.oninput=()=>{S.weights[inp.dataset.w]=+inp.value;$("#wv-"+inp.dataset.w).textContent=inp.value;save();drawRanking();});
