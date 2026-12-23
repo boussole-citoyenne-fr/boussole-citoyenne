@@ -1226,7 +1226,7 @@ const SCI = {
   evidence:[
    {t:"En 2020, le ministre de l'Économie estimait le rachat des autoroutes entre 45 et 50 milliards d'euros, sans les dettes. Le Sénat jugeait ce coût « prohibitif ».",r:["senat_autoroutes"],l:"avis"},
    {t:"Le Sénat conseille plutôt de préparer la fin des contrats, entre 2031 et 2036, sans les prolonger.",r:["senat_autoroutes"],l:"avis"}],
-  open:"Ces chiffres datent de 2020 et ne portent que sur les autoroutes : les autres secteurs cités (énergie, eau) ne sont pas évalués ici. Le choix entre rachat, fin des contrats à leur terme ou nouvelles concessions relève d'un arbitrage politique. Racheter ferait gagner les bénéfices, mais il faudrait d'abord payer le rachat. Pour l'étude européenne, nous avons lu le résumé."},
+  open:"Le prix du rachat a été estimé en 2020, seulement pour les autoroutes : les autres secteurs cités (énergie, eau) ne sont pas évalués ici. Le choix entre rachat, fin des contrats à leur terme ou nouvelles concessions relève d'un arbitrage politique. Racheter ferait gagner les bénéfices, mais il faudrait d'abord payer le rachat. Pour l'étude européenne, nous avons lu le résumé."},
  impotsprod:{
   effects:{plus:[{t:"Des emplois sont créés : environ 100 000 en France avec le crédit d'impôt CICE.",r:["cice2020"],l:"etude"},
    {t:"Les salaires peuvent augmenter : en Allemagne, les salariés supportent environ 40 % de l'impôt local sur les entreprises.",r:["fuest2016"],l:"etude"}],
@@ -2179,7 +2179,7 @@ const SCI = {
    {t:"Une police de proximité a existé en France à partir de 1998. Elle a été supprimée au printemps 2003.",r:["senat132"],l:"mesure"}],
   evidence:[
    {t:"Le Sénat juge son bilan « très mitigé » : entre 1998 et 2002, la délinquance sur la voie publique a baissé de 2,2 %, mais les violences aux personnes ont augmenté de 32 %.",r:["senat132"],l:"avis"}],
-  open:"Ces chiffres français ne prouvent pas que la police de proximité est la cause de ces évolutions. Pour la synthèse internationale, nous avons lu le résumé."},
+  open:"En France, la délinquance a évolué dans les deux sens entre 1998 et 2002 ; rien ne prouve que la police de proximité en soit la cause. Pour la synthèse internationale, nous avons lu le résumé."},
  expul_condamnes:{
   effects:{plus:[{t:"Des places de prison se libèrent : en 2025, 1 497 détenus étrangers sont sortis plus tôt, en échange de leur expulsion.",r:["an_q7546","an_q13927"],l:"mesure"},
    {t:"Les agressions graves peuvent baisser : c'est arrivé près de la frontière mexicaine des États-Unis, mais pas ailleurs.",r:["stowell2013"],l:"etude"}],
@@ -2322,7 +2322,7 @@ const SCI = {
    {t:"En 2022, les laboratoires ont signalé 3 761 ruptures ou risques de rupture de médicaments.",r:["senat828"],l:"mesure"}],
   evidence:[
    {t:"Ce surcoût aurait peu d'effet sur le prix final du médicament, selon la commission d'enquête du Sénat.",r:["senat828"],l:"avis"}],
-  open:"Ces chiffres datent de 2023. Produire en France ne supprime pas toutes les pénuries, qui ont plusieurs causes. L'étude sur la pollution porte sur une seule région de l'Inde."},
+  open:"Les chiffres français datent de 2023. Produire en France ne supprime pas toutes les pénuries, qui ont plusieurs causes. L'étude sur la pollution porte sur une seule région de l'Inde."},
  donnees:{
   effects:{plus:[{t:"L'Europe dépendrait moins des États-Unis : ses hébergeurs n'ont que 15 % de leur propre marché.",r:["srg2025"],l:"mesure"},
    {t:"Les entreprises choisies grandissent et embauchent : c'est l'effet d'un contrat public, mesuré au Brésil.",r:["ferraz2015"],l:"etude"}],
@@ -2362,16 +2362,17 @@ const SCI = {
 // Affichage court : premier auteur seulement à partir de trois ; la liste complète reste dans l'infobulle du lien
 function refAuthor(a){const x=a.split(" (")[0].split(" —")[0];return /^\p{Lu}[\p{L}]*\./u.test(x)?x.replace(/^(.+?), .*$/,"$1 et autres"):x;}
 function refLinks(ids){return ids.map(id=>{const r=REFS[id];return r?`<a href="${r.u}" target="_blank" rel="noopener" title="${esc(r.a+' — '+r.t+' ('+r.d+')')}">[${esc(refAuthor(r.a))}, ${esc(r.d)}]</a>`:"";}).join(" ");}
-/* Règles d'affichage : études et expertises repliées, 2 phrases (3 au plus) de 30 mots maximum ; effets positifs sur fond vert,
+/* Règles d'affichage : faits, puis études et expertises, repliés chacun sur une ligne ; études : 2 phrases (3 au plus) de 30 mots maximum ; effets positifs sur fond vert,
    effets négatifs sur fond rouge, ce que la science ne tranche pas sur fond orange ; dire pourquoi des mots sont soulignés. */
 function sciHTML(qid,hinted){
   const s=SCI[qid];
   if(!s)return `<p class="notice small">L'explication de cette proposition est en cours de vérification scientifique. Elle sera affichée dès qu'elle reposera sur des sources vérifiées.</p>`;
   const item=x=>`<li><span class="chip ${LEVEL[x.l].c}" style="font-size:.7rem">${LEVEL[x.l].l}</span> ${linkTerms(x.t)} <span class="src">${refLinks(x.r)}</span></li>`;
   const facts=s.facts.map(item).join(""),ev=s.evidence.map(item).join(""),T='class="term"',e0=s.effects||{plus:[],minus:[]};
-  const top=!hinted&&(facts+e0.plus.concat(e0.minus).map(item).join("")).includes(T);
-  return `<div style="display:grid;gap:10px">${top?TERM_HINT:""}<div><b>Les faits</b><ul class="small sci-list">${facts}</ul></div>
-  <details class="ev"><summary><span>Études et expertises (${s.evidence.length})</span><span class="go" aria-hidden="true"></span></summary><div>${!hinted&&!top&&ev.includes(T)?TERM_HINT:""}<ul class="small sci-list">${ev}</ul></div></details>
+  const top=!hinted&&e0.plus.concat(e0.minus).map(item).join("").includes(T);
+  const fold=(t,n,h)=>`<details class="ev"><summary><span>${t} (${n})</span><span class="go" aria-hidden="true"></span></summary><div>${!hinted&&!top&&h.includes(T)?TERM_HINT:""}<ul class="small sci-list">${h}</ul></div></details>`;
+  return `<div style="display:grid;gap:10px">${top?TERM_HINT:""}${fold("Les faits",s.facts.length,facts)}
+  ${fold("Études et expertises",s.evidence.length,ev)}
   ${(()=>{const e=s.effects||{plus:[],minus:[]};const none=w=>`<p class="small muted">Aucun effet ${w} n'est encore affiché : sa vérification dans une étude ou une expertise publique est en cours. Nous n'affichons un effet que s'il est établi dans le texte original.</p>`;return `<div class="grid2" style="gap:10px"><div class="eff plus"><b>Effets positifs possibles</b>${e.plus.length?`<ul class="small sci-list">${e.plus.map(item).join("")}</ul>`:none("positif")}</div><div class="eff minus"><b>Effets négatifs possibles</b>${e.minus.length?`<ul class="small sci-list">${e.minus.map(item).join("")}</ul>`:none("négatif")}</div></div>`;})()}
   <div class="eff open"><b>Ce que la science ne tranche pas</b><p class="small">${esc(s.open)}</p></div></div>`;
 }
@@ -2510,7 +2511,7 @@ const CHANGELOG=[
   "Chaque préoccupation compte maintenant six propositions, toutes différentes, et une 17e préoccupation est ajoutée : « Industrie et souveraineté économique ». Les 25 nouvelles propositions ont chacune au moins un effet positif et un effet négatif sourcés. Le test complet compte 102 propositions.",
   "Trois versions du test : essai (10 propositions, pour voir comment ça marche), rapide (30) et totale (102). On passe de l'une à l'autre sans perdre ses réponses.",
   "Des preuves plus solides, première étape : les dix propositions de la version d'essai ont maintenant au moins deux effets positifs et deux effets négatifs mesurés par des études, des synthèses scientifiques ou des chiffres officiels. Chaque chiffre ajouté a été vérifié dans le texte complet de l'étude, sauf pour l'une d'elles, vérifiée dans la présentation de son institut.",
-  "Explications plus courtes : les études sont repliées sur une ligne, ce que la science ne tranche pas est sur fond orange, et chaque page dit pourquoi des mots sont soulignés.",
+  "Explications plus courtes : les faits et les études sont repliés, chacun sur une ligne, ce que la science ne tranche pas est sur fond orange, et chaque page dit pourquoi des mots sont soulignés.",
   "En haut de l'accueil : deux cadres bien visibles, « Installer l'application » et « Partager le site ».",
   "Preuves plus solides et textes plus courts pour les 42 dernières propositions : les 102 ont maintenant au moins deux effets positifs et deux effets négatifs, en une phrase chacun.",
   "Preuves plus solides et textes plus courts pour 27 propositions de plus (budget, aides sociales, santé, école, institutions) : deux effets positifs et deux effets négatifs, en une phrase chacun.",
@@ -3024,7 +3025,7 @@ function renderTest(){
         <button type="button" class="impbtn" id="imp" aria-pressed="${!!a.imp}"><span class="star" aria-hidden="true">${a.imp?"★":"☆"}</span><span>Cette proposition est très importante pour moi<small>Elle comptera double dans vos résultats.</small></span></button>
         <button class="explain-cta ${pulse&&!open?"pulse":""}" id="explain-btn" aria-expanded="${open}" aria-controls="explain">
           <span class="qi" aria-hidden="true">?</span>
-          <span><b>Expliquez-moi</b><small>${SCI[q.id]?"Les faits et les effets possibles, avec leurs sources":"Explication en cours de vérification scientifique"}.</small></span>
+          <span><b>Expliquez-moi</b><small>${SCI[q.id]?"Les effets possibles, les faits et les études, avec leurs sources":"Explication en cours de vérification scientifique"}.</small></span>
           <span class="arr" aria-hidden="true">▾</span></button>
         <div class="explain" id="explain" ${open?"":"hidden"}>
           ${sciHTML(q.id,hinted)}
