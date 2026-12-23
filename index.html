@@ -32,7 +32,7 @@ img{max-width:100%}
   --ink:#151a2d; --ink-2:#3d4459; --ink-3:#5f6679;
   --blue:#1e3a8a; --blue-2:#2b4fb5; --blue-soft:#e3e9f8;
   --red:#c42127; --red-soft:#fbe7e7;
-  --good:#1d7a46; --good-soft:#e2f2e8; --warn:#9a5a00; --warn-soft:#fdf0dc; --bad:#b3261e; --bad-soft:#fbe4e2;
+  --good:#1d7a46; --good-soft:#e2f2e8; --warn:#9a5a00; --warn-soft:#fdf0dc; --orange-soft:#ffe2b8; --bad:#b3261e; --bad-soft:#fbe4e2;
   --f-display:"Libre Franklin", "Segoe UI", system-ui, sans-serif;
   --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
@@ -265,6 +265,20 @@ details>summary::-webkit-details-marker{display:none}
 .eff{border-radius:var(--r);padding:10px 12px}
 .eff.plus{background:var(--good-soft)}
 .eff.minus{background:var(--bad-soft)}
+.eff.open{background:var(--orange-soft)}
+.eff.open p{margin:6px 0 0}
+.eff .chip{background:var(--bg)}
+.ev{border:1px solid var(--line-2);border-radius:var(--r);background:var(--bg)}
+.ev>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 12px;font-weight:700;font-size:.95rem}
+.ev>summary:hover{background:var(--bg-alt)}
+.ev>summary .go{color:var(--blue);white-space:nowrap}
+.ev>summary .go::after{content:"Lire ▾"}
+.ev[open]>summary .go::after{content:"Fermer ▴"}
+.ev>div{padding:0 12px 12px}
+.term-hint{margin:0;font-size:.88rem;line-height:1.45;color:var(--ink-2)}
+.term-demo{border-bottom:2px dotted var(--blue-2)}
+.page-head .term-hint{display:none}
+[data-view]:has(.term) .page-head .term-hint{display:block}
 .sci-list{margin:6px 0 0;padding-left:1.1em;display:grid;gap:8px}
 .sci-list .src a{color:var(--ink-3)}
 .approach{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:2px;font-size:.92rem}
@@ -339,6 +353,7 @@ table.gvote th:first-child,table.gvote td:first-child{text-align:left}
 .prose h2{margin-top:12px}
 #tip{position:fixed;z-index:60;max-width:320px;background:var(--ink);color:#fff;padding:12px 14px;border-radius:var(--r);font-size:.9rem;line-height:1.45;box-shadow:0 8px 30px rgba(0,0,0,.2)}
 #tip b{display:block;margin-bottom:2px}
+#tip .tk{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
 .site-foot{border-top:1px solid var(--line);background:var(--bg-alt)}
 .site-foot .wrap{padding-block:28px 40px;display:grid;gap:10px;font-size:.86rem;color:var(--ink-2)}
 .site-foot b{color:var(--ink)}
@@ -1209,8 +1224,8 @@ const SCI = {
    {t:"Les contrats de concession prévoient qu'en cas de rachat anticipé, le concessionnaire reçoit une indemnité égale à « la juste valeur de la concession reprise » : ses dettes et les bénéfices prévus jusqu'à la fin du contrat.",r:["senat_autoroutes"],l:"mesure"},
    {t:"Les concessions des sociétés d'autoroutes historiques, privatisées en 2006, arrivent à échéance entre 2031 et 2036.",r:["senat_autoroutes"],l:"mesure"}],
   evidence:[
-   {t:"La commission d'enquête recommande plutôt de préparer la fin des concessions et de ne plus prolonger leur durée, afin de pouvoir « remettre à plat » la gestion des autoroutes au plus tard entre 2031 et 2036.",r:["senat_autoroutes"],l:"avis"},
-   {t:"En 2020, le ministre de l'Économie estimait le rachat des autoroutes entre 45 et 50 milliards d'euros, sans compter les dettes. Le Sénat jugeait ce coût « prohibitif ».",r:["senat_autoroutes"],l:"avis"}],
+   {t:"En 2020, le ministre de l'Économie estimait le rachat des autoroutes entre 45 et 50 milliards d'euros, sans les dettes. Le Sénat jugeait ce coût « prohibitif ».",r:["senat_autoroutes"],l:"avis"},
+   {t:"Le Sénat conseille plutôt de préparer la fin des contrats, entre 2031 et 2036, sans les prolonger.",r:["senat_autoroutes"],l:"avis"}],
   open:"Ces chiffres datent de 2020 et ne portent que sur les autoroutes : les autres secteurs cités (énergie, eau) ne sont pas évalués ici. Le choix entre rachat, fin des contrats à leur terme ou nouvelles concessions relève d'un arbitrage politique. Racheter ferait gagner les bénéfices, mais il faudrait d'abord payer le rachat. Pour l'étude européenne, nous avons lu le résumé."},
  impotsprod:{
   effects:{plus:[{t:"Des emplois sont créés : environ 100 000 en France avec le crédit d'impôt CICE.",r:["cice2020"],l:"etude"},
@@ -1221,7 +1236,7 @@ const SCI = {
    {t:"En 2016, les impôts sur la production payés par les entreprises représentaient un peu plus de 72 milliards d'euros, contre 30 milliards d'euros de recettes nettes d'impôt sur les sociétés.",r:["cae53"],l:"mesure"},
    {t:"Selon le CAE (2019), ces impôts représentaient 3,6 % de la valeur ajoutée des entreprises en France, contre 0,5 % en Allemagne : le niveau le plus élevé d'Europe après la Grèce.",r:["cae53"],l:"mesure"}],
   evidence:[
-   {t:"Le CAE juge les impôts sur la production « les plus nocifs en raison des distorsions qu'ils engendrent tout au long de la chaîne de production », et recommande de supprimer d'abord la C3S puis la CVAE. En revanche, il conclut que la cotisation foncière des entreprises (CFE) « ne semble pas causer de distorsions majeures ».",r:["cae53"],l:"avis"}],
+   {t:"Le Conseil d'analyse économique conseille de supprimer d'abord la C3S, puis la CVAE. La cotisation foncière des entreprises (CFE) semble poser moins de problèmes.",r:["cae53"],l:"avis"}],
   open:"L'étude allemande mesure surtout des hausses d'impôt : nous en tirons l'effet inverse. Les auteurs de l'évaluation française précisent que la période du Covid rend la mesure difficile."},
  vsa:{
   effects:{plus:[{t:"Des faits suspects peuvent être repérés plus vite : c'est arrivé pendant les Jeux de 2024.",r:["vsa2025"],l:"mesure"},
@@ -1232,7 +1247,7 @@ const SCI = {
    {t:"La loi du 19 mai 2023 relative aux Jeux olympiques a autorisé, à titre expérimental jusqu'au 31 mars 2025, l'analyse automatique en temps réel des images de vidéoprotection lors de grands événements, pour détecter des situations prédéterminées, sans reconnaissance faciale ni identification biométrique.",r:["vsa2025"],l:"mesure"},
    {t:"Le Conseil constitutionnel a validé le 19 mars 2026 la loi sur les Jeux olympiques d'hiver de 2030, qui prolonge cette expérimentation jusqu'en 2027 ; une première tentative de prolongation avait été censurée en avril 2025.",r:["lcp_jo2030"],l:"mesure"}],
   evidence:[
-   {t:"Le comité décrit des performances techniques « inégales, très variables » selon les opérateurs, les usages et la position des caméras. Il n'a relevé aucune atteinte aux exigences de la Constitution, du droit européen ou de la loi. Selon son enquête, le public se montre « globalement favorable dans son principe », non sans inquiétudes sur les garanties.",r:["vsa2025"],l:"etude"}],
+   {t:"Le comité qui a évalué l'essai des Jeux de 2024 décrit des performances techniques « inégales, très variables ». Il n'a relevé aucune atteinte à la loi ni à la Constitution.",r:["vsa2025"],l:"etude"}],
   open:"Le comité souligne que l'expérimentation, limitée à quelques événements et logiciels, « ne permet en aucun cas de se prononcer de façon générale sur la pertinence du recours à l'IA en matière de vidéoprotection ». Il ajoute que l'abandon, la prolongation ou la généralisation est « un choix politique ». L'étude sur la délinquance porte sur des caméras classiques, sans analyse automatique ; nous en avons lu le résumé."},
  groupes_niveau:{
   effects:{plus:[{t:"Les bons élèves progressent : c'est l'effet observé au Texas, sans perte pour les élèves faibles.",r:["antonovics2022"],l:"etude"},
@@ -1243,8 +1258,7 @@ const SCI = {
    {t:"À la rentrée 2024, en 6e et en 5e, les cours de français et de mathématiques ont été organisés en groupes sur tout l'horaire, selon les besoins des élèves ; les groupes d'élèves les plus en difficulté ont des effectifs réduits.",r:["igesr_gb"],l:"mesure"},
    {t:"En 2024, 32,2 % des élèves de 6e appartenaient aux groupes les moins performants en mathématiques aux évaluations nationales : 60 % en REP+, 49,2 % en REP et 31,1 % hors éducation prioritaire.",r:["igesr_gb"],l:"mesure"}],
   evidence:[
-   {t:"Malgré l'objectif affiché de « groupes de besoins », l'Inspection observe que de nombreux collèges visités ont en réalité mis en place des groupes de niveau. Elle recommande de revenir sur le caractère systématique de la mesure et de laisser chaque collège définir sa stratégie.",r:["igesr_gb"],l:"avis"},
-   {t:"En France, l'Inspection générale (2025) constate que les élèves les plus fragiles n'ont pas progressé comme prévu.",r:["igesr_gb"],l:"avis"}],
+   {t:"En France, les élèves les plus fragiles n'ont pas progressé comme prévu, constate l'Inspection générale (2025). Elle recommande de laisser chaque collège définir sa stratégie.",r:["igesr_gb"],l:"avis"}],
   open:"Les études allemande et internationale portent sur des filières séparées toute la journée, pas sur des groupes en deux matières. Pour le Kenya et l'Allemagne, nous avons lu le résumé. En France, les effets à long terme ne sont pas encore connus."},
  marche_elec:{
   effects:{plus:[{t:"Le prix peut baisser : l'Espagne et le Portugal ont réduit le leur de 35 % en 2022, avec une exception européenne.",r:["eprg2513"],l:"etude"},
@@ -1255,7 +1269,7 @@ const SCI = {
    {t:"La France dispose d'environ 20 GW de capacités d'interconnexion avec ses voisins. En 2025, elle est redevenue le premier exportateur net d'électricité en Europe (92,3 TWh).",r:["cre_ese2026"],l:"mesure"},
    {t:"Dans le marché européen, les règles sont communes, mais la France a sa propre zone de prix, distincte par exemple de la zone allemande.",r:["cre_ese2026"],l:"mesure"}],
   evidence:[
-   {t:"La CRE estime que les exportations ont contribué à réduire la facture énergétique française d'environ 7 milliards d'euros en 2025, et qu'en 2022 une rente de congestion de 2,6 milliards d'euros perçue par RTE a été rendue aux consommateurs français.",r:["cre_ese2026"],l:"etude"}],
+   {t:"Les exportations ont réduit la facture énergétique de la France d'environ 7 milliards d'euros en 2025, estime la Commission de régulation de l'énergie.",r:["cre_ese2026"],l:"etude"}],
   open:"La CRE n'évalue pas une sortie complète du marché européen, ni sa faisabilité au regard des traités européens. Le choix entre prix fixés nationalement et intégration européenne relève d'un arbitrage politique. L'Espagne et le Portugal sont restés dans le marché européen : ils ont seulement plafonné le prix du gaz, et les consommateurs ont payé une partie de cette aide."},
  autonomie:{
   effects:{plus:[{t:"L'argent aide les personnes âgées et handicapées : la première journée a rapporté 3,4 milliards d'euros en 2024.",r:["senat_ehpad2024"],l:"mesure"},
@@ -1266,8 +1280,8 @@ const SCI = {
    {t:"La journée de solidarité, créée en 2004, est une journée travaillée non payée ; en contrepartie, les employeurs versent une contribution de 0,3 % de leur masse salariale. Depuis 2013, une contribution de 0,3 % s'applique aussi aux pensions de retraite et d'invalidité.",r:["vachey2020","senat_ehpad2024"],l:"mesure"},
    {t:"En 2024, ces deux contributions devaient rapporter 3,4 milliards d'euros à la branche autonomie (2,4 milliards côté employeurs, 0,9 milliard côté pensions).",r:["senat_ehpad2024"],l:"mesure"}],
   evidence:[
-   {t:"Sans hausse de la contribution des employeurs, la suppression d'un jour férié augmenterait l'activité de 0,4 point de PIB à long terme, mais le chômage augmenterait à court et moyen terme ; le gain de 0,46 % de production par salarié est « certainement un majorant ». Les partenaires sociaux consultés en 2020 étaient dans l'ensemble défavorables à une deuxième journée.",r:["vachey2020"],l:"projection"},
-   {t:"Selon le rapport Vachey (2020), une deuxième journée rapporterait environ 2,3 milliards d'euros par an, en doublant la contribution des employeurs.",r:["vachey2020"],l:"projection"}],
+   {t:"Une deuxième journée rapporterait environ 2,3 milliards d'euros par an, en doublant la contribution des employeurs, selon le rapport Vachey (2020).",r:["vachey2020"],l:"projection"},
+   {t:"Sans cette hausse, supprimer un jour férié augmenterait l'activité de 0,4 point de PIB à long terme, mais aussi le chômage à court et moyen terme.",r:["vachey2020"],l:"projection"}],
   open:"Ces chiffrages datent de 2020 et 2024. Le choix de financer la prise en charge de la dépendance par une journée de travail supplémentaire, par l'impôt ou par d'autres prélèvements relève d'un arbitrage politique."},
  retraite62:{
   effects:{plus:[{t:"Moins de seniors se retrouvent au chômage, en arrêt maladie ou en invalidité, comme on l'a vu quand l'âge légal a reculé.",r:["rabate2017"],l:"etude"},
@@ -1280,9 +1294,8 @@ const SCI = {
    {t:"Le rapport entre les personnes de 20 à 64 ans et celles de 65 ans et plus est passé de 3,6 en 2009 à 2,5 en 2025.",r:["cor2026"],l:"mesure"},
    {t:"La réforme de 2023 est suspendue jusqu'au 1er janvier 2028 : l'âge légal est de 62 ans et 9 mois pour la génération 1964, avec 170 trimestres requis.",r:["sp_retraites","lfss2026"],l:"mesure"}],
   evidence:[
-   {t:"Dans son scénario de référence, le COR projette un déficit de 0,9 point de PIB en 2045 et de 2,4 points en 2070, avec une fécondité de 1,45 enfant par femme et un solde migratoire de +150 000 personnes par an. Ces résultats « demeurent étroitement dépendants des hypothèses retenues ».",r:["cor2026"],l:"projection"},
-   {t:"Selon le COR, les réformes qui augmentent le taux d'emploi des seniors et reculent l'âge de départ atténuent les effets du vieillissement sur les dépenses ; l'autre levier observé est une moindre progression du niveau de vie des retraités par rapport aux actifs.",r:["cor2026"],l:"projection"},
-   {t:"Le Conseil d'orientation des retraites cite le recul de l'âge de départ comme l'un des deux moyens qui limitent la hausse des dépenses de retraite.",r:["cor2026"],l:"projection"}],
+   {t:"Reculer l'âge de départ est l'un des deux moyens qui limitent la hausse des dépenses, selon le Conseil d'orientation des retraites (COR).",r:["cor2026"],l:"projection"},
+   {t:"Le COR prévoit un déficit de 0,9 point de PIB en 2045 et de 2,4 points en 2070. Ces chiffres dépendent beaucoup des hypothèses choisies.",r:["cor2026"],l:"projection"}],
   open:"Les études françaises mesurent l'effet d'un départ plus tardif : nous en tirons l'effet inverse. Le résultat sur la santé n'apparaît que chez les personnes les moins diplômées, et il est statistiquement fragile. Le choix entre âge, niveau des pensions et cotisations est politique."},
  depenses:{
   effects:{plus:[{t:"Les taux d'intérêt baissent : aux États-Unis, 1 point de déficit en plus les fait monter d'environ 0,25 point.",r:["laubach2003"],l:"etude"},
@@ -1294,8 +1307,8 @@ const SCI = {
    {t:"Le déficit public est de 152,5 milliards d'euros en 2025, soit 5,1 % du PIB (5,8 % en 2024).",r:["insee_deficit","ccomptes2026"],l:"mesure"},
    {t:"La charge de la dette augmenterait de 11,7 milliards d'euros en 2026 pour atteindre 77,4 milliards, soit 2,5 points de PIB.",r:["ccomptes2026"],l:"projection"}],
   evidence:[
-   {t:"La Cour des comptes estime que les efforts prévus de maîtrise de la dépense sont insuffisants pour compenser la hausse de la charge de la dette, qui représente plus du quart de la progression des dépenses, et que la charge d'intérêts est déjà supérieure à l'investissement national dans l'éducation ou la défense.",r:["ccomptes2026"],l:"avis"},
-   {t:"Le Haut Conseil des finances publiques juge crédible la prévision du gouvernement : l'effort prévu pour 2027 pèserait 0,5 point de croissance.",r:["hcfp2026_5"],l:"avis"}],
+   {t:"La Cour des comptes juge les efforts prévus insuffisants pour compenser la hausse des intérêts de la dette.",r:["ccomptes2026"],l:"avis"},
+   {t:"L'effort prévu pour 2027 pèserait 0,5 point de croissance : le Haut Conseil des finances publiques juge cette prévision crédible.",r:["hcfp2026_5"],l:"avis"}],
   open:"Les études citées portent sur d'autres pays ou sur plusieurs pays. L'effet dépend beaucoup des dépenses supprimées, du rythme choisi et de la situation économique du moment."},
  smic:{
   effects:{plus:[{t:"Le salaire au SMIC augmente : environ 24 € net par mois avec la hausse de 1,6 % de décembre 2026.",r:["smic_dreets"],l:"mesure"},
@@ -1305,8 +1318,8 @@ const SCI = {
   facts:[
    {t:"Au 1er décembre 2026, le SMIC est de 12,51 € brut de l'heure, soit 1 897,35 € brut par mois (environ 1 502 € net) pour un temps plein.",r:["smic_dreets"],l:"mesure"}],
   evidence:[
-   {t:"Le groupe d'experts sur le SMIC estime, fin 2025, que « les conditions ne sont pas réunies pour recommander une revalorisation du Smic au-delà de la double indexation légale ». Il recommande de recentrer les allègements de cotisations sur les salaires proches du SMIC.",r:["smic_experts2025"],l:"avis"},
-   {t:"Les évaluations empiriques des allègements de cotisations sur les bas salaires trouvent des effets positifs sur l'emploi : 460 000 emplois créés ou sauvegardés entre 1994 et 1997 selon Crépon et Desplatz (2001), cités par le groupe d'experts.",r:["crepon2001","smic_experts2025"],l:"etude"}],
+   {t:"Fin 2025, le groupe d'experts sur le SMIC ne recommande pas de hausse au-delà de celle prévue par la loi.",r:["smic_experts2025"],l:"avis"},
+   {t:"En France, baisser les cotisations sur les bas salaires a créé ou sauvegardé 460 000 emplois entre 1994 et 1997.",r:["crepon2001","smic_experts2025"],l:"etude"}],
   open:"L'étude allemande et l'étude française ne trouvent pas le même effet sur l'emploi : tout dépend du niveau de départ du salaire minimum, des cotisations et de l'ampleur de la hausse. Aucune ne mesure une très forte hausse du SMIC."},
  zucman:{
   effects:{plus:[{t:"L'écart d'impôt se réduit : les plus riches paient environ 26 % de leurs revenus, contre 46 % pour les ménages juste en dessous.",r:["ipp92"],l:"etude"},
@@ -1316,8 +1329,8 @@ const SCI = {
   facts:[
    {t:"La proposition crée un impôt plancher de 2 % sur les patrimoines supérieurs à 100 millions d'euros.",r:["an_ppl768"],l:"mesure"}],
   evidence:[
-   {t:"Gabriel Zucman, cité par le rapport du Sénat, estime le rendement à environ 20 milliards d'euros par an, avec une marge d'incertitude de 5 milliards.",r:["senat_ipf"],l:"etude"},
-   {t:"Le Conseil d'analyse économique estime qu'une hausse d'un point du taux effectif d'imposition des plus hauts patrimoines entraînerait à long terme le départ supplémentaire de 0,02 % à 0,23 % des contribuables concernés, avec des effets macroéconomiques faibles. Les auteurs précisent que leurs résultats ne couvrent pas l'ensemble des effets d'une réforme de l'imposition du patrimoine.",r:["cae118"],l:"etude"}],
+   {t:"Cet impôt rapporterait environ 20 milliards d'euros par an, à 5 milliards près, selon l'économiste Gabriel Zucman, cité par le Sénat.",r:["senat_ipf"],l:"etude"},
+   {t:"Un point d'impôt en plus sur les plus hauts patrimoines ferait partir, à long terme, entre 0,02 % et 0,23 % des contribuables concernés.",r:["cae118"],l:"etude"}],
   open:"Les deux études norvégiennes portent sur un impôt plus faible, et sur des fortunes bien plus petites. Nous avons lu le résumé de celle sur l'investissement. Le chiffre de 26 % porte sur environ 75 foyers en 2016. Le rendement réel dépendrait de l'évaluation des patrimoines et des réactions des contribuables."},
  medecins:{
   effects:{plus:[{t:"Les écarts entre territoires se réduisent un peu, comme pour les infirmières libérales en France depuis 2012.",r:["irdes270"],l:"etude"},
@@ -1328,9 +1341,8 @@ const SCI = {
    {t:"En 2021, 5,9 millions de patients n'avaient pas de médecin traitant, soit 11 % de la population.",r:["senat_mt"],l:"mesure"},
    {t:"Au 30 juin 2026, 4,1 % des patients en affection de longue durée (ALD) de 17 ans et plus n'ont pas de médecin traitant déclaré.",r:["ameli_obs"],l:"mesure"}],
   evidence:[
-   {t:"La revue de la littérature internationale de la DREES conclut que les incitations financières, largement utilisées, ont « plutôt des résultats décevants ».",r:["drees89"],l:"synthese"},
-   {t:"La même revue indique que la régulation de l'installation produit une « distribution plus équilibrée qui n'évite cependant pas les pénuries locales », et que le choix d'installation dépend d'abord de facteurs personnels (attaches, formation, conditions d'exercice).",r:["drees89"],l:"synthese"},
-   {t:"La DREES souligne que le niveau de preuve sur l'efficacité de ces politiques est modeste, faute d'évaluations robustes, et qu'il faut se garder de transpositions hâtives (80 % des études portent sur les États-Unis, l'Australie et le Canada).",r:["drees89"],l:"synthese"}],
+   {t:"Les aides financières, très utilisées, donnent « plutôt des résultats décevants », selon une revue d'études internationales de la DREES.",r:["drees89"],l:"synthese"},
+   {t:"La DREES appelle à la prudence : les preuves sont modestes, et 80 % des études portent sur les États-Unis, l'Australie et le Canada.",r:["drees89"],l:"synthese"}],
   open:"L'étude française porte sur les infirmières, pas sur les médecins. Selon la DREES, les preuves restent modestes, car peu de pays ont évalué ces règles avec rigueur."},
  nucleaire:{
   effects:{plus:[{t:"L'air est moins pollué : l'arrêt de réacteurs en Allemagne, remplacés surtout par du charbon, cause environ 800 décès de plus par an.",r:["jarvis2022"],l:"etude"},
@@ -1341,9 +1353,8 @@ const SCI = {
    {t:"RTE a comparé six scénarios pour 2050, d'un système 100 % renouvelable à un scénario avec 14 nouveaux réacteurs.",r:["rte2050"],l:"projection"},
    {t:"Le 8 décembre 2026, le Conseil de politique nucléaire a décidé d'engager huit réacteurs EPR2 supplémentaires (Chinon, Nogent-sur-Seine, Creys-Mépieu et Le Blayais), en vue d'une décision finale d'investissement en 2030, en plus des six prévus à Penly, Gravelines et Bugey. Il demande à EDF de viser des baisses de coûts de 20 à 30 % grâce aux effets de série.",r:["elysee_cpn"],l:"mesure"}],
   evidence:[
-   {t:"Selon RTE, les coûts complets du système électrique vers 2060 vont d'environ 59 à 80 milliards d'euros par an selon les scénarios ; une fois intégrés les besoins de flexibilité et de réseau, « les scénarios comprenant de nouveaux réacteurs nucléaires apparaissent plus compétitifs ». Cet avantage serait « nettement réduit, mais toujours existant » si le coût des nouveaux réacteurs restait proche de celui de l'EPR de Flamanville.",r:["rte2050"],l:"projection"},
-   {t:"RTE conclut qu'« atteindre la neutralité carbone en 2050 est impossible sans un développement significatif des énergies renouvelables », y compris en cas de relance du nucléaire, et que les incertitudes sur les coûts à cette échéance sont « majeures ».",r:["rte2050"],l:"projection"},
-   {t:"RTE a engagé en 2026 une actualisation de cette étude, dont les résultats pourront modifier ces chiffres.",r:["rte2026"],l:"mesure"}],
+   {t:"Vers 2060, les scénarios avec de nouveaux réacteurs « apparaissent plus compétitifs », selon RTE. L'avantage serait « nettement réduit, mais toujours existant » s'ils coûtaient presque autant que celui de Flamanville.",r:["rte2050"],l:"projection"},
+   {t:"Selon RTE, la neutralité carbone en 2050 est « impossible sans un développement significatif des énergies renouvelables ».",r:["rte2050"],l:"projection"}],
   open:"L'étude allemande mesure l'effet d'un arrêt du nucléaire, remplacé surtout par du charbon. En France, un remplacement par des énergies renouvelables aurait un autre effet. Le choix dépend aussi des risques, des déchets et de l'indépendance énergétique."},
  immig:{
   effects:{plus:[{t:"L'emploi des natifs de même profil est mieux protégé : 10 % d'immigrés en plus l'a réduit d'environ 3 %, entre 1990 et 2002.",r:["cepii347"],l:"etude"},
@@ -1354,9 +1365,8 @@ const SCI = {
    {t:"En 2025, 8,0 millions d'immigrés (personnes nées étrangères à l'étranger) vivent en France, soit 11,6 % de la population ; 2,6 millions d'entre eux (33 %) ont acquis la nationalité française.",r:["insee_immig"],l:"mesure"},
    {t:"La population étrangère compte 6,3 millions de personnes, soit 9,1 % de la population : 5,3 millions d'immigrés non naturalisés et 1,0 million de personnes nées en France de nationalité étrangère.",r:["insee_immig"],l:"mesure"}],
   evidence:[
-   {t:"L'INSEE distingue les immigrés (nés étrangers à l'étranger, qu'ils soient devenus français ou non) et les étrangers (sans nationalité française, nés en France ou à l'étranger) : les deux chiffres ne se recouvrent pas.",r:["insee_immig"],l:"mesure"},
-   {t:"Entre 1990 et 2010, l'immigration n'a eu « aucun effet global sur les salaires des natifs ». Selon la simulation du CEPII, elle a un peu augmenté le salaire horaire des peu qualifiés (+0,4 %) et réduit celui des très qualifiés (−1 %).",r:["cepii347"],l:"projection"},
-   {t:"Le Conseil d'orientation des retraites estime qu'une immigration plus élevée réduit un peu le poids des retraites dans la richesse nationale.",r:["cor2026"],l:"projection"}],
+   {t:"Entre 1990 et 2010, l'immigration n'a eu « aucun effet global sur les salaires des natifs » : +0,4 % pour les peu qualifiés, −1 % pour les très qualifiés.",r:["cepii347"],l:"projection"},
+   {t:"Une immigration plus élevée réduit un peu le poids des retraites dans la richesse nationale, selon le Conseil d'orientation des retraites.",r:["cor2026"],l:"projection"}],
   open:"Ces études mesurent l'effet de l'immigration passée. Elles ne simulent pas une forte réduction, dont l'effet ne serait pas forcément l'inverse. L'effet sur l'emploi des natifs n'est observé que pour des hommes, et pour les immigrés non européens et non naturalisés. Le niveau d'immigration souhaitable relève d'un choix politique."},
  findevie:{
   effects:{plus:[{t:"Les proches ne vivent pas un deuil plus lourd qu'après une mort naturelle. Il est parfois plus léger.",r:["renckens2024"],l:"synthese"},
@@ -1367,8 +1377,8 @@ const SCI = {
    {t:"La loi relative au droit à l'aide à mourir a été adoptée définitivement par l'Assemblée nationale le 15 juillet 2026 et promulguée le 18 août 2026.",r:["an8280","cc910"],l:"mesure"},
    {t:"Conditions d'accès : avoir au moins 18 ans ; être de nationalité française ou résider de façon stable et régulière en France ; être atteint d'une affection grave et incurable qui engage le pronostic vital, en phase avancée ou terminale ; présenter une souffrance liée à cette affection, réfractaire aux traitements ou insupportable ; être apte à manifester sa volonté de façon libre et éclairée.",r:["cc910"],l:"mesure"}],
   evidence:[
-   {t:"Saisi par des députés, des sénateurs, le président du Sénat et le Premier ministre, le Conseil constitutionnel a jugé conformes à la Constitution les dispositions examinées, certaines « sous les réserves » qu'il a énoncées (décision n° 2026-910 DC du 14 août 2026).",r:["cc910"],l:"mesure"},
-   {t:"Le Comité consultatif national d'éthique (2022) avertit que l'accès aux soins palliatifs est très inégal en France et très insuffisant par rapport aux besoins.",r:["ccne139"],l:"avis"}],
+   {t:"En août 2026, le Conseil constitutionnel a jugé conformes les dispositions examinées, certaines avec des réserves.",r:["cc910"],l:"mesure"},
+   {t:"Le Comité consultatif national d'éthique (2022) juge l'accès aux soins palliatifs très inégal et très insuffisant en France.",r:["ccne139"],l:"avis"}],
   open:"La loi étant récente, aucune évaluation de son application en France n'est encore disponible. Les règles des pays étudiés sont différentes. Certains auteurs de l'article belge ont milité pour l'euthanasie ; l'un des auteurs de l'étude sur les suicides dirige un institut de bioéthique. La question relève aussi de convictions personnelles."},
  peines:{
   effects:{plus:[{t:"Risquer une peine plus lourde dissuade : en Italie, un mois encouru en plus réduit la récidive de 1,24 %.",r:["drago2007"],l:"etude"},
@@ -1380,9 +1390,8 @@ const SCI = {
    {t:"Pour les infractions concernées, la durée moyenne d'emprisonnement ferme prononcée est passée de 8,2 à 11 mois, soit environ 4 % d'années de détention prononcées en plus.",r:["infostat118"],l:"etude"},
    {t:"En 2022, le taux d'encellulement individuel (une personne par cellule) était de 78,6 % dans les établissements pour peine, mais de 20,1 % dans les maisons d'arrêt, où les taux d'occupation dépassent parfois 200 %.",r:["senat_prisons"],l:"mesure"}],
   evidence:[
-   {t:"L'étude du ministère de la Justice (2012) constate qu'il n'y a « pas de recours plus important aux peines d'emprisonnement » depuis la loi, mais une sévérité accrue des peines prononcées.",r:["infostat118"],l:"etude"},
-   {t:"La même étude note que la hausse du taux de récidive dans les condamnations (5 % en 2004, 13 % en 2010) ne reflète pas « une explosion de la récidive », mais surtout les changements législatifs et un enregistrement plus systématique.",r:["infostat118"],l:"etude"},
-   {t:"L'étude italienne montre aussi que cet effet de dissuasion diminue quand la personne a déjà passé longtemps en prison.",r:["drago2007"],l:"etude"}],
+   {t:"Depuis la loi de 2007, la prison n'est pas prononcée plus souvent, mais les peines sont plus sévères, selon le ministère de la Justice (2012).",r:["infostat118"],l:"etude"},
+   {t:"En Italie, l'effet de dissuasion diminue quand la personne a déjà passé longtemps en prison.",r:["drago2007"],l:"etude"}],
   open:"L'étude italienne porte sur des détenus libérés plus tôt que prévu, pas sur des peines planchers. Celle sur le bracelet porte sur ses débuts, avec des contrôles à domicile fréquents. Aucune étude citée ne mesure l'effet de la loi française de 2007 sur la délinquance."},
  thermique2035:{
   effects:{plus:[{t:"Moins de gaz à effet de serre : 73 % de moins qu'une voiture à essence, fabrication comprise, en Europe.",r:["icct2025"],l:"etude"},
@@ -1394,7 +1403,7 @@ const SCI = {
    {t:"Les voitures électriques représentent 19,9 % des immatriculations de voitures neuves en 2025, contre 16,8 % en 2024.",r:["hcc2026"],l:"mesure"},
    {t:"En décembre 2025, la Commission européenne a proposé de remplacer l'objectif de 100 % de voitures neuves zéro émission en 2035 par une réduction de 90 % des émissions à l'échappement par rapport à 2021, ce qui laisserait la possibilité de vendre des véhicules thermiques.",r:["hcc2026"],l:"mesure"}],
   evidence:[
-   {t:"Selon le Haut Conseil pour le climat, les émissions des transports ont baissé de 1,9 % en 2025, mais la baisse devra être 2,4 fois plus grande pour suivre le rythme prévu par la stratégie nationale bas-carbone (SNBC 3). Il souligne le « besoin de stabilité réglementaire » pour le développement des véhicules électriques.",r:["hcc2026"],l:"avis"}],
+   {t:"Les émissions des transports ont baissé de 1,9 % en 2025. La baisse devra être 2,4 fois plus grande pour suivre le rythme prévu, selon le Haut Conseil pour le climat.",r:["hcc2026"],l:"avis"}],
   open:"Les prix cités sont ceux de deux modèles comparés en 2024 ; l'écart a pu changer depuis. L'étude sur les émissions est financée par une fondation engagée pour le climat, et relue par des experts extérieurs. Le rythme acceptable pour les ménages et l'industrie relève d'un choix politique."},
  eolien:{
   effects:{plus:[{t:"Les maisons proches gardent mieux leur valeur : aux Pays-Bas, une éolienne à moins de 2 km la réduit de 1,4 %.",r:["droes2014"],l:"etude"},
@@ -1406,11 +1415,8 @@ const SCI = {
    {t:"L'éolien terrestre a produit 43,9 TWh (+2,5 % sur un an) et l'éolien en mer 5,7 TWh (+43 %). Fin 2025, le parc compte 23,9 GW d'éolien terrestre et 1,9 GW d'éolien en mer.",r:["rte_be2025"],l:"mesure"},
    {t:"Lors des épisodes de prix négatifs de 2025, environ 3 TWh de production solaire et éolienne ont été volontairement arrêtés, dont 1,3 TWh d'éolien terrestre.",r:["rte_be2025"],l:"mesure"}],
   evidence:[
-   {t:"Dans les scénarios de RTE qui maintiennent un parc nucléaire important, le rythme d'installation de l'éolien terrestre reste proche des moyennes historiques françaises ; selon RTE, se passer de nouveaux réacteurs « implique des rythmes de développement des énergies renouvelables plus rapides que ceux des pays européens les plus dynamiques ».",r:["rte2050"],l:"projection"},
-   {t:"RTE relève que l'éolien terrestre « suscite aujourd'hui de vifs débats sur son impact paysager » et que de très nombreux projets font l'objet de recours, tout en notant qu'en 2050 la densité d'éoliennes en France resterait dans tous les cas inférieure à celle observée aujourd'hui en Allemagne.",r:["rte2050"],l:"projection"},
-   {t:"Le coût du soutien dépend des prix de l'électricité : pendant la crise des prix de 2022-2023, les énergies renouvelables électriques, « et notamment l'éolien à terre », ont rapporté de l'argent à l'État (5,5 milliards d'euros de recettes avec la cogénération au gaz). La CRE estime que la poursuite du développement des renouvelables reste pertinente pour le consommateur, mais qu'au-delà d'un certain niveau, si la consommation d'électricité stagne durablement, « les inconvénients pourraient dépasser les avantages pour le système ».",r:["cre_cspe27","cre_ese2026"],l:"etude"},
    {t:"Le soutien public à l'éolien devrait coûter 2,7 milliards d'euros à l'État en 2027, selon la Commission de régulation de l'énergie.",r:["cre_cspe27"],l:"projection"},
-   {t:"Selon RTE, atteindre la neutralité carbone en 2050 est « impossible sans un développement significatif des énergies renouvelables ».",r:["rte2050"],l:"projection"}],
+   {t:"En 2022-2023, quand l'électricité était très chère, l'éolien terrestre a au contraire rapporté de l'argent à l'État.",r:["cre_cspe27","cre_ese2026"],l:"etude"}],
   open:"Arrêter le développement ne supprime pas les éoliennes existantes ni les aides déjà promises. Les chiffres sur les prix et le CO2 comptent ensemble l'éolien et les autres énergies renouvelables. Le choix dépend aussi des paysages et de l'acceptation locale."},
  proportionnelle:{
   effects:{plus:[{t:"Les sièges ressemblent plus aux votes : en 2017, environ un tiers auraient été attribués autrement, selon une simulation.",r:["opecst2018"],l:"etude"},
@@ -1421,8 +1427,8 @@ const SCI = {
    {t:"Sous la Ve République, les élections législatives de 1986 sont les seules à s'être tenues à la proportionnelle (départementale) ; elles ont dégagé une majorité claire.",r:["opecst2018"],l:"mesure"},
    {t:"La plupart des pays européens élisent leur Parlement à la proportionnelle ou avec un système mixte, et sont gouvernés par des coalitions.",r:["opecst2018"],l:"mesure"}],
   evidence:[
-   {t:"La note de l'OPECST rappelle que l'élection majoritaire « a la réputation d'être efficace car elle permet de dégager des majorités claires », mais que le mode de scrutin « ne fait que renforcer les tendances, sans renverser les tendances politiques majeures ». Elle souligne aussi la très grande sensibilité des résultats au climat politique, quel que soit le mode de scrutin.",r:["opecst2018"],l:"avis"},
-   {t:"Selon une note du Parlement (2018), les coalitions demandent des négociations difficiles, mais elles mènent en général à une plus grande stabilité dans le temps.",r:["opecst2018"],l:"avis"}],
+   {t:"Selon une note du Parlement (2018), les coalitions demandent des négociations difficiles, mais elles mènent en général à une plus grande stabilité dans le temps.",r:["opecst2018"],l:"avis"},
+   {t:"La même note rappelle que l'élection majoritaire « a la réputation d'être efficace car elle permet de dégager des majorités claires ».",r:["opecst2018"],l:"avis"}],
   open:"Les études espagnoles portent sur des conseils municipaux, pas sur un parlement national. Celle sur les femmes compare une liste bloquée, à la proportionnelle, à un vote pour des personnes. Le choix du mode de scrutin reste politique."},
  loyers:{
   effects:{plus:[{t:"Les loyers baissent un peu : de 2 % à 4 % dans les villes françaises concernées, hors Paris.",r:["senat_loyers"],l:"etude"},
@@ -1433,8 +1439,8 @@ const SCI = {
    {t:"L'encadrement des loyers, créé à titre expérimental par la loi ÉLAN de 2018, s'applique dans 70 communes de neuf intercommunalités : Paris, Lille, Plaine Commune, Est Ensemble, Lyon, Montpellier, Bordeaux, le Pays basque et Grenoble.",r:["senat_loyers","sp_loyers"],l:"mesure"},
    {t:"Dans ces communes, le loyer au mètre carré ne peut pas dépasser un plafond fixé chaque année par arrêté préfectoral. La loi du 21 novembre 2026 prolonge l'expérimentation de deux ans, jusqu'au 24 novembre 2028, sur les mêmes communes.",r:["sp_loyers"],l:"mesure"}],
   evidence:[
-   {t:"La mission d'évaluation (G. Fack et G. Chapelle, avec les services d'inspection de l'État) souligne que les effets négatifs à moyen et long terme sur l'offre de logements à louer n'ont pas pu être évalués, faute de données suffisantes.",r:["senat_loyers"],l:"etude"},
-   {t:"L'encadrement coûte à l'État 181 millions d'euros par an de recettes fiscales, et il ne vise pas les ménages les plus modestes, selon l'évaluation française.",r:["senat_loyers"],l:"etude"}],
+   {t:"À moyen et long terme, l'effet sur le nombre de logements à louer n'a pas pu être évalué, faute de données.",r:["senat_loyers"],l:"etude"},
+   {t:"L'encadrement fait perdre 181 millions d'euros d'impôts par an à l'État, et il ne vise pas les ménages les plus modestes, selon l'évaluation française.",r:["senat_loyers"],l:"etude"}],
   open:"Les règles de San Francisco et de Catalogne sont différentes des nôtres. En France, l'effet sur le nombre de logements à louer n'a pas pu être mesuré, faute de données."},
  ric:{
   effects:{plus:[{t:"Les décisions suivent plus souvent l'avis de la majorité, dans les États américains qui l'autorisent.",r:["matsusaka2017"],l:"synthese"},
@@ -1445,8 +1451,8 @@ const SCI = {
    {t:"Aujourd'hui, un référendum d'initiative partagée (article 11 de la Constitution) doit être lancé par un cinquième des parlementaires et soutenu par un dixième des électeurs inscrits. Il ne peut pas viser à abroger une loi promulguée depuis moins d'un an.",r:["cc_rip2020"],l:"mesure"},
    {t:"Lors de la première utilisation de cette procédure (privatisation des aéroports de Paris, 2019-2020), la proposition a recueilli 1 093 030 soutiens, alors qu'il en fallait 4 717 396 : le référendum n'a pas eu lieu.",r:["cc_rip2020"],l:"mesure"}],
   evidence:[
-   {t:"À l'issue de cette première mise en œuvre, le Conseil constitutionnel a jugé que la procédure électronique de recueil des soutiens s'était révélée « suffisamment efficace pour garantir la fiabilité des résultats », et a formulé des observations pour l'améliorer.",r:["cc_rip_obs"],l:"avis"},
-   {t:"L'effet sur les dépenses publiques varie : l'initiative citoyenne est associée à des dépenses et des impôts plus faibles dans les États américains et les cantons suisses, mais à des dépenses plus élevées dans les villes.",r:["matsusaka2017"],l:"synthese"}],
+   {t:"Le Conseil constitutionnel a jugé la première collecte de soutiens en ligne « suffisamment efficace pour garantir la fiabilité des résultats ».",r:["cc_rip_obs"],l:"avis"},
+   {t:"L'effet sur les dépenses publiques varie : plus faibles dans les États américains et les cantons suisses, plus élevées dans les villes.",r:["matsusaka2017"],l:"synthese"}],
   open:"Ces études portent sur les États-Unis et la Suisse, où ces votes existent depuis longtemps ; leurs résultats ne s'appliquent pas directement à la France. Pour l'opinion de la majorité et les naturalisations, nous avons lu les résumés publiés par les auteurs."},
  droitsol:{
   effects:{plus:[{t:"Moins d'enfants deviennent français, ce qui est l'effet recherché : −72 % à Mayotte entre 2018 et 2022.",r:["senat466"],l:"mesure"},
@@ -1457,9 +1463,8 @@ const SCI = {
    {t:"Le « droit du sol » n'est pas automatique à la naissance : un enfant né en France de parents étrangers peut devenir français de plein droit à 18 ans, ou sur demande dès 13 ou 16 ans, s'il réside en France et y a vécu au moins cinq ans depuis l'âge de 8 ou 11 ans (articles 21-7 et 21-11 du code civil).",r:["cc881"],l:"mesure"},
    {t:"À Mayotte, une condition supplémentaire s'applique : depuis la loi de 2025, les deux parents doivent résider en France de manière régulière et ininterrompue depuis plus d'un an à la naissance (au lieu de trois mois pour un seul parent).",r:["cc881"],l:"mesure"}],
   evidence:[
-   {t:"Le Conseil constitutionnel a jugé cette loi conforme à la Constitution, sous une réserve, en raison des « caractéristiques et contraintes particulières » de Mayotte (flux migratoires très importants, forte proportion d'étrangers). Il rappelle que le principe d'indivisibilité de la République s'oppose à ce que les conditions d'acquisition de la nationalité diffèrent sur le territoire, sauf dispositions particulières prévues par la Constitution.",r:["cc881"],l:"mesure"},
-   {t:"Selon la commission des lois du Sénat, malgré la restriction de 2018, « la pression migratoire n'a pas été pour autant endiguée » à Mayotte.",r:["senat466"],l:"avis"},
-   {t:"Les chiffres varient selon la source : le ministère de la Justice comptait 1 637 déclarations de nationalité par droit du sol à Mayotte en 2023, un nombre de nouveau en hausse.",r:["an864"],l:"mesure"}],
+   {t:"Le Conseil constitutionnel a validé cette loi à cause des « caractéristiques et contraintes particulières » de Mayotte. En principe, les règles sont les mêmes partout.",r:["cc881"],l:"mesure"},
+   {t:"Selon le Sénat, malgré une première restriction en 2018, « la pression migratoire n'a pas été pour autant endiguée » à Mayotte.",r:["senat466"],l:"avis"}],
   open:"Les données françaises ne portent que sur Mayotte, dont la situation est particulière. Les études allemandes mesurent la création d'un droit du sol : nous en tirons l'effet inverse pour une restriction. Les règles des deux pays sont différentes."},
  chomage:{
   effects:{plus:[{t:"Le retour à l'emploi est plus rapide : en France, une indemnisation plus longue l'a retardé de deux mois et demi.",r:["ipp_barbanchon"],l:"etude"},
@@ -1471,7 +1476,7 @@ const SCI = {
    {t:"En 2024, les personnes indemnisées après une rupture conventionnelle représentaient 19 % des nouveaux allocataires mais 26 % des dépenses d'allocation (9,4 milliards d'euros), principalement parce que ce mode de rupture est très utilisé par les cadres, dont les allocations sont plus élevées.",r:["senat488"],l:"mesure"},
    {t:"Avant cette mesure, l'Unédic prévoyait un déficit de l'assurance chômage de 2,1 milliards d'euros en 2026.",r:["senat488"],l:"projection"}],
   evidence:[
-   {t:"Le comité d'évaluation de la réforme de 2019 (travaux de la Dares, de l'Unédic et d'universitaires) conclut que les mesures durcissant le calcul et l'accès à l'allocation ont accéléré la reprise d'emploi, surtout vers des contrats courts, et que la dégressivité a raccourci le chômage sans dégrader l'emploi retrouvé.",r:["cc_eval2019"],l:"etude"},
+   {t:"Après la réforme de 2019, le retour à l'emploi a été plus rapide, surtout vers des contrats courts, selon son comité d'évaluation.",r:["cc_eval2019"],l:"etude"},
    {t:"L'Unédic prévoit jusqu'à 940 millions d'euros d'économies par an avec des durées plus courtes après une rupture conventionnelle.",r:["senat488"],l:"projection"}],
   open:"La réforme de 2019-2021 a aussi allongé la durée possible d'indemnisation, et les reprises d'emploi se sont faites surtout sur des contrats de moins de six mois. Les effets de la réduction de durée décidée en 2026 ne sont pas encore mesurés. Le bon équilibre relève d'un choix politique."},
  hopital:{
@@ -1484,8 +1489,8 @@ const SCI = {
    {t:"La loi du 29 janvier 2025 instaure un nombre minimum de soignants par patient hospitalisé ; selon la Cour des comptes, son application pourrait favoriser une hausse des effectifs.",r:["cc_ms2026"],l:"mesure"},
    {t:"Au 30 juin 2022, selon le ministère de la Santé (DGOS), 5,2 % des postes d'infirmiers étaient vacants dans les CHU et CHR, et 8,2 % dans les centres hospitaliers.",r:["senat281"],l:"mesure"}],
   evidence:[
-   {t:"Plus largement, différents travaux cités par le Sénat associent un nombre plus faible de patients par infirmière à une baisse des infections nosocomiales, des réadmissions et de la mortalité, et à moins d'épuisement professionnel chez les infirmières.",r:["senat281"],l:"synthese"},
-   {t:"Le Sénat relève qu'il n'existe pas de données nationales fines permettant de connaître le nombre de soignants effectivement présents au lit du patient : la question est « particulièrement mal évaluée ».",r:["senat281"],l:"avis"}],
+   {t:"Moins de patients par infirmière va de pair avec moins d'infections à l'hôpital et moins d'épuisement des infirmières, selon des travaux cités par le Sénat.",r:["senat281"],l:"synthese"},
+   {t:"En France, le nombre de soignants présents auprès des malades est « particulièrement mal évalué », faute de données nationales précises.",r:["senat281"],l:"avis"}],
   open:"Les études sur les effectifs minimaux portent surtout sur l'étranger (Californie, Queensland). L'effet d'une forte hausse des moyens sur la qualité des soins en France, et la façon de la financer, n'ont pas été évalués ici ; le niveau de dépense relève d'un choix politique."},
  ue:{
   effects:{plus:[{t:"La France reçoit de l'argent : 40,3 milliards d'euros de subventions grâce à l'emprunt commun européen.",r:["senat_np27"],l:"mesure"},
@@ -1497,8 +1502,8 @@ const SCI = {
    {t:"En 2025, la France a reçu 16,4 milliards d'euros du budget européen hors plan de relance (dont 58 % au titre de la politique agricole commune) ; son solde net est de −9,5 milliards d'euros, soit 0,31 % du revenu national brut. Elle est le deuxième contributeur net, derrière l'Allemagne.",r:["senat_ae27"],l:"mesure"},
    {t:"Pour 2028-2034, la Commission européenne propose de multiplier par cinq les dépenses européennes de défense et de sécurité (de 24 à 116 milliards d'euros). Selon la direction du budget, la contribution française passerait de 26 à 36 milliards d'euros par an en moyenne, voire 42 milliards sans nouvelles ressources propres.",r:["senat_ae27"],l:"projection"}],
   evidence:[
-   {t:"La Commission prévoit de plafonner le remboursement de l'emprunt commun à 24 milliards d'euros par an (168 milliards sur sept ans) ; selon la direction du budget, cela ne rembourserait que 69 milliards d'euros de capital, et une partie du remboursement est déjà reportée après 2034.",r:["senat_ae27"],l:"projection"},
-   {t:"Les intérêts de l'emprunt commun sont estimés à 26 milliards d'euros sur 2021-2027, au lieu de 15 milliards prévus.",r:["senat_ae27"],l:"projection"}],
+   {t:"Les intérêts de l'emprunt commun sont estimés à 26 milliards d'euros sur 2021-2027, au lieu de 15 milliards prévus.",r:["senat_ae27"],l:"projection"},
+   {t:"La Commission européenne prévoit de limiter son remboursement à 24 milliards d'euros par an. Une partie est déjà reportée après 2034.",r:["senat_ae27"],l:"projection"}],
   open:"Aucune étude publique de référence sur les effets d'une défense commune européenne n'a été vérifiée ici. L'étude sur le commerce porte sur le marché unique, pas sur de nouveaux pouvoirs. Le partage des pouvoirs entre l'Union et les États relève d'un choix politique."},
  frexit:{
   effects:{plus:[{t:"La France ne paierait plus l'écart entre ce qu'elle verse et ce qu'elle reçoit : 9,5 milliards d'euros en 2025.",r:["senat_note80"],l:"mesure"},
@@ -1509,9 +1514,8 @@ const SCI = {
    {t:"En 2025, la France a exporté pour 515 milliards d'euros de biens et services vers l'Union européenne, sur 1 009 milliards d'euros d'exportations au total, soit un peu plus de la moitié.",r:["insee_zone"],l:"mesure"},
    {t:"La France verse plus au budget européen qu'elle n'en reçoit : son solde net est de −9,5 milliards d'euros en 2025, soit environ 137 euros par habitant. Elle est le premier bénéficiaire de la politique agricole commune (près de 10 milliards d'euros par an) et a reçu 40,3 milliards d'euros du plan de relance européen.",r:["senat_note80"],l:"mesure"}],
   evidence:[
-   {t:"Selon des études citées par le Sénat (CEPII, 2018 ; Fondation Bertelsmann, 2019), l'appartenance au marché unique apporte, selon les méthodes, 3 à 7 % de richesse nationale supplémentaire, des gains que le solde budgétaire ne mesure pas.",r:["senat_note80"],l:"etude"},
-   {t:"L'Union européenne représente encore environ la moitié des échanges commerciaux du Royaume-Uni.",r:["hcsp_brexit"],l:"mesure"},
-   {t:"Hors de l'Union, un pays négocie seul ses accords commerciaux. Les nouveaux accords signés par le Royaume-Uni auraient un effet économique très limité, selon son gouvernement.",r:["hcsp_brexit"],l:"projection"}],
+   {t:"Faire partie du marché unique apporte 3 à 7 % de richesse en plus, selon les études citées par le Sénat.",r:["senat_note80"],l:"etude"},
+   {t:"Hors de l'Union, un pays négocie seul ses accords commerciaux. Ceux du Royaume-Uni auraient un effet très limité, selon son gouvernement.",r:["hcsp_brexit"],l:"projection"}],
   open:"Ces résultats portent sur le Royaume-Uni, qui n'utilisait pas l'euro ; aucune étude publique de référence sur une sortie de la France n'a été vérifiée ici. Les effets dépendraient des accords négociés après la sortie."},
  ukraine:{
   effects:{plus:[{t:"L'industrie française produit plus : 6 canons Caesar par mois à l'automne 2024, contre 2 avant la guerre.",r:["an1356"],l:"mesure"},
@@ -1523,7 +1527,7 @@ const SCI = {
    {t:"Les coûts budgétaires directs pour le ministère des Armées ont été de 114 millions d'euros en 2022, 397 millions en 2023, 547 millions en 2024 et 588 millions en 2025.",r:["senat513"],l:"mesure"},
    {t:"Une partie de l'aide finance des achats auprès de l'industrie de défense française : fonds Ukraine de 400 millions d'euros (2023-2024), puis 300 et 190 millions d'euros issus des revenus des avoirs russes gelés, confiés au ministère des Armées par la Commission européenne.",r:["senat513"],l:"mesure"}],
   evidence:[
-   {t:"Le Sénat souligne que la valeur des cessions a d'abord été calculée au prix d'un équipement neuf, et qu'une part significative des matériels cédés, souvent anciens, devait déjà être remplacée dans la loi de programmation militaire 2024-2030, ce qui limite leur coût réel, voire l'annule.",r:["senat513"],l:"avis"},
+   {t:"Les dons de matériel coûtent moins que leur valeur affichée : une part importante, souvent ancienne, devait déjà être remplacée, selon le Sénat.",r:["senat513"],l:"avis"},
    {t:"Selon la Revue nationale stratégique 2025, un document de l'État, la sécurité future de l'Europe dépend de l'issue de cette guerre.",r:["rns2025"],l:"avis"}],
   open:"Les effets présentés sont des chiffres officiels. Nous n'avons pas trouvé d'étude scientifique qui mesure l'effet de l'aide militaire sur l'issue de la guerre ou sur la sécurité de la France."},
  reseaux15:{
@@ -1534,8 +1538,8 @@ const SCI = {
   facts:[
    {t:"La loi visant à protéger les mineurs des risques auxquels les expose l'utilisation des réseaux sociaux prévoyait que l'accès à ces services soit « en principe, interdit aux mineurs de quinze ans ». Le 14 août 2026, le Conseil constitutionnel a déclaré cet article 1er contraire à la Constitution.",r:["cc911"],l:"mesure"}],
   evidence:[
-   {t:"L'Anses précise que « la majorité des études disponibles sont transversales » : si certaines montrent un lien statistique, « ces études ne permettent pas de tirer des conclusions sur la causalité de ces effets ». Des études longitudinales permettent toutefois d'« envisager un effet causal ». Les filles constituent « une population particulièrement à risque pour tous les effets sanitaires étudiés ».",r:["anses2025"],l:"synthese"},
-   {t:"Le comité d'experts de l'Anses recommande que « seuls les réseaux sociaux numériques respectant un cahier des charges technique adapté puissent être accessibles aux mineurs », avec l'application des limites d'âge du RGPD (« inscription possible à partir de 13 ans et validation parentale entre 13 et 15 ans ») et des « mécanismes fiables de vérification de l'âge ».",r:["anses2025"],l:"avis"}],
+   {t:"La plupart des études ne permettent pas de conclure sur la cause, mais certaines permettent d'« envisager un effet causal », précise l'Anses.",r:["anses2025"],l:"synthese"},
+   {t:"L'Anses recommande que les mineurs n'accèdent qu'à des réseaux respectant des règles techniques adaptées, avec une vérification fiable de l'âge.",r:["anses2025"],l:"avis"}],
   open:"Aucune évaluation des effets d'une interdiction par âge n'a été vérifiée ici. Le choix entre interdiction, encadrement des plateformes et éducation relève d'un arbitrage politique, dans les limites fixées par la Constitution. L'étude espagnole porte sur l'internet rapide, pas seulement sur les réseaux sociaux."},
  mercosur:{
   effects:{plus:[{t:"Des forêts sont protégées : les accords commerciaux augmentent la déforestation, surtout dans les pays tropicaux.",r:["abman2020"],l:"etude"},
@@ -1545,8 +1549,8 @@ const SCI = {
   facts:[
    {t:"L'accord libéralise une large part des échanges ; pour les produits agricoles sensibles pour l'Union (volaille, porc, bœuf, sucre, éthanol, riz, miel, maïs doux), la libéralisation est « partielle » et passe par des contingents tarifaires à droits réduits ou nuls.",r:["ambec2020"],l:"mesure"}],
   evidence:[
-   {t:"La commission estime les émissions supplémentaires de gaz à effet de serre attribuables à l'accord entre 4,7 et 6,8 millions de tonnes équivalent CO2. Avec une valeur du carbone de 250 euros la tonne, le solde entre gains économiques et coûts climatiques est positif ; mais « la prise en compte du risque de déforestation renverse cette conclusion ».",r:["ambec2020"],l:"projection"},
-   {t:"Selon la commission d'experts de 2020, l'accord augmenterait les importations de volaille, de bœuf et de miel, et ouvrirait des débouchés à l'industrie et aux services.",r:["ambec2020"],l:"projection"}],
+   {t:"Selon la commission d'experts de 2020, l'accord augmenterait les importations de volaille, de bœuf et de miel, et ouvrirait des débouchés à l'industrie et aux services.",r:["ambec2020"],l:"projection"},
+   {t:"Les gains dépasseraient le coût pour le climat, mais « la prise en compte du risque de déforestation renverse cette conclusion ».",r:["ambec2020"],l:"projection"}],
   open:"Ces études portent sur d'autres accords. Aucune ne mesure l'effet de l'accord avec le Mercosur, dont le texte a changé depuis 2019. Pour la déforestation, nous avons lu le résumé."},
  isf:{
   effects:{plus:[{t:"L'État gagnerait de l'argent : l'ISF a rapporté 4,2 milliards d'euros en 2017, sa dernière année.",r:["fs_isf2023"],l:"mesure"},
@@ -1557,8 +1561,8 @@ const SCI = {
    {t:"L'ISF a été remplacé en 2018 par l'IFI, recentré sur l'immobilier. Les recettes d'IFI sont passées de 1,29 milliard d'euros en 2018 à 1,83 milliard en 2022, et le nombre d'assujettis de 133 000 à 164 000.",r:["fs_isf2023"],l:"mesure"},
    {t:"Parmi les foyers qui payaient l'ISF en 2017, environ les deux tiers n'étaient plus assujettis à l'IFI en 2018.",r:["fs_isf2023"],l:"mesure"}],
   evidence:[
-   {t:"À cause du plafonnement, « l'ISF taxait peu les plus fortunés » : en 2017, le taux effectif pour les 0,001 % les plus fortunés était de 0,1 % de leur patrimoine, pour un taux marginal affiché de 1,5 %.",r:["fs_isf2023"],l:"etude"},
-   {t:"Le comité n'a pu identifier « aucun effet de l'ISF sur l'activité des ETI » (entreprises de taille intermédiaire), et n'observe pas de réorientation du patrimoine des anciens assujettis en défaveur de l'immobilier.",r:["fs_isf2023"],l:"etude"}],
+   {t:"À cause du plafonnement, « l'ISF taxait peu les plus fortunés » : 0,1 % de leur patrimoine en 2017 pour les 0,001 % les plus riches.",r:["fs_isf2023"],l:"etude"},
+   {t:"Le comité d'évaluation n'a trouvé « aucun effet de l'ISF sur l'activité des ETI », les entreprises de taille intermédiaire.",r:["fs_isf2023"],l:"etude"}],
   open:"Les effets d'un ISF rétabli dépendraient de ses règles (plafonnement, exonération des biens professionnels). Le niveau de taxation du patrimoine relève d'un choix politique. Les études norvégiennes portent sur un impôt différent du nôtre ; pour celle sur l'investissement, nous avons lu le résumé."},
  zfe:{
   effects:{plus:[{t:"Les habitants sont plus satisfaits : en Allemagne, créer ces zones a fait baisser pour un temps la satisfaction dans la vie.",r:["sarmiento2022"],l:"etude"},
@@ -1569,7 +1573,7 @@ const SCI = {
    {t:"Le 21 mai 2026, le Conseil constitutionnel a déclaré contraire à la Constitution l'article de la loi de simplification de la vie économique qui supprimait les ZFE, pour un motif de procédure (lien insuffisant avec le projet de loi initial). Les ZFE restent prévues par la loi.",r:["cc903"],l:"mesure"},
    {t:"Au niveau national, le transport routier est responsable de 54 % des émissions d'oxydes d'azote (NOx) ; les particules fines proviennent majoritairement d'autres secteurs (logement et, dans une moindre mesure, industrie et agriculture).",r:["senat_zfe2023"],l:"mesure"}],
   evidence:[
-   {t:"Le Sénat juge la ZFE « un outil pertinent pour réduire la pollution atmosphérique », mais note qu'elle ne répond « que de façon limitée » à l'exposition aux particules fines. Il est « trop tôt pour dresser le bilan » des ZFE françaises ; à l'étranger, les résultats sont « contrastés » (avancées à Bruxelles et Stuttgart, situation « plus mitigée » à Milan).",r:["senat_zfe2023"],l:"avis"},
+   {t:"Le Sénat juge ces zones utiles contre la pollution, mais avec un effet limité sur les particules fines. À l'étranger, les résultats sont « contrastés ».",r:["senat_zfe2023"],l:"avis"},
    {t:"En région parisienne, une zone de ce type éviterait chaque année des naissances d'enfants de petit poids et des cas d'asthme, selon une estimation.",r:["spf_zfe2022"],l:"projection"}],
   open:"Ces études mesurent la création de zones en Allemagne : nous en tirons l'effet inverse pour leur suppression. Pour la satisfaction et l'ozone, nous avons lu les résumés. Le rythme et les aides relèvent d'un choix politique."},
  cannabis:{
@@ -1580,7 +1584,7 @@ const SCI = {
   facts:[
    {t:"Près de 145 000 personnes sont interpellées chaque année pour usage de stupéfiants, dont 90 % pour du cannabis. La dépense publique engagée contre le cannabis est estimée à 568 millions d'euros, dont 70 % pour la police et 20 % pour la justice.",r:["cae52"],l:"etude"}],
   evidence:[
-   {t:"La note rappelle que « le risque de développer une schizophrénie ou un autre trouble psychotique est fortement associé à la consommation régulière de cannabis » chez les jeunes, et que les spécialistes déconseillent toute consommation avant l'âge adulte, « idéalement pas avant 25 ans ».",r:["cae52"],l:"synthese"},
+   {t:"Chez les jeunes, le risque de schizophrénie ou d'un autre trouble psychotique est « fortement associé à la consommation régulière de cannabis ».",r:["cae52"],l:"synthese"},
    {t:"Une vente par un monopole d'État rapporterait environ 2 milliards d'euros d'impôts par an, selon le Conseil d'analyse économique.",r:["cae52"],l:"projection"}],
   open:"Cette note date de 2019 et n'engage que ses auteurs ; les effets observés à l'étranger varient selon le modèle de légalisation (monopole public ou marché privé, niveau des taxes). Aucune évaluation française n'existe, faute d'expérience."},
  heritage:{
@@ -1592,7 +1596,7 @@ const SCI = {
    {t:"En France, la part de la fortune héritée dans le patrimoine total atteint 60 %, contre 35 % au début des années 1970. Les transmissions représentaient à peine 5 % du revenu national en 1950 ; elles dépassent 15 % aujourd'hui.",r:["cae69"],l:"etude"},
    {t:"Moins de 10 % des personnes hériteront de plus de 500 000 euros au cours de leur vie ; les 0,1 % d'héritiers les plus aisés d'une génération recevront environ 13 millions d'euros en moyenne.",r:["cae69"],l:"etude"}],
   evidence:[
-   {t:"Selon la littérature citée par la note, la contrainte imposée par les départs à l'étranger des plus fortunés « est faible ». Les auteurs relèvent aussi que de nombreuses exonérations (assurance-vie, pactes Dutreil, démembrement de propriété) « bénéficient surtout aux plus grandes transmissions ».",r:["cae69"],l:"synthese"}],
+   {t:"Les départs à l'étranger des plus fortunés pèsent peu : cette contrainte « est faible ». Des exonérations, comme l'assurance-vie, « bénéficient surtout aux plus grandes transmissions ».",r:["cae69"],l:"synthese"}],
   open:"Les études suédoise et norvégienne portent sur tous les héritages, pas seulement sur les plus gros. L'effet dépendrait du seuil retenu et des exonérations conservées (assurance-vie, entreprises familiales)."},
  service_national:{
   effects:{plus:[{t:"Des jeunes de régions différentes s'apprécient davantage : en Espagne, cet effet durait encore des dizaines d'années après.",r:["bagues2020"],l:"etude"},
@@ -1602,8 +1606,8 @@ const SCI = {
   facts:[
    {t:"Le SNU reste fondé sur le volontariat. Les crédits sont passés de 30 millions d'euros en 2020 à 160 millions en 2024 (objectif de 80 000 jeunes). La Cour estime le coût du séjour de cohésion à près de 2 900 € par jeune en 2022.",r:["cc_snu2024"],l:"mesure"}],
   evidence:[
-   {t:"La Cour juge que les objectifs du dispositif (résilience, cohésion, engagement, insertion) « demeurent, à ce jour, incertains et mal compris, notamment par les jeunes », et que les capacités d'hébergement et d'encadrement nécessaires à une généralisation ne sont pas résolues.",r:["cc_snu2024"],l:"avis"},
-   {t:"Selon la Cour des comptes (2024), un service généralisé à tous les jeunes coûterait entre 3,5 et 5 milliards d'euros par an.",r:["cc_snu2024"],l:"projection"}],
+   {t:"Un service généralisé à tous les jeunes coûterait entre 3,5 et 5 milliards d'euros par an, selon la Cour des comptes (2024).",r:["cc_snu2024"],l:"projection"},
+   {t:"La Cour juge les objectifs du SNU « incertains et mal compris, notamment par les jeunes ».",r:["cc_snu2024"],l:"avis"}],
   open:"Ces études portent sur le service militaire des hommes à l'étranger, pas sur un service civique. Pour la Suède, nous avons lu le résumé. La durée et le contenu, que la proposition ne précise pas, changeraient les effets."},
  ame:{
   effects:{plus:[{t:"L'État dépenserait moins pour ces soins : l'AME a coûté 1,34 milliard d'euros en 2025.",r:["senat_sante27"],l:"mesure"},
@@ -1614,8 +1618,8 @@ const SCI = {
    {t:"L'AME est réservée aux étrangers en situation irrégulière résidant en France depuis plus de trois mois, avec des ressources inférieures au plafond de la complémentaire santé solidaire (809,90 € par mois pour une personne seule en 2023). Elle comptait 439 006 bénéficiaires à la mi-2023 ; la dépense s'élevait à 968 millions d'euros en 2022.",r:["ame_evin2023"],l:"mesure"},
    {t:"La consommation trimestrielle moyenne par bénéficiaire est restée stable : 642 € en 2009, 604 € en 2022. La hausse de la dépense suit celle du nombre de bénéficiaires.",r:["ame_evin2023"],l:"mesure"}],
   evidence:[
-   {t:"Le rapport conclut que l'AME « n'apparaît pas comme un facteur d'attractivité pour les candidats à l'immigration ». Il relève que l'Espagne a fortement restreint l'accès aux soins des sans-papiers en 2012, puis rétabli en 2018 le principe d'un droit universel, notamment pour « décharger les urgences hospitalières ».",r:["ame_evin2023"],l:"avis"},
-   {t:"Un rapport remis au gouvernement en 2023 voit dans une aide limitée aux urgences un risque important de renoncement aux soins.",r:["ame_evin2023"],l:"avis"}],
+   {t:"Un rapport remis au gouvernement en 2023 conclut que l'AME « n'apparaît pas comme un facteur d'attractivité pour les candidats à l'immigration ».",r:["ame_evin2023"],l:"avis"},
+   {t:"Le même rapport voit dans une aide limitée aux urgences un risque important de renoncement aux soins.",r:["ame_evin2023"],l:"avis"}],
   open:"L'étude danoise porte sur des aides en argent, pas sur les soins. Celle sur l'Allemagne porte sur les demandeurs d'asile, et celle sur le Royaume-Uni ne prouve pas à elle seule la cause. En Allemagne, une partie de l'écart s'explique aussi par l'âge et le logement. Pour le Danemark et l'Allemagne, nous avons lu les résumés."},
  tva_energie:{
   effects:{plus:[{t:"Les prix montent moins vite : en 2021-2022, les aides ont réduit de moitié l'effet de l'énergie sur l'inflation.",r:["insee_ia75"],l:"etude"},
@@ -1626,7 +1630,7 @@ const SCI = {
    {t:"Les produits énergétiques (gaz, électricité, produits pétroliers) représentent 8,9 % des dépenses de consommation des ménages.",r:["insee_ia75"],l:"mesure"},
    {t:"À court terme, quand le prix du carburant augmente de 1 %, les volumes achetés diminuent de 0,21 % à 0,40 %.",r:["insee_ia86"],l:"etude"}],
   evidence:[
-   {t:"La Cour relève un risque d'« effets d'aubaine » lorsque l'aide passe par les fournisseurs : une partie des aides peut ne pas se traduire par des baisses de prix, notamment pour la baisse de la taxe sur l'électricité début 2022.",r:["cc_energie2024"],l:"avis"}],
+   {t:"Quand l'aide passe par les fournisseurs, une partie peut ne pas faire baisser les prix, avertit la Cour des comptes.",r:["cc_energie2024"],l:"avis"}],
   open:"Les mesures évaluées (2021-2024) ne passaient pas par la TVA : l'effet d'une baisse durable de la TVA à 5,5 % sur les prix, les recettes publiques et les émissions n'a pas encore été vérifié ici."},
  fonctionnaires:{
   effects:{plus:[{t:"L'État dépense moins : la réforme de 2007 à 2012 a économisé 12 milliards d'euros à court terme.",r:["an1329"],l:"mesure"},
@@ -1646,8 +1650,8 @@ const SCI = {
   facts:[
    {t:"La hausse des budgets prévue par la loi de programmation militaire 2024-2030 a permis de porter l'effort national de défense « à 2 % du produit intérieur brut (PIB) en 2024 et pour les années suivantes ».",r:["rns2025"],l:"mesure"}],
   evidence:[
-   {t:"La Revue nationale stratégique 2025 appelle la France à se préparer « à l'hypothèse d'un engagement majeur de haute intensité dans le voisinage de l'Europe à horizon 2027-2030 ».",r:["rns2025"],l:"avis"},
-   {t:"Dans les modèles de la BCE, le multiplicateur moyen d'une hausse des dépenses publiques est de 0,93 sur deux ans, avec une forte variation d'un modèle à l'autre ; les modèles où la dépense est financée par la dette et l'impôt donnent des effets plus faibles.",r:["bce_def2025"],l:"projection"}],
+   {t:"L'État demande de se préparer « à l'hypothèse d'un engagement majeur de haute intensité dans le voisinage de l'Europe à horizon 2027-2030 ».",r:["rns2025"],l:"avis"},
+   {t:"Selon la Banque centrale européenne, 1 € de dépense publique en plus ajoute en moyenne 0,93 € d'activité en deux ans.",r:["bce_def2025"],l:"projection"}],
   open:"L'effet sur la recherche ne concerne que l'argent consacré à la recherche, pas tout le budget des armées. Ces effets économiques ne mesurent pas l'objectif principal, la sécurité du pays, qui ne se chiffre pas de la même façon. L'étude sur les impôts a été lue dans la présentation de son institut. Le niveau souhaitable relève d'un choix politique."},
  rsa:{
   effects:{plus:[{t:"Les personnes accompagnées trouvent plus souvent un emploi durable, dans les territoires français testés.",r:["dares_rsa2026"],l:"etude"},
@@ -1667,7 +1671,7 @@ const SCI = {
   facts:[
    {t:"Les 35 heures ne sont pas une durée maximale : au-delà, les heures sont « supplémentaires ». Elles sont payées 25 % de plus pour les 8 premières. Un accord peut fixer un autre taux, d'au moins 10 %.",r:["sp_heures"],l:"mesure"}],
   evidence:[
-   {t:"La commission d'enquête de l'Assemblée nationale (2014) évalue le coût net des 35 heures à 2 milliards d'euros par an pour les entreprises et 2,5 milliards pour les administrations publiques.",r:["an2436"],l:"avis"}],
+   {t:"Les 35 heures coûtaient 2 milliards d'euros par an aux entreprises et 2,5 milliards aux administrations, selon une commission d'enquête de l'Assemblée (2014).",r:["an2436"],l:"avis"}],
   open:"Ces études portent sur la mise en place des 35 heures (1998-2002). Elles ne mesurent pas l'effet d'une suppression, qui ne serait pas forcément l'inverse."},
  capitalisation:{
   effects:{plus:[{t:"L'épargne investie peut soutenir la croissance, selon une étude sur 38 pays.",r:["davis2005"],l:"etude"},
@@ -1677,8 +1681,8 @@ const SCI = {
   facts:[
    {t:"La capitalisation existe déjà en France, mais à petite échelle : la retraite additionnelle des fonctionnaires (RAFP) et une partie du régime des pharmaciens libéraux sont obligatoires ; d'autres produits d'épargne retraite sont facultatifs.",r:["cor_capi_note"],l:"mesure"}],
   evidence:[
-   {t:"Aucun des deux systèmes n'est sans risque. La répartition est sensible « aux chocs démographiques, économiques et politiques » ; la capitalisation est vulnérable « à la volatilité financière ». La répartition permet aussi davantage de solidarité entre générations.",r:["cor_capi2025"],l:"avis"},
-   {t:"La mise en place a un coût, selon le Conseil d'orientation des retraites : il faut continuer à payer les retraites d'aujourd'hui tout en épargnant pour demain.",r:["cor_capi2025"],l:"avis"}],
+   {t:"Aucun des deux systèmes n'est sans risque : la répartition dépend de la démographie et de l'économie, la capitalisation des marchés financiers.",r:["cor_capi2025"],l:"avis"},
+   {t:"Changer a un coût : il faut continuer à payer les retraites d'aujourd'hui tout en épargnant pour demain, selon le Conseil d'orientation des retraites.",r:["cor_capi2025"],l:"avis"}],
   open:"Les 30 pays cités avaient remplacé tout ou partie de leur retraite publique obligatoire, alors que la proposition garde la répartition. Pour ce point, nous avons lu la présentation du rapport. La baisse de 11 % est notre calcul, d'après deux publications de la Banque centrale européenne. Les effets dépendent de la forme choisie."},
  regle_or:{
   effects:{plus:[{t:"Les comptes publics sont mieux équilibrés et la dette est plus faible, selon une synthèse des études.",r:["ffa26"],l:"synthese"},
@@ -1689,8 +1693,8 @@ const SCI = {
    {t:"La Constitution prévoit déjà que les lois de programmation des finances publiques « s'inscrivent dans l'objectif d'équilibre des comptes des administrations publiques » (article 34). C'est un objectif, pas une interdiction des déficits.",r:["constit34"],l:"mesure"},
    {t:"En 2025, le déficit public était de 5,1 % du PIB.",r:["insee_deficit"],l:"mesure"}],
   evidence:[
-   {t:"Le lien de cause à effet est discuté : les pays qui surveillent déjà leurs comptes sont aussi ceux qui adoptent le plus volontiers une règle. Les résultats des études « tendent à surestimer l'impact des règles budgétaires ».",r:["ffa26"],l:"synthese"},
-   {t:"La revue indique que les règles qui fonctionnent le mieux ont une base légale solide et des dispositions souples qui tiennent compte de la conjoncture.",r:["ffa26"],l:"synthese"}],
+   {t:"Le lien de cause à effet est discuté : les études « tendent à surestimer l'impact des règles budgétaires ».",r:["ffa26"],l:"synthese"},
+   {t:"Les règles qui fonctionnent le mieux ont une base légale solide et s'adaptent à la situation économique.",r:["ffa26"],l:"synthese"}],
   open:"Cette revue est publiée par l'administration d'un pays, la Suisse, qui applique elle-même une règle de ce type depuis 2003. L'effet dépend de la règle précise, que l'énoncé de la proposition ne détaille pas."},
  franchises:{
   effects:{plus:[{t:"La Sécurité sociale dépense moins : 1,73 milliard d'euros économisés en 2024, contre 1,2 milliard en 2023.",r:["senat131"],l:"mesure"},
@@ -1701,7 +1705,7 @@ const SCI = {
    {t:"Aujourd'hui, 1 € reste à la charge du patient par boîte de médicaments et 2 € par consultation. Depuis le 1er octobre 2026, le total peut atteindre 140 € par an, contre 100 € avant. Certaines personnes en sont exonérées.",r:["sp_franchises"],l:"mesure"},
    {t:"En 2023, les patients payaient directement 10,2 % des dépenses de santé en France, le troisième niveau le plus faible de l'Union européenne (moyenne : 14,6 %).",r:["hcaam2026"],l:"mesure"}],
   evidence:[
-   {t:"En Allemagne, une participation de 10 € par trimestre, créée en 2004, a été supprimée en 2012 : son effet sur les comportements était « faible ou nul » et sa gestion jugée trop lourde.",r:["hcaam2026"],l:"synthese"}],
+   {t:"En Allemagne, payer 10 € par trimestre avait un effet « faible ou nul » sur les comportements. La mesure a été supprimée en 2012.",r:["hcaam2026"],l:"synthese"}],
   open:"L'étude de 2010 repose sur ce que les personnes ont déclaré, pas sur leurs achats réels. L'ampleur des effets dépend du montant choisi et des personnes exonérées, que l'énoncé de la proposition ne précise pas."},
  kerosene:{
   effects:{plus:[{t:"Moins de personnes prennent l'avion : −9,2 % en moyenne avec une taxe par passager en Suède.",r:["wozny2024"],l:"etude"},
@@ -1733,7 +1737,7 @@ const SCI = {
    {t:"La France comptait 5,4 millions de logements sociaux au 1er janvier 2025.",r:["sdes_lls"],l:"mesure"},
    {t:"En 2025, 117 689 logements sociaux ont été agréés (autorisés, avec des aides publiques), en hausse par rapport à 2024. La proposition en demande au moins 150 000 par an.",r:["senat476"],l:"mesure"}],
   evidence:[
-   {t:"L'étude publiée par l'INSEE montre aussi que les HLM sont en moyenne un peu plus grands, mais situés dans des quartiers plus pauvres, et qu'ils ne bénéficient pas qu'aux ménages les plus modestes.",r:["insee_hlm"],l:"etude"}],
+   {t:"Les HLM sont un peu plus grands, mais dans des quartiers plus pauvres. Ils ne profitent pas qu'aux ménages les plus modestes.",r:["insee_hlm"],l:"etude"}],
   open:"Les montants datent de 2006. L'effet d'une construction massive dépend surtout des terrains disponibles et de l'endroit où l'on construit. Pour les études de Sciences Po et celle sur l'école, nous avons lu les résumés."},
  pensions_inflation:{
   effects:{plus:[{t:"Le niveau de vie des retraités progresse : +3,5 % en 2024, et moins d'entre eux sont pauvres.",r:["insee_pauvrete"],l:"mesure"},
@@ -1798,9 +1802,8 @@ const SCI = {
    {t:"Les logements classés G ne peuvent plus être loués depuis le 1er janvier 2025. L'interdiction est prévue pour les logements F en 2028 et E en 2034.",r:["senat_logement27"],l:"mesure"},
    {t:"Dans le parc locatif privé, le nombre de « passoires thermiques » est passé de 1,6 million en 2022 à 1,3 million en 2024. Cette baisse ne vient pas forcément de travaux : elle peut aussi « s'expliquer par une sortie de ces logements du marché locatif ».",r:["senat478"],l:"mesure"}],
   evidence:[
-   {t:"En 2024, un rapport du Sénat relevait qu'« aucun élément chiffré » ne permettait encore d'établir formellement un lien entre l'interdiction et la baisse de l'offre. Les notaires constataient toutefois plus de ventes de ces logements.",r:["senat586"],l:"avis"},
-   {t:"Sans aide publique, seuls 5 % des logements sont rentables à rénover pour leurs propriétaires, si l'on tient compte de tous les obstacles. Un bailleur peut difficilement répercuter le coût des travaux sur le loyer.",r:["cae81"],l:"projection"},
-   {t:"Rénover 55 % des logements réduirait les émissions de CO2 du logement d'environ 70 % par rapport à 2018.",r:["cae81"],l:"projection"}],
+   {t:"En 2024, « aucun élément chiffré » ne prouvait encore que l'interdiction réduit l'offre. Les notaires constataient toutefois plus de ventes de ces logements.",r:["senat586"],l:"avis"},
+   {t:"Sans aide publique, rénover n'est rentable pour le propriétaire que dans 5 % des logements.",r:["cae81"],l:"projection"}],
   open:"L'effet propre de l'interdiction sur le nombre de logements à louer n'est pas encore mesuré avec précision. L'effet d'un assouplissement dépend de sa forme (délai, exceptions, suppression), que l'énoncé de la proposition ne précise pas. L'étude de l'INSEE porte sur des maisons occupées par leur propriétaire."},
  services_ruraux:{
   effects:{plus:[{t:"La colère peut diminuer : les communes qui ont perdu des équipements ont eu plus souvent des « Gilets jaunes ».",r:["cae55"],l:"etude"},
@@ -1811,7 +1814,7 @@ const SCI = {
    {t:"Le réseau France Services compte 2 865 lieux d'accueil. 99,7 % des Français habitent à moins de vingt minutes de l'un d'eux.",r:["senat772"],l:"mesure"},
    {t:"Par rapport au nombre d'habitants, les services publics restent « globalement » denses dans les territoires ruraux, mais cela varie beaucoup selon les services.",r:["cc_rural2019"],l:"avis"}],
   evidence:[
-   {t:"L'étude du Conseil d'analyse économique met en évidence un lien, pas une cause certaine : ses auteurs précisent que leur méthode ne permet pas de prouver un lien de cause à effet.",r:["cae55"],l:"etude"}],
+   {t:"Perdre des équipements va de pair avec plus de mécontentement, mais l'étude du Conseil d'analyse économique ne permet pas de prouver la cause.",r:["cae55"],l:"etude"}],
   open:"Nous n'avons pas trouvé, dans ces documents, le coût d'une suspension générale des fermetures. L'effet dépend du type de service (école, poste, trésorerie) et de ce qui le remplace. L'étude danoise montre un effet qui s'atténue avec le temps."},
  vie_chere_om:{
   effects:{plus:[{t:"Le prix maximal de certains produits a baissé : de 5 % en Guyane à 12 % à La Réunion, entre 2018 et 2019.",r:["adlc2019"],l:"mesure"},
@@ -1863,7 +1866,7 @@ const SCI = {
   facts:[
    {t:"Des mesures existent déjà au cas par cas. Un arrêté français du 5 janvier 2026 a suspendu l'importation d'aliments contenant des résidus de cinq pesticides interdits dans l'Union européenne.",r:["senat762"],l:"mesure"}],
   evidence:[
-   {t:"Une interdiction décidée par la France seule est fragile : en juin 2026, une commission du Sénat a jugé la suspension du bœuf brésilien, prévue dans un projet de loi, « contraire au cadre juridique européen ».",r:["senat762"],l:"avis"},
+   {t:"Agir seul est fragile : en juin 2026, une commission du Sénat a jugé la suspension du bœuf brésilien « contraire au cadre juridique européen ».",r:["senat762"],l:"avis"},
    {t:"Une étude de cas sur le glyphosate prévoit un léger gain pour les agriculteurs européens, et une alimentation un peu plus chère.",r:["gohin2024"],l:"projection"}],
   open:"Ces études portent sur des règles sanitaires en général, pas sur des clauses miroirs, encore très rares. Pour le Sénégal, nous avons lu le résumé. Une mesure limitée à un seul produit peut aussi déplacer le problème."},
  cantines_fr:{
@@ -1886,7 +1889,7 @@ const SCI = {
    {t:"En avril 2024, le Conseil constitutionnel a jugé qu'exiger des étrangers en situation régulière cinq ans de résidence, ou trente mois d'affiliation par le travail, pour certaines aides était une atteinte « disproportionnée ».",r:["cc_rip6"],l:"mesure"},
    {t:"Il admet en revanche que certaines aides dépendent d'une durée de résidence ou d'activité, si elle n'est pas trop longue.",r:["cc_rip6"],l:"mesure"}],
   evidence:[
-   {t:"Les deux études citées plus bas portent sur une réforme danoise de 2002, qui a baissé les aides aux réfugiés. Elle a été supprimée dix ans plus tard, avec les effets inverses à court terme.",r:["iza16077"],l:"etude"}],
+   {t:"La réforme danoise de 2002 a baissé les aides aux réfugiés. Elle a été supprimée dix ans plus tard, avec les effets inverses à court terme.",r:["iza16077"],l:"etude"}],
   open:"La réforme danoise visait les seuls réfugiés et le montant des aides. Elle ne dit rien d'une priorité pour les logements sociaux ou les emplois. Choisir qui doit être prioritaire relève d'un choix politique."},
  droitfr:{
   effects:{plus:[{t:"Le Parlement peut changer plus de règles : depuis le Brexit, le Royaume-Uni a modifié ou supprimé 2 700 textes européens.",r:["ukreul26"],l:"mesure"},
@@ -1896,8 +1899,9 @@ const SCI = {
   facts:[
    {t:"En France, les juges peuvent déjà faire passer la Constitution avant une règle européenne, mais seulement dans des cas limités. Fin 2023, le Conseil constitutionnel ne l'avait fait qu'une fois, en 2021, selon un rapport du Sénat.",r:["senat174"],l:"mesure"}],
   evidence:[
-   {t:"Une révision de la Constitution a été proposée en 2023. La commission des lois du Sénat a jugé que le mécanisme prévu présentait « plus d'inconvénients que d'avantages », tout en appelant à poursuivre la réflexion.",r:["senat174"],l:"avis"},
-   {t:"La commission des lois du Sénat (2023) juge le Parlement trop limité par les règles européennes sur l'immigration, mais estime qu'une telle mesure exposerait la France à un procès.",r:["senat174"],l:"avis"}],
+   {t:"Le mécanisme proposé en 2023 présentait « plus d'inconvénients que d'avantages », selon la commission des lois du Sénat.",r:["senat174"],l:"avis"},
+   {t:"Elle juge pourtant le Parlement trop limité par les règles européennes sur l'immigration.",r:["senat174"],l:"avis"},
+   {t:"Elle estime aussi qu'une telle mesure exposerait la France à un procès.",r:["senat174"],l:"avis"}],
   open:"Les effets dépendent de la forme choisie : primauté de la Constitution seule ou de toutes les lois, sur tous les sujets ou sur quelques-uns. L'énoncé de la proposition ne le précise pas. Le Royaume-Uni a quitté l'Union européenne, ce que la proposition ne prévoit pas."},
  sixieme:{
   effects:{plus:[{t:"La santé et l'économie se portent mieux dans les régimes parlementaires, en moyenne, selon une étude mondiale.",r:["gerring2009"],l:"etude"},
@@ -1928,8 +1932,6 @@ const SCI = {
   facts:[
    {t:"Aujourd'hui, les parents accompagnateurs ne sont pas soumis à la neutralité religieuse. Le Conseil d'État (2013) admet toutefois qu'on puisse leur recommander de ne pas montrer leurs croyances, si le bon fonctionnement de l'école l'exige.",r:["senat083"],l:"mesure"}],
   evidence:[
-   {t:"Les études que nous avons trouvées portent sur les élèves, pas sur les parents, et elles se contredisent. L'une conclut que l'interdiction du voile à l'école, à partir de 1994, a amélioré les résultats des filles de familles musulmanes.",r:["iza12645"],l:"etude"},
-   {t:"Une étude plus récente (2026), qui connaît la religion des personnes interrogées, conclut l'inverse : une baisse importante du niveau d'études de ces filles, avec des effets durables sur l'emploi.",r:["montpetit2026"],l:"etude"},
    {t:"Selon un rapport du Sénat (2019), le droit actuel entraîne des décisions différentes entre les écoles d'une même commune.",r:["senat083"],l:"avis"},
    {t:"Selon le Défenseur des droits (décembre 2025), refuser une mère voilée est une discrimination tant qu'aucune loi ne l'interdit.",r:["ddd2025"],l:"avis"}],
   open:"Ces études portent sur les élèves, pas sur les parents qui accompagnent les sorties, et elles se contredisent. Aucune ne mesure l'effet de cette proposition."},
@@ -1974,7 +1976,7 @@ const SCI = {
   facts:[
    {t:"Le projet de budget pour 2027 prévoit 3,8 milliards d'euros pour l'audiovisuel public : 62 % vont à France Télévisions et 17 % à Radio France. Le reste finance notamment Arte, TV5 Monde et l'Ina.",r:["senat_np_medias27"],l:"mesure"}],
   evidence:[
-   {t:"Le propriétaire d'une chaîne compte : en France, de 2002 à 2020, les trois quarts des différences de traitement politique entre chaînes viennent de la chaîne elle-même, et non des journalistes.",r:["cage2025"],l:"etude"},
+   {t:"En France, les trois quarts des différences de traitement politique entre chaînes viennent de la chaîne elle-même, et non des journalistes (2002-2020).",r:["cage2025"],l:"etude"},
    {t:"Tous les services publics n'informent pas aussi bien : l'effet dépend de leur indépendance, de la part d'argent public et de leur audience.",r:["soroka2013"],l:"etude"}],
   open:"Aucune de ces études ne mesure la vente de chaînes publiques françaises, et nous avons lu leurs résumés. L'étude sur 97 pays compte aussi des pays peu démocratiques, où l'État contrôle les médias. L'économie réelle dépendrait des chaînes vendues."},
  subv_asso:{
@@ -1986,8 +1988,8 @@ const SCI = {
    {t:"En 2023, 314 000 associations, soit un quart du total, ont reçu 49 milliards d'euros de l'État et des collectivités.",r:["bdt_asso25"],l:"mesure"},
    {t:"Les subventions nationales ont déjà baissé de 2,2 milliards d'euros entre 2023 et 2024 (−18,8 %).",r:["senat860"],l:"mesure"}],
   evidence:[
-   {t:"Les inspections n'ont pas trouvé, « dans des proportions considérables », de dépenses « manifestement inutiles ou en doublon ». Cet argent sert surtout à mettre en œuvre des politiques publiques : aide sociale, handicap, hébergement d'urgence.",r:["bdt_asso25"],l:"avis"},
-   {t:"Deux inspections de l'État (2025) préviennent que toute économie aura des conséquences sur les services rendus par les associations.",r:["bdt_asso25"],l:"avis"}],
+   {t:"Deux inspections de l'État (2025) n'ont pas trouvé beaucoup de dépenses « manifestement inutiles ou en doublon ».",r:["bdt_asso25"],l:"avis"},
+   {t:"Elles préviennent que toute économie aura des conséquences sur les services rendus par les associations.",r:["bdt_asso25"],l:"avis"}],
   open:"Les emplois perdus en 2025 ont plusieurs causes : le lien avec la baisse des subventions n'est pas prouvé. En Angleterre, les coupes portaient sur les budgets locaux. L'effet dépendrait surtout des associations concernées."},
  pass_culture:{
   effects:{plus:[{t:"L'État économiserait l'argent prévu : 137,5 millions d'euros dans le projet de budget pour 2027.",r:["ps_passculture"],l:"mesure"},
@@ -2028,8 +2030,7 @@ const SCI = {
   facts:[
    {t:"La loi du 31 mars 2006 a rendu le CV anonyme obligatoire à partir de 50 salariés, mais son décret d'application n'est jamais paru. Depuis 2015, il est facultatif.",r:["ce_cvanonyme","an_cvanonyme"],l:"mesure"}],
   evidence:[
-   {t:"Un essai français a eu un résultat inattendu, décrit plus bas. Ses auteurs l'expliquent ainsi : seules des entreprises volontaires y ont participé, et l'anonymat empêche le recruteur de tenir compte des difficultés rencontrées par le candidat.",r:["behaghel2015"],l:"etude"},
-   {t:"En Suède, l'effet s'est parfois arrêté à l'entretien : les personnes issues de minorités n'ont pas été plus souvent embauchées.",r:["aslund2012"],l:"etude"}],
+   {t:"Un essai mené en France n'a réuni que des entreprises volontaires, et l'anonymat empêche de tenir compte des difficultés rencontrées par le candidat, selon ses auteurs.",r:["behaghel2015"],l:"etude"}],
   open:"Pour ces deux études, nous avons lu le résumé, pas l'article complet. Aucune ne porte sur une obligation pour toutes les entreprises."},
  egalite_salaires:{
   effects:{plus:[{t:"L'écart de salaire se réduit : −18 % au Royaume-Uni quand les grandes entreprises doivent publier leurs chiffres.",r:["duchini2022"],l:"etude"},
@@ -2061,9 +2062,8 @@ const SCI = {
   facts:[
    {t:"Environ 400 000 enfants sont suivis par l'aide sociale à l'enfance. Elle est confiée aux départements depuis la loi de 1983 et leur coûte environ 11 milliards d'euros par an.",r:["senat574"],l:"mesure"}],
   evidence:[
-   {t:"Un rapport du Sénat (2026) propose une autre solution : laisser cette mission aux départements, mais avec un « socle commun » de droits défini au niveau national.",r:["senat574"],l:"avis"},
-   {t:"Une commission d'enquête de l'Assemblée (2025) avertit que l'État n'a plus les compétences nécessaires dans ses services.",r:["an1200"],l:"avis"},
-   {t:"La Cour des comptes constate de fortes différences de prise en charge d'un département à l'autre.",r:["cc_enfance20"],l:"avis"}],
+   {t:"La Cour des comptes constate de fortes différences de prise en charge d'un département à l'autre.",r:["cc_enfance20"],l:"avis"},
+   {t:"Une commission d'enquête de l'Assemblée (2025) avertit que l'État n'a plus les compétences nécessaires dans ses services.",r:["an1200"],l:"avis"}],
   open:"Aucune étude ne mesure l'effet d'une reprise par l'État en France. La Norvège a confié à l'État, en 2004, les missions de ses départements, mais pas celles des communes. Pour l'étude américaine, nous avons lu le résumé."},
  aah:{
   effects:{plus:[{t:"Des vies sont prolongées : aux États-Unis, une aide plus élevée réduit la mortalité des personnes handicapées modestes.",r:["gelber2018"],l:"etude"},
@@ -2104,8 +2104,7 @@ const SCI = {
    {t:"La commission d'enquête du Sénat (2025) a compté 434 opérateurs de l'État et 317 organismes consultatifs.",r:["senat807"],l:"mesure"}],
   evidence:[
    {t:"Entre 2015 et 2019, des agences ont été fusionnées ou supprimées, mais le nombre d'emplois n'a baissé que de 0,8 %.",r:["senat807"],l:"mesure"},
-   {t:"Le gouvernement a parlé de 2 à 3 milliards d'euros d'économies. Le Sénat n'a pas obtenu le détail de ce calcul.",r:["senat807"],l:"avis"},
-   {t:"Selon le Sénat, mettre en commun les services internes ferait économiser environ 540 millions d'euros par an. Pour aller plus loin, il faudrait réduire les missions elles-mêmes.",r:["senat807"],l:"projection"}],
+   {t:"Mettre en commun les services internes économiserait environ 540 millions d'euros par an, selon le Sénat. Le gouvernement parlait de 2 à 3 milliards.",r:["senat807"],l:"projection"}],
   open:"Tout dépend des agences choisies et de ce que deviennent leurs missions. Les études portent sur des communes, des achats et des hôpitaux à l'étranger, pas sur les agences françaises ; nous en avons lu les résumés ou la présentation."},
  fraude:{
   effects:{plus:[{t:"Contrôler rapporte : aux États-Unis, 1 dollar dépensé pour contrôler les plus riches en rapporte plus de 12.",r:["boning2025"],l:"etude"},
@@ -2138,7 +2137,7 @@ const SCI = {
    {t:"Fin 2020, 6,6 millions de retraités vivant en France (42 %) touchaient moins de 1 200 € par mois, retraite de base et complémentaire comprises.",r:["cc_petitesp26"],l:"mesure"},
    {t:"Des retraites minimales existent déjà. Elles ont coûté 9,3 milliards d'euros en 2023.",r:["cc_petitesp26"],l:"mesure"}],
   evidence:[
-   {t:"Les carrières courtes sont les plus touchées : presque tous les retraités qui ont validé moins de 25 ans (100 trimestres) recevaient moins de 1 200 € par mois. La proposition ne les concerne pas.",r:["cc_petitesp26"],l:"mesure"}],
+   {t:"Presque tous les retraités ayant validé moins de 25 ans recevaient moins de 1 200 € par mois. La proposition ne les concerne pas.",r:["cc_petitesp26"],l:"mesure"}],
   open:"Nous n'avons pas trouvé de chiffrage officiel et récent d'une retraite minimale au niveau du SMIC. Le coût dépend du SMIC retenu (brut ou net) et du nombre d'années demandé. L'étude espagnole est une simulation fondée sur des données réelles ; nous en avons lu le résumé."},
  ehpad_ratio:{
   effects:{plus:[{t:"Des vies sont protégées : au Danemark, 10 % d'infirmières en moins ont fortement augmenté la mortalité des résidents.",r:["friedrich2021"],l:"etude"},
@@ -2222,9 +2221,8 @@ const SCI = {
   facts:[
    {t:"La loi « Climat et résilience » (2021) prévoit qu'à partir de 2050, toute surface construite devra être compensée par une surface équivalente rendue à la nature.",r:["senat813"],l:"mesure"}],
   evidence:[
-   {t:"Une expertise scientifique (2017) a conclu que les effets sur la vie du sol sont « systématiquement négatifs à très négatifs », sauf pour les sols réhabilités.",r:["inra_sols17"],l:"synthese"},
-   {t:"En mai 2026, le Conseil constitutionnel a annulé un assouplissement de cette règle voté par le Parlement, pour une raison de procédure.",r:["ps_zan26"],l:"mesure"},
-   {t:"Personne ne sait ce que coûte cet objectif : une estimation de 2025 va de 0 à 3,4 milliards d'euros par an.",r:["senat813"],l:"projection"}],
+   {t:"Le coût de cet objectif est mal connu : une estimation de 2025 va de 0 à 3,4 milliards d'euros par an.",r:["senat813"],l:"projection"},
+   {t:"En mai 2026, le Conseil constitutionnel a annulé un assouplissement de cette règle, pour une raison de procédure.",r:["ps_zan26"],l:"mesure"}],
   open:"L'étude anglaise porte sur d'autres règles que le ZAN, et nous en avons lu le résumé. Nous n'avons pas trouvé de mesure de l'effet du ZAN sur les prix en France. La deuxième étude anglaise conclut aussi que ces espaces protégés apportent plus de bien-être qu'ils n'en enlèvent ; nous en avons lu le résumé."},
  etiquetage:{
   effects:{plus:[{t:"Les clients obtiennent une information qu'ils demandent : de 70 % à 86 % veulent connaître l'origine, selon les produits.",r:["agri_origine19"],l:"mesure"},
@@ -2234,7 +2232,7 @@ const SCI = {
   facts:[
    {t:"La France ne peut pas décider seule : en 2021, le Conseil d'État a annulé l'étiquetage obligatoire de l'origine du lait, contraire aux règles européennes.",r:["ce_lait21"],l:"mesure"}],
   evidence:[
-   {t:"Les clients regardent d'abord le prix, le goût et la date limite. En 2013, seule la moitié environ des Européens se disaient prêts à payer 1 à 2 % de plus pour connaître l'origine.",r:["pe_com205"],l:"mesure"},
+   {t:"En 2013, seule la moitié environ des Européens se disaient prêts à payer 1 à 2 % de plus pour connaître l'origine.",r:["pe_com205"],l:"mesure"},
    {t:"La Commission européenne juge que la charge pourrait devenir considérable pour les produits très transformés.",r:["pe_com205"],l:"avis"}],
   open:"L'essai français portait sur le lait et la viande, à partir de 2017. Pour l'Europe, l'évaluation porte sur la viande fraîche ; la confiance y est déclarée par les entreprises interrogées."},
  vote_blanc:{
@@ -2334,9 +2332,9 @@ const SCI = {
    {t:"Une partie de cette mesure existe déjà : une loi de 2024 protège les données sensibles de l'État et de ses opérateurs. Les communes, départements et régions ne sont pas concernés.",r:["senat199"],l:"mesure"},
    {t:"La France a créé un label, SecNumCloud, pour les hébergeurs les plus sûrs. En 2025, une dizaine d'entreprises seulement l'avaient obtenu.",r:["cc_souv25"],l:"mesure"}],
   evidence:[
-   {t:"La plateforme nationale des données de santé était hébergée par l'entreprise américaine Microsoft. En avril 2026, elle a choisi un hébergeur français.",r:["cc_souv25","pds_scaleway"],l:"mesure"},
-   {t:"La Cour des comptes signale un risque : des lois américaines permettent d'accéder aux données gérées par des entreprises de ce pays, même en Europe.",r:["cc_souv25"],l:"avis"},
-   {t:"Selon le Sénat, une obligation trop large pourrait écarter de jeunes entreprises européennes.",r:["senat199"],l:"avis"}],
+   {t:"En avril 2026, la plateforme nationale des données de santé, hébergée par l'américain Microsoft, a choisi un hébergeur français.",r:["cc_souv25","pds_scaleway"],l:"mesure"},
+   {t:"Des lois américaines permettent d'accéder aux données gérées par des entreprises de ce pays, même en Europe, signale la Cour des comptes.",r:["cc_souv25"],l:"avis"},
+   {t:"Une obligation trop large pourrait écarter de jeunes entreprises européennes, selon le Sénat.",r:["senat199"],l:"avis"}],
   open:"Aucune étude ne mesure le nombre d'accès étrangers à des données françaises. L'étude sur la productivité porte sur les entreprises, pas sur les services publics ; nous en avons lu le résumé, comme pour le Brésil."},
  normes:{
   effects:{plus:[{t:"Les entreprises peuvent investir et embaucher plus : aux États-Unis, celles qui ont le plus de formalités le font moins.",r:["kalmenovitz2023"],l:"etude"},
@@ -2364,14 +2362,18 @@ const SCI = {
 // Affichage court : premier auteur seulement à partir de trois ; la liste complète reste dans l'infobulle du lien
 function refAuthor(a){const x=a.split(" (")[0].split(" —")[0];return /^\p{Lu}[\p{L}]*\./u.test(x)?x.replace(/^(.+?), .*$/,"$1 et autres"):x;}
 function refLinks(ids){return ids.map(id=>{const r=REFS[id];return r?`<a href="${r.u}" target="_blank" rel="noopener" title="${esc(r.a+' — '+r.t+' ('+r.d+')')}">[${esc(refAuthor(r.a))}, ${esc(r.d)}]</a>`:"";}).join(" ");}
-function sciHTML(qid){
+/* Règles d'affichage : études et expertises repliées, 2 phrases (3 au plus) de 30 mots maximum ; effets positifs sur fond vert,
+   effets négatifs sur fond rouge, ce que la science ne tranche pas sur fond orange ; dire pourquoi des mots sont soulignés. */
+function sciHTML(qid,hinted){
   const s=SCI[qid];
   if(!s)return `<p class="notice small">L'explication de cette proposition est en cours de vérification scientifique. Elle sera affichée dès qu'elle reposera sur des sources vérifiées.</p>`;
   const item=x=>`<li><span class="chip ${LEVEL[x.l].c}" style="font-size:.7rem">${LEVEL[x.l].l}</span> ${linkTerms(x.t)} <span class="src">${refLinks(x.r)}</span></li>`;
-  return `<div style="display:grid;gap:10px"><div><b>Les faits</b><ul class="small sci-list">${s.facts.map(item).join("")}</ul></div>
-  <div><b>Ce que disent les études et les expertises publiques</b><ul class="small sci-list">${s.evidence.map(item).join("")}</ul></div>
+  const facts=s.facts.map(item).join(""),ev=s.evidence.map(item).join(""),T='class="term"',e0=s.effects||{plus:[],minus:[]};
+  const top=!hinted&&(facts+e0.plus.concat(e0.minus).map(item).join("")).includes(T);
+  return `<div style="display:grid;gap:10px">${top?TERM_HINT:""}<div><b>Les faits</b><ul class="small sci-list">${facts}</ul></div>
+  <details class="ev"><summary><span>Études et expertises (${s.evidence.length})</span><span class="go" aria-hidden="true"></span></summary><div>${!hinted&&!top&&ev.includes(T)?TERM_HINT:""}<ul class="small sci-list">${ev}</ul></div></details>
   ${(()=>{const e=s.effects||{plus:[],minus:[]};const none=w=>`<p class="small muted">Aucun effet ${w} n'est encore affiché : sa vérification dans une étude ou une expertise publique est en cours. Nous n'affichons un effet que s'il est établi dans le texte original.</p>`;return `<div class="grid2" style="gap:10px"><div class="eff plus"><b>Effets positifs possibles</b>${e.plus.length?`<ul class="small sci-list">${e.plus.map(item).join("")}</ul>`:none("positif")}</div><div class="eff minus"><b>Effets négatifs possibles</b>${e.minus.length?`<ul class="small sci-list">${e.minus.map(item).join("")}</ul>`:none("négatif")}</div></div>`;})()}
-  <div class="small"><b>Ce que la science ne tranche pas :</b> ${esc(s.open)}</div></div>`;
+  <div class="eff open"><b>Ce que la science ne tranche pas</b><p class="small">${esc(s.open)}</p></div></div>`;
 }
 
 const QSCR = {
@@ -2508,6 +2510,7 @@ const CHANGELOG=[
   "Chaque préoccupation compte maintenant six propositions, toutes différentes, et une 17e préoccupation est ajoutée : « Industrie et souveraineté économique ». Les 25 nouvelles propositions ont chacune au moins un effet positif et un effet négatif sourcés. Le test complet compte 102 propositions.",
   "Trois versions du test : essai (10 propositions, pour voir comment ça marche), rapide (30) et totale (102). On passe de l'une à l'autre sans perdre ses réponses.",
   "Des preuves plus solides, première étape : les dix propositions de la version d'essai ont maintenant au moins deux effets positifs et deux effets négatifs mesurés par des études, des synthèses scientifiques ou des chiffres officiels. Chaque chiffre ajouté a été vérifié dans le texte complet de l'étude, sauf pour l'une d'elles, vérifiée dans la présentation de son institut.",
+  "Explications plus courtes : les études sont repliées sur une ligne, ce que la science ne tranche pas est sur fond orange, et chaque page dit pourquoi des mots sont soulignés.",
   "En haut de l'accueil : deux cadres bien visibles, « Installer l'application » et « Partager le site ».",
   "Preuves plus solides et textes plus courts pour les 42 dernières propositions : les 102 ont maintenant au moins deux effets positifs et deux effets négatifs, en une phrase chacun.",
   "Preuves plus solides et textes plus courts pour 27 propositions de plus (budget, aides sociales, santé, école, institutions) : deux effets positifs et deux effets négatifs, en une phrase chacun.",
@@ -2687,11 +2690,13 @@ function linkTerms(text){
     if(re.test(out)){out=out.replace(re,(m,a,b)=>a+'<button type="button" class="term" data-term="'+esc(key)+'">'+b+'</button>');done.add(key);}});
   return out;
 }
+/* mots soulignés : on dit pourquoi, là où il y en a */
+const TERM_HINT='<p class="term-hint">Les mots <span class="term-demo">soulignés en pointillés</span> ont une définition : touchez-les pour la lire.</p>';
 const tip=$("#tip");
 document.addEventListener("click",e=>{
   const t=e.target.closest(".term");
   if(t){e.preventDefault();const g=GL[t.dataset.term];if(!g)return;
-    tip.innerHTML="<b>"+esc(g[0])+"</b>"+esc(g[1]);tip.hidden=false;
+    tip.innerHTML='<span class="tk">Définition</span><b>'+esc(g[0])+"</b>"+esc(g[1]);tip.hidden=false;
     const r=t.getBoundingClientRect();const w=Math.min(320,window.innerWidth-32);tip.style.maxWidth=w+"px";
     tip.style.left=Math.max(16,Math.min(r.left,window.innerWidth-w-16))+"px";tip.style.top=(r.bottom+8)+"px";
     const tr=tip.getBoundingClientRect();if(tr.bottom>window.innerHeight-90)tip.style.top=(r.top-tr.height-8)+"px";return;}
@@ -2822,7 +2827,7 @@ function route(){
 }
 window.addEventListener("hashchange",route);
 function go(r){if(location.hash==="#"+r)route();else location.hash=r;}
-const pageHead=(crumb,title,lead)=>`<div class="page-head"><p class="crumb">${crumb}</p><h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:""}</div>`;
+const pageHead=(crumb,title,lead)=>`<div class="page-head"><p class="crumb">${crumb}</p><h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:""}${TERM_HINT}</div>`;
 
 /* ---------------- accueil ---------------- */
 function renderAccueil(){
@@ -3001,6 +3006,7 @@ function renderTest(){
   const nLater=list.filter(x=>stOf(x)==="later").length;
   const open=S.alwaysExplain;
   const pulse=!S.seenExplain;
+  const qt=linkTerms(q.text),hinted=qt.includes('class="term"');
   v.innerHTML=`<div class="test-wrap">${stepper("q")}
     <div style="display:grid;gap:8px"><div class="row" style="justify-content:space-between"><span class="small muted">Proposition <b class="mono">${S.qi+1}</b> sur <span class="mono">${list.length}</span></span><span class="small muted"><span class="mono">${done}</span> réponse${done>1?"s":""}${nLater?` · <span class="mono">${nLater}</span> à revoir`:""}</span></div>
       <div class="progress-bar" aria-hidden="true"><span style="width:${done/list.length*100}%"></span></div>
@@ -3014,14 +3020,14 @@ function renderTest(){
     <article class="qcard">
       <div class="qhead"><span class="chip blue">${esc(THEMES[q.theme])}</span><label class="imp small" style="font-weight:400"><input type="checkbox" id="always" ${open?"checked":""}> Toujours ouvrir les explications</label></div>
       <div class="qbody">
-        <p class="qtext">${linkTerms(q.text)}</p>
+        <p class="qtext">${qt}</p>${hinted?TERM_HINT:""}
         <button type="button" class="impbtn" id="imp" aria-pressed="${!!a.imp}"><span class="star" aria-hidden="true">${a.imp?"★":"☆"}</span><span>Cette proposition est très importante pour moi<small>Elle comptera double dans vos résultats.</small></span></button>
         <button class="explain-cta ${pulse&&!open?"pulse":""}" id="explain-btn" aria-expanded="${open}" aria-controls="explain">
           <span class="qi" aria-hidden="true">?</span>
-          <span><b>Expliquez-moi</b><small>${SCI[q.id]?"Les faits, ce que disent les études et les effets possibles, avec leurs sources":"Explication en cours de vérification scientifique"}.</small></span>
+          <span><b>Expliquez-moi</b><small>${SCI[q.id]?"Les faits et les effets possibles, avec leurs sources":"Explication en cours de vérification scientifique"}.</small></span>
           <span class="arr" aria-hidden="true">▾</span></button>
         <div class="explain" id="explain" ${open?"":"hidden"}>
-          ${sciHTML(q.id)}
+          ${sciHTML(q.id,hinted)}
         </div>
         <div class="answers" role="group" aria-label="Votre réponse">
           ${ANS.map((o,i)=>`<button class="ans" data-v="${o.v}" aria-pressed="${a.v===o.v}"><span class="sw"></span>${o.label}<span class="k" aria-hidden="true">${i+1}</span></button>`).join("")}
@@ -3322,7 +3328,7 @@ function renderFrance(){
 /* ---------------- lexique & méthode ---------------- */
 function renderLexique(){
   const v=$("#v-lexique");
-  v.innerHTML=`${pageHead("Accueil › Lexique","Les mots de la politique, simplement","")}<div style="display:grid;gap:6px"><label for="lex-q" class="small muted">Rechercher un mot</label><input id="lex-q" class="lex-search" type="search" placeholder="Ex. : 49.3, dette, parrainages…"></div><div class="lex-grid" id="lex-grid"></div>`;
+  v.innerHTML=`${pageHead("Accueil › Lexique","Les mots de la politique, simplement","Dans tout le site, ces mots sont soulignés en pointillés : il suffit de les toucher pour lire leur définition.")}<div style="display:grid;gap:6px"><label for="lex-q" class="small muted">Rechercher un mot</label><input id="lex-q" class="lex-search" type="search" placeholder="Ex. : 49.3, dette, parrainages…"></div><div class="lex-grid" id="lex-grid"></div>`;
   const norm=x=>x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
   const draw=q=>{q=norm(q||"");const items=GLOSSARY.filter(([t,d])=>norm(t+" "+d).includes(q)).sort((a,b)=>a[0].localeCompare(b[0],"fr"));
     $("#lex-grid").innerHTML=items.length?items.map(([t,d])=>`<div class="lex"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join(""):`<p class="muted">Aucun mot trouvé.</p>`;};
@@ -3359,7 +3365,7 @@ function renderMethode(){
     <p><b>Chaque affirmation affichée renvoie à une source vérifiée dans le document d'origine</b>, avec un lien. Une explication qui ne repose pas encore sur des sources vérifiées n'est pas affichée : la mention « en cours de vérification scientifique » apparaît à la place.</p>
     <p><b>Vous répondez sur le fond.</b> L'explication d'une proposition présente les faits, les études et les effets possibles. Elle n'indique ni ce que disent les candidats ni ce que les partis ont voté à l'Assemblée : ces informations figurent dans vos résultats et dans les pages Candidats 2027, Partis et Votes.</p>
     <p><b>Nous indiquons le niveau de preuve de chaque affirmation</b> : mesure officielle (statistique publique), projection (modèle d'un organisme public, qui dépend de ses hypothèses), synthèse de la littérature scientifique, étude empirique particulière, ou avis d'une instance d'expertise publique.</p>
-    <p><b>Nous séparons les faits des choix.</b> Pour chaque sujet, une rubrique « Ce que la science ne tranche pas » rappelle ce qui relève d'un choix politique ou de valeurs.</p>
+    <p><b>Nous séparons les faits des choix.</b> Pour chaque sujet, une rubrique « Ce que la science ne tranche pas », sur fond orange, rappelle ce qui relève d'un choix politique ou de valeurs.</p>
     <p><b>Nos sources scientifiques</b> sont des organismes publics d'expertise et de statistique (INSEE, Conseil d'orientation des retraites, Cour des comptes, Conseil d'analyse économique, DREES, RTE, Haut Conseil pour le climat, OCDE…) et des travaux de recherche publiés.</p>
     <p><b>Reproductibilité.</b> Le code, les données et le mode de calcul sont publics sur le dépôt GitHub du projet. Chaque correction y est datée et décrite.</p>
     <h2>Nos sources pour la vie politique</h2>
