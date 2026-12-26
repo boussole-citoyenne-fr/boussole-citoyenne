@@ -2503,7 +2503,7 @@ const DATA_DATE="26 décembre 2026";
 /* Nouveautés affichées aux visiteurs qui reviennent (la plus récente en premier). */
 const CHANGELOG=[
  {d:"26 décembre 2026",items:[
-  "Nouveau : un compteur de visites et de tests terminés, séparé pour la version d'essai, la version rapide et la version totale. Il s'affichera sur l'accueil à partir de 100. Vos réponses et vos résultats ne sont jamais envoyés, et aucun cookie n'est déposé. Le détail est dans la page « Méthode ».",
+  "Nouveau : un compteur de visites et de tests terminés, séparé pour la version d'essai, la version rapide et la version totale. Il s'affiche sur l'accueil, avec jusqu'à 4 heures de retard. Vos réponses et vos résultats ne sont jamais envoyés, et aucun cookie n'est déposé. Le détail est dans la page « Méthode ».",
   "Les dates de l'élection présidentielle ont changé : le premier tour a lieu le 11 avril 2027 et le second le 25 avril, une semaine plus tôt que prévu. L'Élysée l'a annoncé le 23 décembre.",
   "Budget 2027 : la page « France » indiquait encore un examen au Sénat. Le budget a été définitivement adopté par 49.3 le 18 décembre. La décision du Conseil constitutionnel est attendue au plus tard le 31 décembre.",
   "Programmes des candidats comparés avec leur version du 22 décembre : aucun changement de mesure relevé. Le site d'Éric Zemmour n'était pas accessible."]},
@@ -2705,6 +2705,9 @@ const pct=x=>x==null?"—":Math.round(x*100)+" %";
 function posLabel(v){if(v==null)return "position inconnue";return v>=1.5?"Tout à fait pour":v>=0.5?"Plutôt pour":v>-0.5?"Partagé":v>-1.5?"Plutôt contre":"Tout à fait contre";}
 function cellClass(v){if(v==null)return "c0";return v>=1.5?"c2":v>=0.5?"c1":v>-0.5?"c0":v>-1.5?"cm1":"cm2";}
 function cellSym(v){if(v==null)return "·";return v>=1.5?"++":v>=0.5?"+":v>-0.5?"=":v>-1.5?"−":"−−";}
+/* initiales : texte blanc ou bleu nuit, selon ce qui se lit le mieux sur la couleur */
+const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4).reduce((s,c,i)=>s+c*[.2126,.7152,.0722][i],0);
+const sigCol=h=>`background:${h};color:${1.05/(lum(h)+.05)>=4.5?"#fff":"#151a2d"}`;
 const GL=Object.fromEntries(GLOSSARY.map(([t,d])=>[t.toLowerCase(),[t,d]]));
 const AUTO_TERMS=["Cavalier législatif","Loi spéciale","Commission mixte paritaire","Motion de rejet","Question préalable","Pourvoi en cassation","Mise en examen","Présomption d'innocence","Parrainages","Primaire","SMIC","RSA","CSG","AAH","AESH","ZAN","Suffrages exprimés","PIB","Article 49.3","Proportionnelle","Ve République","Motion de censure","Dette publique","Déficit public","OQTF","Priorité nationale","Conseil constitutionnel","Dissolution"];
 function linkTerms(text){
@@ -2860,23 +2863,23 @@ const pageHead=(crumb,title,lead)=>`<div class="page-head"><p class="crumb">${cr
 /* ---------------- compteur public ----------------
    Quatre nombres seulement : visites du site, et tests terminés de chaque version (essai, rapide, totale).
    Ni réponse, ni résultat, ni cookie, ni script extérieur. */
-const CPT="boussole-citoyenne",CPT_SITE="boussole-citoyenne-fr.github.io",CPT_MIN=100;
+const CPT="boussole-citoyenne",CPT_SITE="boussole-citoyenne-fr.github.io";
 const CPT_T={essai:["/test-essai","essai"],short:["/test-rapide","rapide"],full:["/test-total","totale"]}; /* « Par thèmes » n'est pas compté */
 const cptOn=()=>!!CPT&&location.hostname===CPT_SITE;
 function cptSend(p){if(!cptOn()||navigator.webdriver)return;const i=new Image();i.referrerPolicy="no-referrer";
   i.src=`https://${CPT}.goatcounter.com/count?p=${encodeURIComponent(p)}&rnd=${Math.random().toString(36).slice(2,8)}`;}
 let cptVals=null;
 const cptGet=p=>fetch(`https://${CPT}.goatcounter.com/counter/${encodeURIComponent(p)}.json`,{credentials:"omit",referrerPolicy:"no-referrer"})
-  .then(r=>r.ok?r.json():null).then(j=>{const n=j?parseInt(String(j.count).replace(/\D/g,""),10):NaN;return isFinite(n)?n:0;}).catch(()=>0);
+  .then(r=>r.ok||r.status===404?r.json():null).then(j=>{const n=j?parseInt(String(j.count).replace(/\D/g,""),10):NaN;return isFinite(n)?n:null;}).catch(()=>null); /* null : service indisponible, rien n'est affiché */
 async function cptShow(){
   if(!cptOn())return;
   const K=Object.keys(CPT_T);
   if(!cptVals)cptVals=Promise.all([cptGet("/"),...K.map(k=>cptGet(CPT_T[k][0]))]);
   const [n,...t]=await cptVals,el=$("#cpt");if(!el)return;
-  const nb=x=>x.toLocaleString("fr-FR").replace(/\s/g,"\u00a0"),tot=t.reduce((a,b)=>a+b,0),out=[];
-  if(tot>=CPT_MIN)out.push(`<span><b>${nb(tot)}</b> tests terminés</span>`);
-  if(n>=CPT_MIN)out.push(`<span><b>${nb(n)}</b> visites</span>`);
-  if(tot>=CPT_MIN)out.push(`<span class="det">Essai : <b>${nb(t[0])}</b> · Rapide : <b>${nb(t[1])}</b> · Totale : <b>${nb(t[2])}</b></span>`);
+  const nb=x=>x.toLocaleString("fr-FR").replace(/\s/g,"\u00a0"),ok=t.every(x=>x!=null),tot=t.reduce((a,b)=>a+(b||0),0),out=[];
+  if(ok&&tot)out.push(`<span><b>${nb(tot)}</b> ${tot>1?"tests terminés":"test terminé"}</span>`);
+  if(n)out.push(`<span><b>${nb(n)}</b> visite${n>1?"s":""}</span>`);
+  if(ok&&tot)out.push(`<span class="det">Essai : <b>${nb(t[0])}</b> · Rapide : <b>${nb(t[1])}</b> · Totale : <b>${nb(t[2])}</b></span>`);
   if(out.length){el.innerHTML=out.join("");el.hidden=false;}
 }
 /* Une version est terminée quand toutes ses propositions ont reçu une réponse. Chaque version est comptée une seule fois,
@@ -3270,7 +3273,7 @@ function renderCandidats(){
 </div>
   ${fullDone?`<p class="notice small"><b>Votre accord avec chaque position</b>, d'après vos réponses à la version totale : <span class="cell c2">++</span> même avis · <span class="cell c1">+</span> avis proche · <span class="cell cm1">−</span> avis éloigné · <span class="cell cm2">−−</span> avis opposé. Aucun signe : vous n'avez pas répondu à cette proposition.</p>`:`<p class="notice small">Faites le <a href="#test">test en version totale</a> pour voir, à côté de chaque position, si elle correspond à vos réponses (de ++ à −−).</p>`}
   <div class="cards">${sorted.map(c=>{const n=Object.keys(c.o).length;
-    return `<article class="card"><div class="card-head"><span class="sig" style="background:${c.color}">${esc(c.name.split(" ").map(w=>w[0]).join("").slice(0,3))}</span><div style="min-width:0"><h3>${esc(c.name)}</h3><span class="small muted">${esc(c.mv)}</span></div></div>
+    return `<article class="card"><div class="card-head"><span class="sig" style="${sigCol(c.color)}">${esc(c.name.split(" ").map(w=>w[0]).join("").slice(0,3))}</span><div style="min-width:0"><h3>${esc(c.name)}</h3><span class="small muted">${esc(c.mv)}</span></div></div>
     <div class="card-body"><dl class="kv"><dt>Statut</dt><dd>${esc(c.status)}</dd><dt>Programme</dt><dd><span class="chip ${progLabel(c.prog)[1]}">${progLabel(c.prog)[0]}</span> ${esc(c.progDoc)}</dd><dt>Députés</dt><dd>${CAND_PARTY[c.id]?(hasDeputies(CAND_PARTY[c.id])?esc(P[CAND_PARTY[c.id]].name)+" : les votes de ses députés figurent dans le classement des partis, pas dans celui des candidats":esc(P[CAND_PARTY[c.id]].name)+" : pas de député"):"Pas de groupe de son parti à l'Assemblée"}</dd></dl>
       <div><b class="small">Ce qui a été publié</b>${c.volets&&c.volets.length?`<ul class="small">${c.volets.map(x=>`<li>${esc(x.t)} <span class="muted">— ${esc(x.d)} (${esc(x.s)})</span></li>`).join("")}</ul>`:`<p class="small muted">Aucun programme ni volet de programme publié, à notre connaissance au ${DATA_DATE}.</p>`}</div>
       ${n?`<div><b class="small">Positions prises en compte (${n})</b><div class="pos-list">${Object.entries(c.o).map(([k,[val,txt,kind]])=>{const ua=S.answers[k];const uv=ua&&typeof ua.v==="number"?ua.v:null;const g=fullDone&&uv!=null&&!contraFor(c,k)?agr(uv,val):null;
@@ -3285,7 +3288,7 @@ function renderPartis(){
   const v=$("#v-partis");
   v.innerHTML=`${pageHead("Accueil › Les partis","Les partis représentés à l'Assemblée","Classés de gauche à droite selon l'usage courant. Nombre de députés : novembre 2026.")}
   <div class="cards">${PARTIES.map(p=>`<article class="card" id="party-${p.id}">
-    <div class="card-head"><span class="sig" style="background:${p.c}">${esc(p.short)}</span><div><h3>${esc(p.name)}</h3><span class="small muted">${esc(p.family)}</span></div></div>
+    <div class="card-head"><span class="sig" style="${sigCol(p.c)}">${esc(p.short)}</span><div><h3>${esc(p.name)}</h3><span class="small muted">${esc(p.family)}</span></div></div>
     <div class="card-body"><dl class="kv"><dt>Fondé</dt><dd>${esc(p.founded)}</dd><dt>Direction</dt><dd>${esc(p.leader)}</dd><dt>Assemblée</dt><dd>${esc(p.seats)}</dd><dt>2027</dt><dd>${esc(p.cand)}</dd><dt>Intégrité</dt><dd><a href="#integrite">Promesses et votes</a></dd></dl>
       <p>${esc(p.hist)}</p>
       ${(()=>{const L=QUESTIONS.map(q=>{const v=q.votes&&q.votes[p.id]!=null?[q.votes[p.id],"vote de ses députés"]:partyPos(p.id,q.id)!=null?[partyPos(p.id,q.id),"engagement officiel : "+PARTY_POS[q.id][p.id][2]]:null;return v?{q,v}:null;}).filter(Boolean);
@@ -3305,7 +3308,7 @@ function renderIntegrite(){
     <div class="box alt" style="display:grid;gap:6px"><h3>3. Décisions de justice</h3><p class="small muted">Condamnations et enquêtes visant le parti ou ses dirigeants, liées à l'activité politique. Seules les décisions dont le statut exact a été vérifié sur une source sont affichées, avec leur date de vérification. Elles ne sont jamais transformées en note.</p></div>
   </div>
   <p class="notice red"><b>Présomption d'innocence.</b> Une enquête ou une mise en examen n'est pas une condamnation. Un jugement frappé d'appel ou de pourvoi n'est pas définitif. L'absence d'information signifie seulement que nos recherches n'ont rien trouvé de documenté.</p>
-  <div class="cards">${PARTIES.map(p=>`<article class="card"><div class="card-head"><span class="sig" style="background:${p.c}">${esc(p.short)}</span><div><h3>${esc(p.name)}</h3><span class="small muted">${esc(p.seats)}</span></div></div>
+  <div class="cards">${PARTIES.map(p=>`<article class="card"><div class="card-head"><span class="sig" style="${sigCol(p.c)}">${esc(p.short)}</span><div><h3>${esc(p.name)}</h3><span class="small muted">${esc(p.seats)}</span></div></div>
     <div class="card-body">
       <div><b class="small">Promesses et votes qui ont suivi</b>${promisesHTML(p.id)}</div>
       <div><b class="small">Votes à noter</b>${evolHTML(p.id)}</div>
@@ -3445,7 +3448,7 @@ function renderMethode(){
     <h2>Nos limites</h2>
     <p>Toute simplification est discutable. Si vous repérez une erreur, la source indiquée fait foi.</p>
     <h2>Mentions légales</h2>
-    <p>Éditeur du site : particulier agissant à titre non professionnel, qui a choisi de rester anonyme comme le permet l'article 6 de la loi pour la confiance dans l'économie numérique ; son identité a été communiquée à l'hébergeur. Site réalisé avec l'aide de l'intelligence artificielle Claude (Anthropic).</p>
+    <p>Éditeur du site : particulier agissant à titre non professionnel, qui a choisi de rester anonyme comme le permet la loi du 21 juin 2004 pour la confiance dans l'économie numérique ; son identité a été communiquée à l'hébergeur. Site réalisé avec l'aide de l'intelligence artificielle Claude (Anthropic).</p>
     <p>Contact et signalement d'erreurs : <a href="https://github.com/boussole-citoyenne-fr/boussole-citoyenne/issues" target="_blank" rel="noopener">page de signalement du projet sur GitHub</a>.</p>
     <p>Hébergement : GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
     <p>Le code et l'historique de chaque mise à jour sont publics sur le dépôt GitHub du projet.</p>
