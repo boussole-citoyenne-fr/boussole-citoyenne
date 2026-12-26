@@ -238,6 +238,11 @@ details>summary::-webkit-details-marker{display:none}
 .bar span{display:block;height:100%}
 .pct{font-family:var(--f-mono);font-weight:600;text-align:right;font-size:1.05rem}
 .ncmp{font-size:.82rem;line-height:1.25;color:var(--ink-3);text-align:right}
+.cpt{display:flex;flex-wrap:wrap;gap:4px 22px;margin:14px 0 0;color:var(--ink-2)}
+.cpt[hidden]{display:none}
+.cpt b{font-size:1.25rem;color:var(--ink)}
+.cpt .det{flex-basis:100%;font-size:.9rem}
+.cpt .det b{font-size:1em}
 .ncmp b{font-family:var(--f-mono);color:var(--ink)}
 .ncmp .mal{display:block;color:var(--ink-2);white-space:nowrap}
 .chev{transition:transform .2s;color:var(--ink-3);font-weight:700}
@@ -2498,6 +2503,7 @@ const DATA_DATE="26 décembre 2026";
 /* Nouveautés affichées aux visiteurs qui reviennent (la plus récente en premier). */
 const CHANGELOG=[
  {d:"26 décembre 2026",items:[
+  "Nouveau : un compteur de visites et de tests terminés, séparé pour la version d'essai, la version rapide et la version totale. Il s'affichera sur l'accueil à partir de 100. Vos réponses et vos résultats ne sont jamais envoyés, et aucun cookie n'est déposé. Le détail est dans la page « Méthode ».",
   "Les dates de l'élection présidentielle ont changé : le premier tour a lieu le 11 avril 2027 et le second le 25 avril, une semaine plus tôt que prévu. L'Élysée l'a annoncé le 23 décembre.",
   "Budget 2027 : la page « France » indiquait encore un examen au Sénat. Le budget a été définitivement adopté par 49.3 le 18 décembre. La décision du Conseil constitutionnel est attendue au plus tard le 31 décembre.",
   "Programmes des candidats comparés avec leur version du 22 décembre : aucun changement de mesure relevé. Le site d'Éric Zemmour n'était pas accessible."]},
@@ -2851,6 +2857,36 @@ window.addEventListener("hashchange",route);
 function go(r){if(location.hash==="#"+r)route();else location.hash=r;}
 const pageHead=(crumb,title,lead)=>`<div class="page-head"><p class="crumb">${crumb}</p><h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:""}${TERM_HINT}</div>`;
 
+/* ---------------- compteur public ----------------
+   Quatre nombres seulement : visites du site, et tests terminés de chaque version (essai, rapide, totale).
+   Ni réponse, ni résultat, ni cookie, ni script extérieur. */
+const CPT="boussole-citoyenne",CPT_SITE="boussole-citoyenne-fr.github.io",CPT_MIN=100;
+const CPT_T={essai:["/test-essai","essai"],short:["/test-rapide","rapide"],full:["/test-total","totale"]}; /* « Par thèmes » n'est pas compté */
+const cptOn=()=>!!CPT&&location.hostname===CPT_SITE;
+function cptSend(p){if(!cptOn()||navigator.webdriver)return;const i=new Image();i.referrerPolicy="no-referrer";
+  i.src=`https://${CPT}.goatcounter.com/count?p=${encodeURIComponent(p)}&rnd=${Math.random().toString(36).slice(2,8)}`;}
+let cptVals=null;
+const cptGet=p=>fetch(`https://${CPT}.goatcounter.com/counter/${encodeURIComponent(p)}.json`,{credentials:"omit",referrerPolicy:"no-referrer"})
+  .then(r=>r.ok?r.json():null).then(j=>{const n=j?parseInt(String(j.count).replace(/\D/g,""),10):NaN;return isFinite(n)?n:0;}).catch(()=>0);
+async function cptShow(){
+  if(!cptOn())return;
+  const K=Object.keys(CPT_T);
+  if(!cptVals)cptVals=Promise.all([cptGet("/"),...K.map(k=>cptGet(CPT_T[k][0]))]);
+  const [n,...t]=await cptVals,el=$("#cpt");if(!el)return;
+  const nb=x=>x.toLocaleString("fr-FR").replace(/\s/g,"\u00a0"),tot=t.reduce((a,b)=>a+b,0),out=[];
+  if(tot>=CPT_MIN)out.push(`<span><b>${nb(tot)}</b> tests terminés</span>`);
+  if(n>=CPT_MIN)out.push(`<span><b>${nb(n)}</b> visites</span>`);
+  if(tot>=CPT_MIN)out.push(`<span class="det">Essai : <b>${nb(t[0])}</b> · Rapide : <b>${nb(t[1])}</b> · Totale : <b>${nb(t[2])}</b></span>`);
+  if(out.length){el.innerHTML=out.join("");el.hidden=false;}
+}
+/* Une version est terminée quand toutes ses propositions ont reçu une réponse. Chaque version est comptée une seule fois,
+   et une version plus courte n'est pas comptée après une plus longue. */
+function cptTest(){
+  const O=["essai","short","full"],i=O.indexOf(S.mode);if(i<0||S.example)return;
+  const c=S.counted&&typeof S.counted==="object"?S.counted:{};if(O.slice(i).some(k=>c[k]))return;
+  if(qList().every(q=>{const a=S.answers[q.id];return a&&(typeof a.v==="number"||a.v==="skip");})){S.counted={...c,[S.mode]:true};save();cptSend(CPT_T[S.mode][0]);}
+}
+
 /* ---------------- accueil ---------------- */
 function renderAccueil(){
   const resume=S.mode&&!hasResults()?`<a class="btn" href="#test">Reprendre mon test</a>`:hasResults()?`<a class="btn" href="#resultats">Voir mes résultats</a>`:"";
@@ -2871,6 +2907,7 @@ function renderAccueil(){
       <h1>Vos idées pour la France, face à celles des partis et des candidats.</h1>
       <p class="lead">Nous avons construit ce site pour aider chacun à y voir clair, sans jargon et sans dire pour qui voter. Vous dites ce qui vous préoccupe et ce que vous pensez ; nous vous montrons qui défend des idées proches des vôtres, ce qu'ils ont réellement voté, et les choix difficiles qui se cachent derrière chaque promesse.</p>
       <div class="row"><a class="btn primary" href="#test">Commencer le test</a>${resume}<a class="btn ghost" href="#methode">Comment ça marche ?</a></div>
+      <p class="cpt" id="cpt" hidden></p>
       ${S.mode||answered().length?`<div style="margin-top:12px">${restartBox("home")}</div>`:""}
     </div>
     <div style="display:grid;gap:12px">
@@ -2891,10 +2928,11 @@ function renderAccueil(){
   </div>
   <div class="box alt grid3">
     <div style="display:grid;gap:6px"><h3>Ce que nous comparons</h3><p class="muted small">Uniquement des informations vérifiées une à une : votes à l'Assemblée, programmes et engagements officiels, prises de parole publiques rapportées par des sources concordantes.</p></div>
-    <div style="display:grid;gap:6px"><h3>Ce que nous ne faisons pas</h3><p class="muted small">Nous ne donnons aucune consigne de vote et ne collectons aucune donnée. Nos synthèses sont simplifiées : lisez aussi les programmes.</p></div>
+    <div style="display:grid;gap:6px"><h3>Ce que nous ne faisons pas</h3><p class="muted small">Nous ne donnons aucune consigne de vote et ne collectons ni vos réponses ni vos résultats. Seuls le nombre de visites et le nombre de tests terminés de chaque version sont comptés, sans cookie. Nos synthèses sont simplifiées : lisez aussi les programmes.</p></div>
     <div style="display:grid;gap:6px"><h3>D'où viennent les données</h3><p class="muted small">Textes officiels (Assemblée nationale, Sénat, INSEE, Conseil constitutionnel…), LCP, Public Sénat, et au moins deux grands médias nationaux concordants pour les prises de parole. Chaque information indique sa source. <a href="#methode">Notre méthode</a></p></div>
   </div>`;
   bindRestart($("#v-accueil"));bindInstall($("#v-accueil"));bindShare($("#v-accueil"));bindNews($("#v-accueil"));
+  cptShow();
 }
 /* partage : seulement l'adresse du site, jamais les réponses ni les résultats */
 const SHARE_URL="https://boussole-citoyenne-fr.github.io/boussole-citoyenne/";
@@ -3079,7 +3117,7 @@ function renderTest(){
     if(S.qi<list.length-1){S.qi++;save();renderTest();window.scrollTo({top:0,behavior:"smooth"});}else{save();endCheck();}};
   v.querySelectorAll(".ans").forEach(b=>b.onclick=()=>{const d=b.dataset.v;const cur={...(S.answers[q.id]||{})};
     if(d==="later"){delete cur.v;cur.later=true;}else{cur.v=d==="skip"?"skip":+d;delete cur.later;}
-    S.answers[q.id]=cur;S.example=false;save();
+    S.answers[q.id]=cur;S.example=false;save();cptTest();
     v.querySelectorAll(".ans").forEach(x=>x.setAttribute("aria-pressed",x===b));setTimeout(next,220);});
   $("#imp").onclick=()=>{const cur={...(S.answers[q.id]||{})};cur.imp=!cur.imp;S.answers[q.id]=cur;save();
     const b=$("#imp");b.setAttribute("aria-pressed",cur.imp);b.querySelector(".star").textContent=cur.imp?"★":"☆";};
@@ -3412,7 +3450,8 @@ function renderMethode(){
     <p>Hébergement : GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
     <p>Le code et l'historique de chaque mise à jour sont publics sur le dépôt GitHub du projet.</p>
     <h2>Vos données</h2>
-    <p>Vos réponses sont enregistrées uniquement dans votre navigateur. Rien n'est envoyé ailleurs.</p>
+    <p>Vos réponses et vos résultats sont enregistrés uniquement dans votre navigateur. Ils ne sont envoyés nulle part.</p>
+    <p><b>Compteur</b> : pour afficher le nombre de visites et de tests terminés, le site envoie un signal au service <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a> à l'ouverture du site et à la fin du test. Ce signal dit seulement « une visite » ou « un test terminé », avec la version choisie : essai, rapide ou totale. Il ne contient ni vos réponses ni vos résultats, et ne dépose aucun cookie. Votre navigateur retient seulement que ce test a déjà été compté. Comme tout service en ligne, GoatCounter reçoit votre adresse IP et le type de votre navigateur ; il déclare ne pas enregistrer l'adresse IP et la garder en mémoire 8 heures au plus, pour ne pas compter deux fois la même personne. Ses serveurs sont en Finlande et en Allemagne. Une personne qui fait plusieurs versions, ou qui refait le test plus tard, est comptée à chaque fois : le nombre affiché est un nombre de tests, pas de personnes. Le test « Par thèmes » n'est pas compté.</p>
   </div>`;
 }
 const RENDER={accueil:renderAccueil,test:renderTest,resultats:renderResultats,candidats:renderCandidats,partis:renderPartis,integrite:renderIntegrite,votes:renderVotes,france:renderFrance,lexique:renderLexique,methode:renderMethode};
@@ -3420,6 +3459,7 @@ buildNav();route();
 document.querySelectorAll(".data-date").forEach(e=>e.textContent=DATA_DATE);
 </script>
 <script>
+cptSend("/");
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
 </script>
 </body>
